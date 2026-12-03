@@ -1,5 +1,22 @@
 [
   {
+    "id": "green-ma-thesis",
+    "title": "When Green Acquisitions Deliver",
+    "subtitle": "Performance commitments in Zhongyuan Environmental Protection's acquisition of Zhengzhou Sewage Purification Company",
+    "date": "2026-03",
+    "dateLabel": "March 2026 · Undergraduate thesis",
+    "tags": ["Green M&A", "Accounting", "Case Study"],
+    "status": "Completed",
+    "featuredCluster": "Undergraduate research",
+    "detailUrl": "projects/green-ma-thesis/",
+    "oneLiner": "An accounting case study of why a wastewater acquisition exceeded its profit commitments, connecting policy support, asset stability, integration, and contract design.",
+    "problem": "What explains strong performance-commitment fulfillment in a green acquisition, and what does it reveal about value creation?",
+    "approach": "A longitudinal case study combining disclosed financial information, policy contribution analysis, revenue stability comparisons, and financial and market performance measures.",
+    "results": "The thesis reports fulfillment of 142.30% in 2023 and 190.55% in 2024. Its explanation connects four complementary mechanisms rather than attributing the outcome to one factor.",
+    "meaning": "Strong fulfillment needs to be interpreted alongside target design, integration costs, and capital efficiency. This single case provides a contextual explanation, not a general causal estimate for green M&A.",
+    "downloads": [{"label": "Original thesis (Chinese PDF)", "path": "projects/green-ma-thesis/green-ma-performance-commitments-zh.pdf"}]
+  },
+  {
     "id": "the-shape-of-threat",
     "title": "The Shape of Threat",
     "subtitle": "Reading attacking patterns through expected threat and tactical clustering",

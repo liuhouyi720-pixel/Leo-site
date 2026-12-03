@@ -45,11 +45,13 @@ function normalizeProject(raw) {
     title: raw.title || 'Untitled Project',
     subtitle: raw.subtitle || '',
     date: raw.date || '',
+    dateLabel: raw.dateLabel || '',
     tags,
     status: raw.status || 'In Progress',
     featuredCluster: raw.featuredCluster || null,
     featured: raw.featured === true,
     demoUrl: raw.demoUrl || '',
+    detailUrl: raw.detailUrl || '',
     cover: raw.cover || null,
     oneLiner: raw.oneLiner || '',
     problem: raw.problem || '',
@@ -246,8 +248,9 @@ function renderProjectCard(project) {
           <p class="project-one-liner">${escapeHtml(project.oneLiner)}</p>
           <div class="tag-row">${project.tags.map((tag) => `<span class="inline-tag">${escapeHtml(tag)}</span>`).join('')}</div>
           <div class="work-card-bottom">
-            <p class="project-date"><time datetime="${escapeHtml(project.date)}">${formatDate(project.date)}</time></p>
+            <p class="project-date"><time datetime="${escapeHtml(project.date)}">${project.dateLabel ? escapeHtml(project.dateLabel) : formatDate(project.date)}</time></p>
             <div class="work-card-actions">
+              ${project.detailUrl ? `<a class="project-demo-link" href="${escapeHtml(project.detailUrl)}">Read case study <span aria-hidden="true">→</span><span class="sr-only">: ${escapeHtml(project.title)}</span></a>` : ''}
               ${project.demoUrl ? `<a class="project-demo-link" href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer">View live demo <span aria-hidden="true">↗</span><span class="sr-only">: ${escapeHtml(project.title)} (opens in a new tab)</span></a>` : ''}
               ${project.downloads.map((item) => `<a class="project-report-link" href="${escapeHtml(item.path)}" target="_blank" rel="noopener">${escapeHtml(item.label)} <span aria-hidden="true">↗</span></a>`).join('')}
             </div>

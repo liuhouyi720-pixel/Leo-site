@@ -1,0 +1,31 @@
+{
+  "project": "green-ma-thesis",
+  "publication_status": "production deployment authorized on 2026-12-03",
+  "production_url": "https://leo-site-web.vercel.app/projects/green-ma-thesis/",
+  "source_pdf": {
+    "path": "green-ma-performance-commitments-zh.pdf",
+    "original_filename": "绿色并购中业绩承诺高兑现率的形成机制研究——基于中原环保并购郑州市污水净化公司的案例分析.pdf",
+    "language": "zh-CN",
+    "pages": 45,
+    "bytes": 1060871,
+    "sha256": "2f1b214b50129db59f6a3aaef2262a802b728a1043d8a55a7be327d8a580f91c",
+    "modified": false
+  },
+  "assets": [
+    {
+      "path": "assets/abstract-preview.webp",
+      "source": "PDF file page 4 (English abstract)",
+      "purpose": "Document preview",
+      "bytes": 60178
+    },
+    {
+      "path": "assets/favicon.svg",
+      "source": "Original geometric L monogram",
+      "purpose": "Local browser icon"
+    }
+  ],
+  "entry_page": "index.html",
+  "styles": "thesis.css",
+  "script": "thesis.js",
+  "external_runtime_dependencies": []
+}
