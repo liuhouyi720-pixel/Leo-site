@@ -238,6 +238,11 @@ img {
   object-fit: cover;
 }
 
+/* Keep Messi's face inside the homepage's square article thumbnail. */
+#latest-perspectives a[href="article.html?id=before-argentina-switzerland-2026"] img {
+  object-position: center top;
+}
+
 .card h3 {
   margin: 0;
   font-size: 24px;
@@ -843,6 +848,32 @@ img {
   color: #5d5d5d;
   font-size: 15px;
   line-height: 1.55;
+}
+
+/* Preserve this 4:3 source photo and rotate its display into a 3:4 portrait. */
+.article-content figure.article-figure--clockwise {
+  width: min(100%, 615px);
+  margin-inline: auto;
+}
+
+.article-rotated-image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.article-content .article-rotated-image img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 133.333333%;
+  height: 75%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  object-fit: contain;
+  transform: translate(-50%, -50%) rotate(90deg);
 }
 
 .article-content > p > img {

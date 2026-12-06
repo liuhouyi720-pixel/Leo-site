@@ -58,8 +58,10 @@ Un pays y rassemble ses défaites, sa fierté, sa douleur et ses espoirs impossi
 
 La passion de l'Argentine pour le football est son tango tragique contre le néant.
 
-<figure>
-  <img src="perspectives/images/argentina-england-watch-party.webp" alt="Des spectateurs regardent Messi et l'Argentine sur un grand écran">
+<figure class="article-figure--clockwise">
+  <div class="article-rotated-image">
+    <img src="perspectives/images/argentina-england-watch-party.webp" alt="Des spectateurs regardent Messi et l'Argentine sur un grand écran">
+  </div>
   <figcaption>Le football transforme un terrain lointain en salle commune, et l'histoire d'un pays en quelque chose que nous portons ensemble.</figcaption>
 </figure>
 

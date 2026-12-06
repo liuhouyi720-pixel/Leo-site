@@ -57,8 +57,10 @@ In it, a country gathers its defeats, its pride, its grief, and its impossible h
 
 Argentina's devotion to football is its tragic tango against the void.
 
-<figure>
-  <img src="perspectives/images/argentina-england-watch-party.webp" alt="People watching Messi and Argentina on a large projection screen">
+<figure class="article-figure--clockwise">
+  <div class="article-rotated-image">
+    <img src="perspectives/images/argentina-england-watch-party.webp" alt="People watching Messi and Argentina on a large projection screen">
+  </div>
   <figcaption>Football turns a distant pitch into a shared room, and a country's story into something we carry together.</figcaption>
 </figure>
 
