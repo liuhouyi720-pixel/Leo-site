@@ -1,5 +1,32 @@
 [
   {
+    "id": "f1-pitwall-voice-agent",
+    "title": "F1 Pitwall Voice Agent",
+    "subtitle": "Explore race strategy with an AI race engineer on team radio",
+    "date": "2026-12",
+    "dateLabel": "December 2026 · Interactive demo",
+    "tags": ["Voice AI", "Sports Analytics", "Interactive Simulation"],
+    "status": "MVP / Live",
+    "featured": true,
+    "demoUrl": "https://f1-pitwall-voice-agent.vercel.app/",
+    "oneLiner": "A browser-based F1 strategy experience that brings historical OpenF1 race data, a 20-car circuit radar, and a conversational race engineer into one interactive pit wall.",
+    "cover": {
+      "src": "image/projects/f1-pitwall-voice-agent/pitwall-preview.png",
+      "alt": "F1 Pitwall interface showing Lewis Hamilton at Silverstone, a 20-car circuit radar, pit-exit traffic projections, and race timing.",
+      "caption": "2024 British Grand Prix · Lap 38 strategy view from the live demo."
+    },
+    "problem": "Tyre choices, weather changes, and pit-exit traffic make F1 strategy difficult to follow. How can fans explore those decisions through an interface they can see and talk to?",
+    "approach": "Combine historical OpenF1 race data with an interactive circuit radar and an ElevenLabs voice agent. Pausing at a key moment supplies the race engineer with the current lap, gaps, tyre age, weather, and projected pit-exit traffic.",
+    "results": "The live demo offers five classic Grand Prix scenarios, a 20-car track view, highlighted race moments, pit-rejoin projections, and voice questions grounded in the selected race state.",
+    "meaning": "An interactive way for newcomers and racing fans to connect race data with strategy questions, from switching to slick tyres to assessing traffic after a pit stop.",
+    "methods": [
+      {"name": "Historical race data", "explain": "OpenF1 data supplies the race context for exploring selected Grand Prix scenarios."},
+      {"name": "Context-aware voice interaction", "explain": "An ElevenLabs race engineer uses a snapshot of the selected race state to answer strategy questions."},
+      {"name": "Interactive pit wall", "explain": "A React interface connects the circuit radar, race timeline, timing table, and pit-rejoin projection."}
+    ],
+    "downloads": []
+  },
+  {
     "id": "green-ma-thesis",
     "title": "When Green Acquisitions Deliver",
     "subtitle": "Performance commitments in Zhongyuan Environmental Protection's acquisition of Zhengzhou Sewage Purification Company",

@@ -240,7 +240,7 @@ function renderProjectCard(project) {
       <div class="work-card-overview">
         <div class="work-card-copy">
           <div class="work-card-meta">
-            <p class="projects-eyebrow">${project.featured ? 'Latest project / Live demo' : escapeHtml(project.featuredCluster || 'Selected project')}</p>
+            <p class="projects-eyebrow">${project.featured ? 'Featured project / Live demo' : escapeHtml(project.featuredCluster || 'Selected project')}</p>
             <span class="status-chip">${escapeHtml(project.status)}</span>
           </div>
           <h2>${escapeHtml(project.title)}</h2>
