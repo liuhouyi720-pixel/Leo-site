@@ -18,7 +18,10 @@ This led me to reconsider whether the fundamental challenge of American healthca
 
 <figure>
   <img src="projects/healthcare-case-competition/images/presentation.jpg" alt="Three Gies students presenting their recommendations at Vanderbilt University" loading="lazy">
-  <figcaption>Our team presenting its expansion strategy for Imagine Pediatrics at the national finals in Nashville.</figcaption>
+  <figcaption>
+    Our team presenting its expansion strategy for Imagine Pediatrics at the national finals in Nashville.<br>
+    <a href="https://business.vanderbilt.edu/news/2026/11/11/vanderbilt-business-and-cornell-university-case-competition-imagine-pediatrics-pediatric-healthcare/" target="_blank" rel="noopener noreferrer">Read the competition recap from Vanderbilt Business ↗</a>
+  </figcaption>
 </figure>
 
 ## My Preference for a Dual-Track Healthcare System
