@@ -1,5 +1,47 @@
 [
   {
+    "src": "projects/healthcare-case-competition/images/presentation.jpg",
+    "title": "At the National Finals",
+    "caption": "Our Gies team presented a growth plan for Imagine Pediatrics at Vanderbilt University.",
+    "alt": "Three students presenting at the Cornell–Vanderbilt Healthcare Case Competition",
+    "wide": true,
+    "source": { "label": "Beyond the Financial Model", "href": "projects/healthcare-case-competition/" },
+    "enabled": true
+  },
+  {
+    "src": "projects/healthcare-case-competition/images/vanderbilt.jpg",
+    "title": "November at Vanderbilt",
+    "caption": "Autumn light on the steps between Vanderbilt’s brick buildings.",
+    "alt": "Sunlit steps and a large tree between two brick buildings on campus",
+    "source": { "label": "Rethinking American Healthcare", "href": "article.html?id=rethinking-american-healthcare" },
+    "enabled": true
+  },
+  {
+    "src": "projects/healthcare-case-competition/images/great-room.jpg",
+    "title": "Ingram Great Room",
+    "caption": "A moment in the Great Room during the healthcare case competition in Nashville.",
+    "alt": "A speaker at a Vanderbilt lectern facing participants seated at round tables",
+    "source": { "label": "Beyond the Financial Model", "href": "projects/healthcare-case-competition/#opening" },
+    "enabled": true
+  },
+  {
+    "src": "projects/healthcare-case-competition/images/team.jpg",
+    "title": "Together in Nashville",
+    "caption": "Three graduate programs brought us together to represent Gies at the national finals.",
+    "alt": "The three student presenters with two other attendees in a bright atrium",
+    "wide": true,
+    "source": { "label": "Beyond the Financial Model", "href": "projects/healthcare-case-competition/#team" },
+    "enabled": true
+  },
+  {
+    "src": "projects/healthcare-case-competition/images/nashville.jpg",
+    "title": "Nashville at Dusk",
+    "caption": "The last light of the day reflected in the windows along Division Street.",
+    "alt": "Traffic under a pink sky at Division Street in Nashville",
+    "source": { "label": "Beyond the Financial Model", "href": "projects/healthcare-case-competition/#business" },
+    "enabled": true
+  },
+  {
     "src": "image/Four of July.jpg",
     "title": "Fourth of July",
     "caption": "For a few seconds, the fireworks lit up the smoke more brightly than the skyline behind it.",

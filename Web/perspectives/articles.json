@@ -1,5 +1,16 @@
 [
   {
+    "id": "rethinking-american-healthcare",
+    "title": "Rethinking American Healthcare",
+    "date": "2026-12-15",
+    "summary": "Balancing market efficiency, public responsibility, and patient welfare.",
+    "imageUrl": "projects/healthcare-case-competition/images/vanderbilt.jpg",
+    "imageAlt": "Autumn sunlight on the steps between two brick buildings at Vanderbilt University",
+    "imageCaption": "Vanderbilt University, Nashville, Tennessee · November 2026",
+    "markdownFile": "perspectives/rethinking-american-healthcare.md",
+    "galleryImages": []
+  },
+  {
     "id": "wuxia-in-the-twenty-first-century",
     "title": "Wuxia in the Twenty-First Century",
     "date": "2026-11-24",

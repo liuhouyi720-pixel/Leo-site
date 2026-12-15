@@ -52,6 +52,7 @@ function normalizeProject(raw) {
     featured: raw.featured === true,
     demoUrl: raw.demoUrl || '',
     detailUrl: raw.detailUrl || '',
+    detailLabel: raw.detailLabel || 'Read case study',
     cover: raw.cover || null,
     oneLiner: raw.oneLiner || '',
     problem: raw.problem || '',
@@ -240,7 +241,7 @@ function renderProjectCard(project) {
       <div class="work-card-overview">
         <div class="work-card-copy">
           <div class="work-card-meta">
-            <p class="projects-eyebrow">${project.featured ? 'Featured project / Live demo' : escapeHtml(project.featuredCluster || 'Selected project')}</p>
+            <p class="projects-eyebrow">${escapeHtml(project.featuredCluster || (project.featured ? 'Featured project / Live demo' : 'Selected project'))}</p>
             <span class="status-chip">${escapeHtml(project.status)}</span>
           </div>
           <h2>${escapeHtml(project.title)}</h2>
@@ -250,7 +251,7 @@ function renderProjectCard(project) {
           <div class="work-card-bottom">
             <p class="project-date"><time datetime="${escapeHtml(project.date)}">${project.dateLabel ? escapeHtml(project.dateLabel) : formatDate(project.date)}</time></p>
             <div class="work-card-actions">
-              ${project.detailUrl ? `<a class="project-demo-link" href="${escapeHtml(project.detailUrl)}">Read case study <span aria-hidden="true">→</span><span class="sr-only">: ${escapeHtml(project.title)}</span></a>` : ''}
+              ${project.detailUrl ? `<a class="project-demo-link" href="${escapeHtml(project.detailUrl)}">${escapeHtml(project.detailLabel)} <span aria-hidden="true">→</span><span class="sr-only">: ${escapeHtml(project.title)}</span></a>` : ''}
               ${project.demoUrl ? `<a class="project-demo-link" href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer">View live demo <span aria-hidden="true">↗</span><span class="sr-only">: ${escapeHtml(project.title)} (opens in a new tab)</span></a>` : ''}
               ${project.downloads.map((item) => `<a class="project-report-link" href="${escapeHtml(item.path)}" target="_blank" rel="noopener">${escapeHtml(item.label)} <span aria-hidden="true">↗</span></a>`).join('')}
             </div>
@@ -281,6 +282,9 @@ async function loadProjects() {
     state.projects = payload.map(normalizeProject);
     renderTagFilter();
     renderProjectSections();
+    // The browser can resolve a project fragment only after the cards exist.
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && ui.allGrid.contains(target)) target.scrollIntoView();
   } catch (error) {
     console.error(error);
     ui.count.textContent = 'Projects unavailable';

@@ -1,5 +1,28 @@
 [
   {
+    "id": "healthcare-case-competition",
+    "title": "Beyond the Financial Model",
+    "subtitle": "Cornell–Vanderbilt Healthcare Case Competition",
+    "date": "2026-11",
+    "dateLabel": "November 2026 · Nashville, Tennessee",
+    "tags": ["Healthcare", "Financial Modeling", "Case Study"],
+    "status": "National finalist",
+    "featured": true,
+    "featuredCluster": "Case competition",
+    "detailUrl": "projects/healthcare-case-competition/",
+    "detailLabel": "Read the reflection",
+    "oneLiner": "How could Imagine Pediatrics expand while protecting the quality of care for children? I built a three-year financial model to test what our team’s growth plan would require.",
+    "cover": {
+      "src": "projects/healthcare-case-competition/images/presentation.jpg",
+      "alt": "Three members of the Gies College of Business team presenting at Vanderbilt University.",
+      "caption": "Presenting our recommendations at the national finals in Nashville."
+    },
+    "problem": "Our team had to assess new markets for pediatric care without access to the company’s internal operating data.",
+    "approach": "I used public research to estimate patient-level revenue and costs, projected cash flows and funding needs, and tested key assumptions with sensitivity analysis and Monte Carlo simulation.",
+    "results": "Our three-person team represented the University of Illinois Urbana-Champaign in the national final round at Vanderbilt University.",
+    "meaning": "A growth forecast depends on who is eligible for care, how many families enroll, and the clinical resources those children need. I learned to explain which assumptions we could support and which still needed validation."
+  },
+  {
     "id": "f1-pitwall-voice-agent",
     "title": "F1 Pitwall Voice Agent",
     "subtitle": "Explore race strategy with an AI race engineer on team radio",

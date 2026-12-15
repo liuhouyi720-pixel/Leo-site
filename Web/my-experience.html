@@ -171,6 +171,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'gallery-card';
+      if (photo.wide) button.classList.add('gallery-card-wide');
       button.setAttribute('aria-haspopup', 'dialog');
       button.setAttribute('aria-label', 'View photo: ' + photo.title);
       button.innerHTML = `
