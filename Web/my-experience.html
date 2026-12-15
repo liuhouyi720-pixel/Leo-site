@@ -21,11 +21,35 @@
   </header>
 
   <main class="page-main">
-    <section class="section container photo-gallery-wrap">
+    <section class="container photo-gallery-wrap">
       <h1 class="sr-only">Photo Gallery</h1>
       <div id="photo-gallery" class="photo-gallery" aria-live="polite"></div>
     </section>
   </main>
+
+  <dialog id="photo-viewer" class="photo-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-caption">
+    <div class="viewer-stage">
+      <img id="viewer-image" alt="">
+      <button type="button" class="viewer-control viewer-close" aria-label="Close viewer" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg>
+      </button>
+      <button type="button" class="viewer-control viewer-prev" aria-label="Previous photo">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="viewer-control viewer-next" aria-label="Next photo">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5l7 7-7 7"/></svg>
+      </button>
+      <span id="viewer-count"></span>
+    </div>
+    <div class="viewer-details" aria-live="polite" aria-atomic="true">
+      <h2 id="viewer-title"></h2>
+      <p id="viewer-caption"></p>
+      <a id="viewer-source" hidden>
+        <span></span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </dialog>
 
   <footer class="footer section">
     <div class="container">
@@ -85,54 +109,88 @@
       });
     }
 
-    function createGalleryCard(item) {
-      const title = item.title && item.title.trim() ? item.title.trim() : humanizeFileName(item.src);
-      const caption = item.caption && item.caption.trim() ? item.caption.trim() : 'A captured moment from my personal gallery.';
-      const alt = item.alt && item.alt.trim() ? item.alt.trim() : title;
+    const viewer = document.getElementById('photo-viewer');
+    const viewerImage = document.getElementById('viewer-image');
+    const sourceLink = document.getElementById('viewer-source');
+    const prev = viewer.querySelector('.viewer-prev');
+    const next = viewer.querySelector('.viewer-next');
+    let photos = [];
+    let current = 0;
 
-      const article = document.createElement('article');
-      article.className = 'gallery-card';
+    function showPhoto(index) {
+      current = (index + photos.length) % photos.length;
+      const photo = photos[current];
+      viewerImage.src = photo.src;
+      viewerImage.alt = photo.alt || photo.title;
+      document.getElementById('viewer-count').textContent = `${current + 1} / ${photos.length}`;
+      document.getElementById('viewer-title').textContent = photo.title;
+      document.getElementById('viewer-caption').textContent = photo.caption || '';
 
+      const source = photo.source;
+      if (!source && document.activeElement === sourceLink) next.focus();
+      sourceLink.hidden = !source;
+      if (source) {
+        sourceLink.href = source.href;
+        sourceLink.querySelector('span').textContent = source.label;
+      } else {
+        sourceLink.removeAttribute('href');
+      }
+    }
+
+    viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+    prev.addEventListener('click', () => showPhoto(current - 1));
+    next.addEventListener('click', () => showPhoto(current + 1));
+    viewer.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft') showPhoto(current - 1);
+      if (event.key === 'ArrowRight') showPhoto(current + 1);
+    });
+
+    let touchStart;
+    viewerImage.addEventListener('touchstart', (event) => {
+      touchStart = event.touches.length === 1 && !(window.visualViewport?.scale > 1)
+        ? event.touches[0] : null;
+    }, { passive: true });
+    // Keep horizontal swipes from starting a fling that consumes the next tap.
+    viewerImage.addEventListener('touchmove', (event) => {
+      if (!touchStart || !event.cancelable) return;
+      const dx = event.touches[0].clientX - touchStart.clientX;
+      const dy = event.touches[0].clientY - touchStart.clientY;
+      if (Math.abs(dx) > Math.abs(dy)) event.preventDefault();
+    }, { passive: false });
+    viewerImage.addEventListener('touchend', (event) => {
+      if (!touchStart) return;
+      const dx = event.changedTouches[0].clientX - touchStart.clientX;
+      const dy = event.changedTouches[0].clientY - touchStart.clientY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        showPhoto(current + (dx < 0 ? 1 : -1));
+      }
+    });
+
+    function createGalleryCard(photo, index) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'gallery-card-inner';
-      button.setAttribute('aria-pressed', 'false');
-      button.setAttribute('aria-label', 'Flip photo card');
-
-      const front = document.createElement('span');
-      front.className = 'gallery-face gallery-face-front';
-
-      const img = document.createElement('img');
-      img.src = item.src;
-      img.alt = alt;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      front.appendChild(img);
-
-      const back = document.createElement('span');
-      back.className = 'gallery-face gallery-face-back';
-
-      const heading = document.createElement('h2');
-      heading.textContent = title;
-
-      const paragraph = document.createElement('p');
-      paragraph.textContent = caption;
-
-      back.appendChild(heading);
-      back.appendChild(paragraph);
-
-      button.appendChild(front);
-      button.appendChild(back);
-      article.appendChild(button);
-
-      function toggleFlip() {
-        const isFlipped = button.classList.toggle('is-flipped');
-        button.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
-      }
-
-      button.addEventListener('click', toggleFlip);
-
-      return article;
+      button.className = 'gallery-card';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-label', 'View photo: ' + photo.title);
+      button.innerHTML = `
+        <span class="gallery-card-inner">
+          <img class="gallery-face" loading="lazy" decoding="async">
+          <span class="gallery-face gallery-face-back" aria-hidden="true">
+            <strong></strong>
+            <span></span>
+          </span>
+        </span>`;
+      const img = button.querySelector('img');
+      img.alt = photo.alt || photo.title;
+      img.src = photo.src;
+      button.querySelector('strong').textContent = photo.title;
+      button.querySelector('.gallery-face-back span').textContent = photo.caption || '';
+      button.addEventListener('click', () => {
+        showPhoto(index);
+        viewer.showModal();
+      });
+      return button;
     }
 
     async function loadExperience() {
@@ -140,21 +198,18 @@
 
       try {
         const response = await fetch('my-experience.json');
+        if (!response.ok) throw new Error('Unable to load gallery');
         const items = await response.json();
-        const photos = Array.isArray(items) ? items.filter(function filterEnabled(item) {
-          return item && item.src && item.enabled !== false;
-        }) : [];
+        photos = items.filter(item => item?.src && item.enabled !== false)
+          .map(item => ({ ...item, title: item.title?.trim() || humanizeFileName(item.src) }));
 
         if (photos.length === 0) {
           gallery.innerHTML = '<p class="gallery-message">No photos available.</p>';
           return;
         }
 
-        const fragment = document.createDocumentFragment();
-        photos.forEach(function renderCard(photo) {
-          fragment.appendChild(createGalleryCard(photo));
-        });
-        gallery.appendChild(fragment);
+        prev.hidden = next.hidden = photos.length < 2;
+        gallery.replaceChildren(...photos.map(createGalleryCard));
       } catch (error) {
         gallery.innerHTML = '<p class="gallery-message">Unable to load photos.</p>';
       }
