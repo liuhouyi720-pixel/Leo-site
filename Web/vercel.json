@@ -1,5 +1,7 @@
 {
   "redirects": [
+    {"source": "/Resume%20Houyi%20LIU.pdf", "destination": "/Houyi-Liu-Resume.pdf", "permanent": true},
+    {"source": "/notes/:path*", "destination": "/perspectives.html", "permanent": true},
     {
       "source": "/Web",
       "destination": "/",

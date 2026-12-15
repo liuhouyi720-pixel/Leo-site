@@ -1,19 +1,14 @@
-
 {
-  "title": "Who I Am",
-  "introduction": "I am Houyi (Leo) Liu, currently completing my BBA in Accounting at Baruch College (GPA 3.7/4.0) and preparing to start the M.S. in Business Analytics program at the University of Illinois Urbana-Champaign in Fall 2026.",
+  "title": "About",
+  "introduction": "I am Houyi (Leo) Liu, an MS in Business Analytics candidate at Gies College of Business, University of Illinois Urbana-Champaign. I expect to graduate in December 2027.",
   "sections": [
     {
-      "title": "Academic Foundation",
-      "content": "My training combines accounting discipline with analytics thinking. At Baruch, I have focused on advanced accounting, taxation, auditing, and accounting information systems, while building practical skills in Excel, Python, SQL, and financial data tools. This cross-training helps me move from raw data to decision-ready insight with both technical and business context."
+      "title": "From New York to Urbana",
+      "content": "I completed my BBA in Accounting at Baruch College in June 2026. My internships in investment banking and equity research taught me to ask where the data came from before trusting a result."
     },
     {
-      "title": "Internship & Project Experience",
-      "content": "I have worked across investment banking, equity research, and data quality operations. At J.P. Morgan Securities (China), I supported fintech M&A due diligence through company, regulatory, and financial research. At Huaxi Securities, I analyzed machinery-sector trends and built Excel-based data models for thematic reporting. At Vanho Securities, I contributed to a local government special bond deal by assisting feasibility analysis and due diligence. I also built a personal AI Cover Letter Assistant using OpenAI API, Ollama, and prompt workflows to automate drafting and PDF export."
-    },
-    {
-      "title": "What I Am Building Toward",
-      "content": "I am focused on becoming a practitioner who can bridge finance, analytics, and applied AI. In the next stage, I want to build decision tools that are rigorous, interpretable, and useful in real workflows, especially where research quality, execution speed, and communication clarity all matter."
+      "title": "Finance, modeling, and applied AI",
+      "content": "My work includes ESG due diligence at J.P. Morgan Securities (China), a three-year financial model for a national healthcare case competition, and a voice agent that explains Formula 1 strategy."
     }
   ]
 }

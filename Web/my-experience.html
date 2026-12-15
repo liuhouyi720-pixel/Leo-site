@@ -3,221 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Experience | Leo's Site</title>
+  <title>Experience | Houyi (Leo) Liu</title>
+  <meta name="description" content="Education, finance internships, case competitions, and applied AI work, including M&amp;A due diligence at J.P. Morgan Securities (China).">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Experience | Houyi (Leo) Liu">
+  <meta property="og:description" content="Education, finance internships, case competitions, and applied AI work, including M&amp;A due diligence at J.P. Morgan Securities (China).">
+  <meta property="og:url" content="https://leo-site-web.vercel.app/my-experience.html">
+  <meta property="og:image" content="https://leo-site-web.vercel.app/image/portfolio/at-the-national-finals.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="site-footer.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="index.html">Leo's Site</a>
-      <nav class="nav-links">
-        <a href="who-am-i.html">About</a>
-        <a href="my-experience.html">Experience</a>
-        <a href="projects.html">Projects</a>
-        <a href="perspectives.html">Perspectives</a>
-        <a href="who-am-i.html#contact-me" class="nav-btn">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header"><div class="container">
+    <a class="brand" href="index.html">Leo Liu<span class="brand-mark" aria-hidden="true">.</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="who-am-i.html">About</a>
+      <a href="my-experience.html" aria-current="page">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="perspectives.html">Perspectives</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="Houyi-Liu-Resume.pdf" class="nav-btn" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div></header>
 
   <main class="page-main">
-    <section class="container photo-gallery-wrap">
-      <h1 class="sr-only">Photo Gallery</h1>
-      <div id="photo-gallery" class="photo-gallery" aria-live="polite"></div>
+    <section class="container folio-section experience-lead"><p class="kicker">Finance &middot; Analytics &middot; Applied AI</p><h1 class="folio-title">Experience</h1><p class="section-deck">From testing the reliability of ESG data in Shanghai to modeling pediatric care in Nashville.</p>
+      <div class="timeline-section" id="banking"><h2>Work experience</h2><div class="timeline">
+        <article><p class="kicker">Jan &ndash; May 2025 &middot; Shanghai</p><h3>J.P. Morgan Securities (China) Co., Ltd.</h3><p class="position">M&amp;A Intern, Investment Banking Division</p><ul><li>Reviewed an ESG data provider's financial, regulatory, and product materials for preliminary due diligence.</li><li>Examined how its carbon-emissions data was sourced, calculated, and audited.</li><li>Prepared diligence checklists and coordinated accounting and legal documents for the deal team.</li></ul></article>
+        <article><p class="kicker">Dec 2024 &ndash; May 2025 &middot; Shanghai, remote</p><h3>Huaxi Securities</h3><p class="position">Research Assistant, Machinery Industry Team</p><p>Researched China's A-share machinery sector. I used Bloomberg and academic data to build Excel models of stock volatility and industry growth for thematic reports.</p></article>
+        <article><p class="kicker">Jul &ndash; Sep 2024 &middot; Chengdu</p><h3>Vanho Securities</h3><p class="position">Debt Capital Markets Intern, Investment Banking Department</p><p>Modeled cash flows and capital expenditure for a local government bond and coordinated supporting documentation with auditors and legal counsel.</p></article>
+        <article><p class="kicker">Jul &ndash; Aug 2023 &middot; Chengdu</p><h3>China Household Finance Survey and Research Center</h3><p class="position">Quality Control Supervisor</p><p>Audited more than 800 household financial datasets for logic errors and helped improve the Hubei team's field sampling workflow.</p></article>
+      </div></div>
+      <div class="timeline-section" id="education"><h2>Education</h2><div class="timeline">
+        <article><p class="kicker">Aug 2026 &ndash; Dec 2027 (expected) &middot; Urbana, IL</p><h3>Gies College of Business, UIUC</h3><p class="position">MS in Business Analytics</p><p>Enterprise database management, machine learning in finance, and data storytelling.</p></article>
+        <article><p class="kicker">Sep 2022 &ndash; Jun 2026 &middot; New York, NY</p><h3>Zicklin School of Business, Baruch College</h3><p class="position">BBA in Accounting &middot; Joint program with SWUFE</p><p>Studied financial accounting, corporate finance, and strategy. My <a class="text-link" href="projects/green-ma-thesis/">undergraduate thesis</a> examines profit commitments in a green acquisition.</p></article>
+      </div></div>
+      <div class="timeline-section"><h2>Outside the classroom</h2><div class="timeline">
+        <article><p class="kicker">2026 &middot; Agentic AI @ UIUC &times; ElevenLabs</p><h3>F1 Pitwall Voice Agent</h3><p>I built an interactive race engineer that answers strategy questions using historical OpenF1 data. <a class="text-link" href="projects.html#f1-pitwall-voice-agent">Explore the demo</a>.</p></article>
+        <article><p class="kicker">Nov 2026 &middot; Vanderbilt University, Nashville</p><h3>Cornell&ndash;Vanderbilt Healthcare Case Competition</h3><p>Our three-person Gies team reached the national finals. I built a three-year growth model for Imagine Pediatrics. <a class="text-link" href="projects/healthcare-case-competition/">Read the case reflection</a>.</p></article>
+      </div></div>
     </section>
+    <div class="container photo-gallery-wrap"><a class="text-link" href="gallery.html">Visit my personal gallery &rarr;</a></div>
   </main>
 
-  <dialog id="photo-viewer" class="photo-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-caption">
-    <div class="viewer-stage">
-      <img id="viewer-image" alt="">
-      <button type="button" class="viewer-control viewer-close" aria-label="Close viewer" autofocus>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg>
-      </button>
-      <button type="button" class="viewer-control viewer-prev" aria-label="Previous photo">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg>
-      </button>
-      <button type="button" class="viewer-control viewer-next" aria-label="Next photo">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5l7 7-7 7"/></svg>
-      </button>
-      <span id="viewer-count"></span>
-    </div>
-    <div class="viewer-details" aria-live="polite" aria-atomic="true">
-      <h2 id="viewer-title"></h2>
-      <p id="viewer-caption"></p>
-      <a id="viewer-source" hidden>
-        <span></span>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </a>
-    </div>
-  </dialog>
+  <footer class="portfolio-footer" data-site-footer><a href="mailto:liuhy0720@outlook.com">Contact Houyi Liu</a></footer>
 
-  <footer class="footer section">
-    <div class="container">
-      <div class="top-line"></div>
-      <div class="footer-main">
-        <div>
-          <div class="brand" style="color:#222;">Leo's Site</div>
-          <div class="socials">
-            <a class="social" href="https://www.linkedin.com/in/houyi-liu-leo" target="_blank" rel="noopener">in</a>
-            <a class="social" href="perspectives.html">P</a>
-            <a class="social" href="mailto:houyi.leo@example.com">@</a>
-            <a class="social" href="Resume Houyi LIU.pdf" target="_blank" rel="noopener">CV</a>
-          </div>
-        </div>
-        <div>
-          <h4>Pages</h4>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="who-am-i.html">About</a></li>
-            <li><a href="projects.html">Projects</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Writing</h4>
-          <ul>
-            <li><a href="perspectives.html">Perspectives</a></li>
-            <li><a href="notes/index.html">Notes</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <ul>
-            <li><a href="mailto:houyi.leo@example.com">Email</a></li>
-            <li><a href="Resume Houyi LIU.pdf" target="_blank" rel="noopener">Resume</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    function humanizeFileName(filePath) {
-      const name = (filePath || '')
-        .split('/')
-        .pop()
-        .replace(/\.[^/.]+$/, '')
-        .replace(/[-_]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      if (!name) {
-        return 'Untitled Photo';
-      }
-
-      return name.replace(/\b\w/g, function capitalize(letter) {
-        return letter.toUpperCase();
-      });
-    }
-
-    const viewer = document.getElementById('photo-viewer');
-    const viewerImage = document.getElementById('viewer-image');
-    const sourceLink = document.getElementById('viewer-source');
-    const prev = viewer.querySelector('.viewer-prev');
-    const next = viewer.querySelector('.viewer-next');
-    let photos = [];
-    let current = 0;
-
-    function showPhoto(index) {
-      current = (index + photos.length) % photos.length;
-      const photo = photos[current];
-      viewerImage.src = photo.src;
-      viewerImage.alt = photo.alt || photo.title;
-      document.getElementById('viewer-count').textContent = `${current + 1} / ${photos.length}`;
-      document.getElementById('viewer-title').textContent = photo.title;
-      document.getElementById('viewer-caption').textContent = photo.caption || '';
-
-      const source = photo.source;
-      if (!source && document.activeElement === sourceLink) next.focus();
-      sourceLink.hidden = !source;
-      if (source) {
-        sourceLink.href = source.href;
-        sourceLink.querySelector('span').textContent = source.label;
-      } else {
-        sourceLink.removeAttribute('href');
-      }
-    }
-
-    viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
-    prev.addEventListener('click', () => showPhoto(current - 1));
-    next.addEventListener('click', () => showPhoto(current + 1));
-    viewer.addEventListener('keydown', (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === 'ArrowLeft') showPhoto(current - 1);
-      if (event.key === 'ArrowRight') showPhoto(current + 1);
-    });
-
-    let touchStart;
-    viewerImage.addEventListener('touchstart', (event) => {
-      touchStart = event.touches.length === 1 && !(window.visualViewport?.scale > 1)
-        ? event.touches[0] : null;
-    }, { passive: true });
-    // Keep horizontal swipes from starting a fling that consumes the next tap.
-    viewerImage.addEventListener('touchmove', (event) => {
-      if (!touchStart || !event.cancelable) return;
-      const dx = event.touches[0].clientX - touchStart.clientX;
-      const dy = event.touches[0].clientY - touchStart.clientY;
-      if (Math.abs(dx) > Math.abs(dy)) event.preventDefault();
-    }, { passive: false });
-    viewerImage.addEventListener('touchend', (event) => {
-      if (!touchStart) return;
-      const dx = event.changedTouches[0].clientX - touchStart.clientX;
-      const dy = event.changedTouches[0].clientY - touchStart.clientY;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-        showPhoto(current + (dx < 0 ? 1 : -1));
-      }
-    });
-
-    function createGalleryCard(photo, index) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'gallery-card';
-      if (photo.wide) button.classList.add('gallery-card-wide');
-      button.setAttribute('aria-haspopup', 'dialog');
-      button.setAttribute('aria-label', 'View photo: ' + photo.title);
-      button.innerHTML = `
-        <span class="gallery-card-inner">
-          <img class="gallery-face" loading="lazy" decoding="async">
-          <span class="gallery-face gallery-face-back" aria-hidden="true">
-            <strong></strong>
-            <span></span>
-          </span>
-        </span>`;
-      const img = button.querySelector('img');
-      img.alt = photo.alt || photo.title;
-      img.src = photo.src;
-      button.querySelector('strong').textContent = photo.title;
-      button.querySelector('.gallery-face-back span').textContent = photo.caption || '';
-      button.addEventListener('click', () => {
-        showPhoto(index);
-        viewer.showModal();
-      });
-      return button;
-    }
-
-    async function loadExperience() {
-      const gallery = document.getElementById('photo-gallery');
-
-      try {
-        const response = await fetch('my-experience.json');
-        if (!response.ok) throw new Error('Unable to load gallery');
-        const items = await response.json();
-        photos = items.filter(item => item?.src && item.enabled !== false)
-          .map(item => ({ ...item, title: item.title?.trim() || humanizeFileName(item.src) }));
-
-        if (photos.length === 0) {
-          gallery.innerHTML = '<p class="gallery-message">No photos available.</p>';
-          return;
-        }
-
-        prev.hidden = next.hidden = photos.length < 2;
-        gallery.replaceChildren(...photos.map(createGalleryCard));
-      } catch (error) {
-        gallery.innerHTML = '<p class="gallery-message">Unable to load photos.</p>';
-      }
-    }
-
-    loadExperience();
-  </script>
 </body>
 </html>
 

@@ -43,6 +43,7 @@ function normalizeProject(raw) {
   return {
     id: raw.id || 'untitled-project',
     title: raw.title || 'Untitled Project',
+    role: raw.role || '',
     subtitle: raw.subtitle || '',
     date: raw.date || '',
     dateLabel: raw.dateLabel || '',
@@ -247,6 +248,7 @@ function renderProjectCard(project) {
           <h2>${escapeHtml(project.title)}</h2>
           <p class="project-subtitle">${escapeHtml(project.subtitle)}</p>
           <p class="project-one-liner">${escapeHtml(project.oneLiner)}</p>
+          <p class="project-role"><strong>My role:</strong> ${escapeHtml(project.role)}</p>
           <div class="tag-row">${project.tags.map((tag) => `<span class="inline-tag">${escapeHtml(tag)}</span>`).join('')}</div>
           <div class="work-card-bottom">
             <p class="project-date"><time datetime="${escapeHtml(project.date)}">${project.dateLabel ? escapeHtml(project.dateLabel) : formatDate(project.date)}</time></p>
@@ -257,7 +259,7 @@ function renderProjectCard(project) {
             </div>
           </div>
         </div>
-        ${project.cover ? `<figure class="work-card-cover"><img src="${escapeHtml(project.cover.src)}" alt="${escapeHtml(project.cover.alt)}" width="1600" height="960" fetchpriority="high"><figcaption>${escapeHtml(project.cover.caption)}</figcaption></figure>` : ''}
+        ${project.cover ? `<figure class="work-card-cover"><img src="${escapeHtml(project.cover.src)}" alt="${escapeHtml(project.cover.alt)}" width="1600" height="960" loading="lazy" decoding="async"><figcaption>${escapeHtml(project.cover.caption)}</figcaption></figure>` : ''}
       </div>
       ${renderProjectDetails(project)}
     </article>`;

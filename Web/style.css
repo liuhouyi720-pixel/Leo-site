@@ -470,17 +470,19 @@ img {
   position: relative;
   pointer-events: none;
   transform-style: preserve-3d;
-  transition: transform 420ms cubic-bezier(.25, .65, .3, 1);
+  transition: transform 850ms cubic-bezier(.4, 0, .25, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .gallery-card:hover .gallery-card-inner {
     transform: rotateY(180deg);
+    transition-delay: 1s;
   }
 }
 
 .gallery-card:focus-visible .gallery-card-inner {
   transform: rotateY(180deg);
+  transition-delay: 0s;
 }
 
 .gallery-face {
@@ -2032,6 +2034,6 @@ html:has(.photo-viewer[open]) {
 
 @media (prefers-reduced-motion: reduce) {
   .gallery-card-inner {
-    transition: none;
+    transition-duration: 0s;
   }
 }

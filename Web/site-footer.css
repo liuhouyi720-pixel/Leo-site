@@ -1,0 +1,10 @@
+.portfolio-footer { display: block; background: #fff; color: #172120; border-top: 1px solid #d7deda; padding: 32px 0; font: 15px/1.5 Inter, "Segoe UI", Arial, sans-serif; }
+.portfolio-footer .footer-inner { width: min(1200px,calc(100% - 48px)); margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; align-items: start; }
+.portfolio-footer strong, .portfolio-footer a { display: block; }
+.portfolio-footer a { color: #21436e; text-decoration: none; width: fit-content; min-height: 44px; padding: 10px 0; }
+.portfolio-footer a:hover { text-decoration: underline; }
+.portfolio-footer .footer-name { color: #182124; font-size: 21px; font-weight: 700; padding-top: 0; }
+.portfolio-footer p, .portfolio-footer small { color: #4e5a5d; }
+.portfolio-footer p { margin: 0 0 16px; }
+.portfolio-footer strong { margin-bottom: 3px; }
+@media (max-width: 590px) { .portfolio-footer .footer-inner { width: calc(100% - 32px); grid-template-columns: 1fr 1fr; gap: 20px; } .portfolio-footer .footer-inner > :first-child { grid-column: 1 / -1; } }

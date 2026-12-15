@@ -3,30 +3,36 @@
     "id": "rethinking-american-healthcare",
     "title": "Rethinking American Healthcare",
     "date": "2026-12-15",
-    "summary": "Balancing market efficiency, public responsibility, and patient welfare.",
+    "summary": "What a pediatric care case competition taught me about who pays, who decides, and who gets care.",
     "imageUrl": "projects/healthcare-case-competition/images/vanderbilt.jpg",
     "imageAlt": "Autumn sunlight on the steps between two brick buildings at Vanderbilt University",
     "imageCaption": "Vanderbilt University, Nashville, Tennessee · November 2026",
     "markdownFile": "perspectives/rethinking-american-healthcare.md",
-    "galleryImages": []
+    "galleryImages": [],
+    "category": "Healthcare",
+    "readMinutes": 11,
+    "thumbnail": "image/portfolio/essay-rethinking-american-healthcare.webp"
   },
   {
     "id": "wuxia-in-the-twenty-first-century",
     "title": "Wuxia in the Twenty-First Century",
     "date": "2026-11-24",
-    "summary": "Jensen Huang's return to NVIDIA, seen through Jin Yong's martial arts fiction, and what it means to feel irreplaceable in the age of AI.",
+    "summary": "A scene at NVIDIA brought me back to Jin Yong and a question about what makes someone indispensable.",
     "imageUrl": "perspectives/images/jensen-huang-nvidia-return.webp",
     "imageAlt": "Jensen Huang holds a hand to his chest as people applaud at NVIDIA headquarters",
     "imageCaption": "Jensen Huang back at NVIDIA headquarters, November 23, 2026.",
     "imageOrientation": "portrait",
     "markdownFile": "perspectives/wuxia-in-the-twenty-first-century.md",
-    "galleryImages": []
+    "galleryImages": [],
+    "category": "Literature",
+    "readMinutes": 7,
+    "thumbnail": "image/portfolio/essay-wuxia-in-the-twenty-first-century.webp"
   },
   {
     "id": "from-new-york-to-champaign",
     "title": "From New York to Champaign",
     "date": "2026-08-27",
-    "summary": "A farewell to New York, the friends and rooms that made one generous year, and the uneasy beginning of a new life in Champaign.",
+    "summary": "Leaving a Jersey City room, a circle of friends, and a year at Baruch for a new start in Illinois.",
     "imageUrl": "perspectives/images/new-york-sunset-overlook.webp",
     "markdownFile": "perspectives/from-new-york-to-champaign.md",
     "galleryImages": [
@@ -38,13 +44,17 @@
         "src": "perspectives/images/new-york-rainbow-skyline.webp",
         "alt": "A rainbow descending over the Manhattan skyline"
       }
-    ]
+    ],
+    "category": "Student life",
+    "imageAlt": "Manhattan skyline at sunset",
+    "readMinutes": 10,
+    "thumbnail": "image/portfolio/essay-from-new-york-to-champaign.webp"
   },
   {
     "id": "before-argentina-england-2026",
     "title": "Written Before Argentina vs. England",
     "date": "2026-07-28",
-    "summary": "On Argentina, absurdity, Cortázar and Camus - and football as a tragic tango against the void.",
+    "summary": "What Cortázar and Camus have to do with my nerves before an Argentina match.",
     "imageUrl": "perspectives/images/argentina-england-history-lead.webp",
     "markdownFile": "perspectives/before-argentina-england-2026.md",
     "defaultLanguage": "en",
@@ -52,7 +62,7 @@
       "en": {
         "label": "English",
         "title": "Written Before Argentina vs. England",
-        "summary": "On Argentina, absurdity, Cortázar and Camus - and football as a tragic tango against the void.",
+        "summary": "What Cortázar and Camus have to do with my nerves before an Argentina match.",
         "markdownFile": "perspectives/before-argentina-england-2026.md"
       },
       "fr": {
@@ -71,13 +81,17 @@
         "src": "perspectives/images/argentina-england-lautaro-celebration.webp",
         "alt": "Lautaro Martínez celebrates for Argentina"
       }
-    ]
+    ],
+    "category": "Football",
+    "imageAlt": "Archival and contemporary scenes from the Argentina and England football rivalry",
+    "readMinutes": 3,
+    "thumbnail": "image/portfolio/essay-before-argentina-england-2026.webp"
   },
   {
     "id": "before-argentina-switzerland-2026",
     "title": "Before Argentina vs. Switzerland",
     "date": "2026-07-11",
-    "summary": "A personal World Cup journey with Messi, from the sadness of 2018 to the catharsis of Qatar and the memories that became part of who I am.",
+    "summary": "From the disappointment of 2018 to the joy of Qatar, following Messi has become a way of marking time.",
     "imageUrl": "perspectives/images/messi-argentina-2022-world-cup.jpg",
     "markdownFile": "perspectives/before-argentina-switzerland-2026.md",
     "galleryImages": [
@@ -89,46 +103,70 @@
         "src": "perspectives/images/leo-messi-watch-party.jpg",
         "alt": "A room of people watching Messi on a projection screen"
       }
-    ]
+    ],
+    "category": "Football",
+    "imageAlt": "Lionel Messi in Argentina colors at the 2022 World Cup",
+    "readMinutes": 18,
+    "thumbnail": "image/portfolio/essay-before-argentina-switzerland-2026.webp"
   },
   {
     "id": "ai-non-human-consciousness",
     "title": "Artificial Intelligence and Non-Human Consciousness",
     "date": "2026-05-04",
-    "summary": "AI may eventually develop machine-specific consciousness, but not human consciousness shaped by embodiment, biological drives, and mortality.",
+    "summary": "Could a machine have a point of view without sharing our senses, bodies, or fears?",
     "imageUrl": "perspectives/images/ai-non-human-consciousness-cover.jpg",
-    "markdownFile": "perspectives/ai-non-human-consciousness.md"
+    "markdownFile": "perspectives/ai-non-human-consciousness.md",
+    "category": "Technology",
+    "imageAlt": "An illustrated robotic head faces a figure near a window",
+    "readMinutes": 4,
+    "thumbnail": "image/portfolio/essay-ai-non-human-consciousness.webp"
   },
   {
     "id": "fire-from-silicon-valley",
     "title": "Fire from Silicon Valley",
     "date": "2026-03-04",
-    "summary": "By chance, I attended an AI workshop at Columbia University last week. It left me with a whirlwind of emotions. On one hand, I was awestruck by the current success and future potential of AI; on the other, I found myself standing once again at a major crossroads in my life.",
+    "summary": "A workshop at Columbia sent me back to an old ambition and eventually onto a flight to San Francisco.",
     "imageUrl": "perspectives/images/silicon-valley-fire-1.jpg",
-    "markdownFile": "perspectives/fire-from-silicon-valley.md"
+    "markdownFile": "perspectives/fire-from-silicon-valley.md",
+    "category": "Technology",
+    "imageAlt": "The Golden Gate Bridge disappearing into fog",
+    "readMinutes": 4,
+    "thumbnail": "image/portfolio/essay-fire-from-silicon-valley.webp"
   },
   {
     "id": "philosophy-ai",
     "title": "Philosophy and AI",
     "date": "2026-02-10",
-    "summary": "A reflection on how AI systems reshape the way we define reasoning, judgment, and responsibility.",
+    "summary": "A short note on reasoning, judgment, and responsibility in the age of AI.",
     "imageUrl": "perspectives/images/silicon-valley-fire-2.jpg",
-    "markdownFile": "perspectives/philosophy-ai.md"
+    "markdownFile": "perspectives/philosophy-ai.md",
+    "category": "Philosophy",
+    "imageAlt": "The San Francisco skyline below a layer of cloud",
+    "readMinutes": 1,
+    "thumbnail": "image/portfolio/essay-philosophy-ai.webp"
   },
   {
     "id": "Thoughts-about-Chicago-and-the-Rust-belt",
     "title": "Thoughts about Chicago and the Rust belt",
     "date": "2026-05-09",
-    "summary": "When I back to Chicago I feel it.",
+    "summary": "From Willis Tower, I wondered what the word decline misses about the changing economy of the Rust Belt.",
     "imageUrl": "perspectives/images/Chicago-1.jpg",
-    "markdownFile": "perspectives/Thoughts-about-Chicago-and-the-Rust-belt.md"
+    "markdownFile": "perspectives/Thoughts-about-Chicago-and-the-Rust-belt.md",
+    "category": "Markets",
+    "imageAlt": "Chicago and Lake Michigan at dusk from Willis Tower",
+    "readMinutes": 3,
+    "thumbnail": "image/portfolio/essay-thoughts-about-chicago-and-the-rust-belt.webp"
   },
   {
     "id": "msba-notes",
     "title": "MSBA Learning Notes",
     "date": "2025-12-02",
-    "summary": "How coursework in statistics and product thinking can be translated into practical project delivery.",
+    "summary": "A short note on turning statistics coursework into a useful project.",
     "imageUrl": "perspectives/images/silicon-valley-fire-3.jpg",
-    "markdownFile": "perspectives/msba-notes.md"
+    "markdownFile": "perspectives/msba-notes.md",
+    "category": "MSBA",
+    "imageAlt": "An AI billboard along a Bay Area roadside",
+    "readMinutes": 1,
+    "thumbnail": "image/portfolio/essay-msba-notes.webp"
   }
 ]
