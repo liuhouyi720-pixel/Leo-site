@@ -1,0 +1,166 @@
+[
+  {
+    "src": "projects/healthcare-case-competition/images/presentation.jpg",
+    "title": "At the National Finals",
+    "caption": "Our Gies team presented a growth plan for Imagine Pediatrics at Vanderbilt University.",
+    "alt": "Three students presenting at the Cornell–Vanderbilt Healthcare Case Competition",
+    "wide": true,
+    "source": { "label": "Beyond the Financial Model", "href": "projects/healthcare-case-competition/" },
+    "enabled": true
+  },
+  {
+    "src": "projects/healthcare-case-competition/images/vanderbilt.jpg",
+    "title": "November at Vanderbilt",
+    "caption": "Autumn light on the steps between Vanderbilt’s brick buildings.",
+    "alt": "Sunlit steps and a large tree between two brick buildings on campus",
+    "source": { "label": "Rethinking American Healthcare", "href": "article.html?id=rethinking-american-healthcare" },
+    "enabled": true
+  },
+  {
+    "src": "projects/healthcare-case-competition/images/great-room.jpg",
+    "title": "Ingram Great Room",
+    "caption": "A moment in the Great Room during the healthcare case competition in Nashville.",
+    "alt": "A speaker at a Vanderbilt lectern facing participants seated at round tables",
+    "source": { "label": "Beyond the Financial Model", "href": "projects/healthcare-case-competition/#opening" },
+    "enabled": true
+  },
+  {
+    "src": "projects/healthcare-case-competition/images/team.jpg",
+    "title": "Together in Nashville",
+    "caption": "Three graduate programs brought us together to represent Gies at the national finals.",
+    "alt": "The three student presenters with two other attendees in a bright atrium",
+    "wide": true,
+    "source": { "label": "Beyond the Financial Model", "href": "projects/healthcare-case-competition/#team" },
+    "enabled": true
+  },
+  {
+    "src": "projects/healthcare-case-competition/images/nashville.jpg",
+    "title": "Nashville at Dusk",
+    "caption": "The last light of the day reflected in the windows along Division Street.",
+    "alt": "Traffic under a pink sky at Division Street in Nashville",
+    "source": { "label": "Beyond the Financial Model", "href": "projects/healthcare-case-competition/#business" },
+    "enabled": true
+  },
+  {
+    "src": "image/Four of July.jpg",
+    "title": "Fourth of July",
+    "caption": "For a few seconds, the fireworks lit up the smoke more brightly than the skyline behind it.",
+    "alt": "Fireworks above a crowd and a skyline partly hidden by smoke",
+    "source": { "label": "View on the homepage", "href": "index.html" },
+    "enabled": true
+  },
+  {
+    "src": "image/IMG_2191.jpg",
+    "title": "On the Trail",
+    "caption": "A pause on a sunny stretch of trail. This is the portrait I use on my About page.",
+    "alt": "Leo standing on a hillside trail under a blue sky",
+    "source": { "label": "About Leo", "href": "who-am-i.html" },
+    "enabled": true
+  },
+  {
+    "src": "perspectives/images/ai-non-human-consciousness-body.jpg",
+    "title": "Optimus in the Crowd",
+    "caption": "When a robot gestures like a person, how much of what we see in it comes from us?",
+    "alt": "A white humanoid robot gesturing among people at an event",
+    "source": { "label": "Artificial Intelligence and Non-Human Consciousness", "href": "article.html?id=ai-non-human-consciousness" },
+    "enabled": true
+  },
+  {
+    "src": "perspectives/images/ai-non-human-consciousness-cover.jpg",
+    "title": "A Machine's Point of View",
+    "caption": "The cover of my essay on what it might feel like to be a machine.",
+    "alt": "Illustration of a transparent robotic head facing a figure by a window",
+    "source": { "label": "Artificial Intelligence and Non-Human Consciousness", "href": "article.html?id=ai-non-human-consciousness" },
+    "enabled": true
+  },
+  {
+    "src": "perspectives/images/Chicago-1.jpg",
+    "title": "From Willis Tower",
+    "caption": "From this high up, the Chicago River is a thin ribbon between the towers.",
+    "alt": "Downtown Chicago and Lake Michigan seen from Willis Tower at dusk",
+    "source": { "label": "Thoughts about Chicago and the Rust belt", "href": "article.html?id=Thoughts-about-Chicago-and-the-Rust-belt" },
+    "enabled": true
+  },
+  {
+    "src": "perspectives/images/Chicago-2.jpg",
+    "title": "Chicago After Sunset",
+    "caption": "As the lake turns dark, the streetlights trace the city grid all the way to the horizon.",
+    "alt": "Illuminated Chicago streets stretching along Lake Michigan",
+    "source": { "label": "Thoughts about Chicago and the Rust belt", "href": "article.html?id=Thoughts-about-Chicago-and-the-Rust-belt" },
+    "enabled": true
+  },
+  {
+    "src": "perspectives/images/Ludwig-Wittgenstein.jpg",
+    "title": "Ludwig Wittgenstein",
+    "caption": "Wittgenstein's work on language helped me frame a question about how we describe machine consciousness.",
+    "alt": "Black-and-white portrait of Ludwig Wittgenstein in profile",
+    "source": { "label": "Artificial Intelligence and Non-Human Consciousness", "href": "article.html?id=ai-non-human-consciousness" },
+    "enabled": true
+  },
+  {
+    "src": "perspectives/images/silicon-valley-fire-1.jpg",
+    "title": "Golden Gate in Fog",
+    "caption": "The far tower fades into the fog. This view opens my essay about wanting to return to the Bay Area.",
+    "alt": "Golden Gate Bridge disappearing into low clouds beyond green hills",
+    "source": { "label": "Fire from Silicon Valley", "href": "article.html?id=fire-from-silicon-valley" },
+    "enabled": true
+  },
+  {
+    "src": "perspectives/images/silicon-valley-fire-2.jpg",
+    "title": "Across the Bay",
+    "caption": "A low ceiling of clouds hangs over San Francisco, just above the tallest buildings.",
+    "alt": "San Francisco skyline seen across gray water under heavy clouds",
+    "source": { "label": "Fire from Silicon Valley", "href": "article.html?id=fire-from-silicon-valley" },
+    "enabled": true
+  },
+  {
+    "src": "perspectives/images/silicon-valley-fire-3.jpg",
+    "title": "AI on the Roadside",
+    "caption": "A billboard for AI agents, seen through a car window on a gray day in the Bay Area.",
+    "alt": "Red and blue AI billboard above a roadside barrier",
+    "source": { "label": "Fire from Silicon Valley", "href": "article.html?id=fire-from-silicon-valley" },
+    "enabled": true
+  },
+  {
+    "src": "image/Griffith observatory LA.jpg",
+    "title": "Griffith Observatory",
+    "caption": "A streak of orange cloud rises behind the Astronomers Monument in Los Angeles.",
+    "alt": "Visitors silhouetted against the sunset at Griffith Observatory",
+    "enabled": true
+  },
+  {
+    "src": "image/Rainning Yosemite.jpg",
+    "title": "Rain in Yosemite",
+    "caption": "Through a rain-streaked windshield, the granite peaks almost blend into the clouds.",
+    "alt": "Misty Yosemite cliffs seen through a car windshield with raindrops",
+    "enabled": true
+  },
+  {
+    "src": "image/SpaceX rocket launch in CA (shot at LA).jpg",
+    "title": "SpaceX Launch",
+    "caption": "From Los Angeles, the launch left a thin, twisting trail of light above the city.",
+    "alt": "A pale rocket trail across the night sky over Los Angeles",
+    "enabled": true
+  },
+  {
+    "src": "image/Sunrise in NYC (view from my room).jpg",
+    "title": "Sunrise in NYC",
+    "caption": "An early-morning New York skyline view captured directly from my room.",
+    "alt": "Sunrise over New York City viewed from a room window",
+    "enabled": true
+  },
+  {
+    "src": "image/Sunset in Princeton.jpg",
+    "title": "Sunset in Princeton",
+    "caption": "The last pink light of the day follows the tracks out of Princeton.",
+    "alt": "Railway platform and overhead wires against a pink sunset in Princeton",
+    "enabled": true
+  },
+  {
+    "src": "image/Try to find the same location where our great leader stood at.jpg",
+    "title": "Finding the Same Spot",
+    "caption": "I tried to stand in the same spot as the subject of an old photograph of the Golden Gate Bridge.",
+    "alt": "Leo in a blue jacket standing in front of the Golden Gate Bridge",
+    "enabled": true
+  }
+]
