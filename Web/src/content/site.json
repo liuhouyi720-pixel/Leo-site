@@ -1,0 +1,15 @@
+{
+  "brandName": "Leo's Site",
+  "resumePath": "/Resume Houyi LIU.pdf",
+  "linkedinUrl": "https://www.linkedin.com/in/houyi-liu-leo",
+  "handshakeUrl": "https://app.joinhandshake.com/profiles/houyi_leo",
+  "defaultEmail": "houyi.leo@example.com",
+  "contactEmail": "liuhy0720@outlook.com",
+  "navLinks": [
+    { "label": "About", "href": "/who-am-i" },
+    { "label": "Experience", "href": "/my-experience" },
+    { "label": "Projects", "href": "/projects" },
+    { "label": "Perspectives", "href": "/perspectives" },
+    { "label": "Gallery", "href": "/gallery" }
+  ]
+}

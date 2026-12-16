@@ -1,0 +1,72 @@
+{
+  "hero": {
+    "title": "Leo's Site",
+    "description": "Business analytics, AI consulting, and project thinking translated into clear stories, practical frameworks, and shipped work.",
+    "image": {
+      "src": "/image/Four of July.jpg",
+      "alt": "Hero image"
+    },
+    "actions": [
+      { "label": "About Me", "href": "/who-am-i", "variant": "primary" },
+      { "label": "Read Perspectives", "href": "/perspectives", "variant": "light" }
+    ]
+  },
+  "currentFocus": {
+    "heading": "Current Focus",
+    "cards": [
+      {
+        "title": "Enterprise AI Delivery",
+        "description": "Building practical AI workflows that can be adopted by real teams.",
+        "image": { "src": "/image/focus-enterprise-ai-delivery.png", "alt": "Experience" }
+      },
+      {
+        "title": "Business Analytics",
+        "description": "Turning noisy data into clear decisions and measurable impact.",
+        "image": { "src": "/image/focus-business-analytics.png", "alt": "Analytics" }
+      },
+      {
+        "title": "Research to Action",
+        "description": "Connecting academic thinking with execution in consulting contexts.",
+        "image": { "src": "/image/focus-research-to-action.png", "alt": "Research" }
+      }
+    ]
+  },
+  "howIWork": {
+    "heading": "How I Work",
+    "items": [
+      {
+        "title": "Structured Discovery",
+        "description": "Clarify goals, constraints, and hidden assumptions before building."
+      },
+      {
+        "title": "Fast Iteration",
+        "description": "Prototype quickly, validate with feedback, and improve in short loops."
+      },
+      {
+        "title": "Durable Outcomes",
+        "description": "Deliver artifacts and systems that teams can keep using after handoff."
+      }
+    ],
+    "actions": [
+      { "label": "See Experience", "href": "/my-experience", "variant": "primary" },
+      { "label": "Who Am I", "href": "/who-am-i", "variant": "light" }
+    ],
+    "image": {
+      "src": "/image/focus-research-to-action.png",
+      "alt": "A workspace with research notes, planning diagrams, and an analytics dashboard",
+      "width": 1448,
+      "height": 1086
+    }
+  },
+  "latestPerspectives": {
+    "heading": "Latest Perspectives",
+    "count": 4
+  },
+  "ctaStrip": {
+    "heading": "Let's Build Something Useful",
+    "actions": [
+      { "label": "Contact", "href": "mailto:houyi.leo@example.com", "variant": "primary" },
+      { "label": "Read More", "href": "/perspectives", "variant": "light" }
+    ]
+  }
+}

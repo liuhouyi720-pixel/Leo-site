@@ -1,0 +1,74 @@
+{
+  "eyebrow": "Finance · Analytics · Applied AI",
+  "title": "Experience",
+  "intro": "From testing the reliability of ESG data in Shanghai to modeling pediatric care in Nashville.",
+  "work": [
+    {
+      "period": [
+        { "datetime": "2025-01", "label": "Jan" },
+        { "datetime": "2025-05", "label": "May 2025" }
+      ],
+      "location": "Shanghai",
+      "organization": "J.P. Morgan Securities (China) Co., Ltd.",
+      "role": "M&A Intern, Investment Banking Division",
+      "bullets": [
+        "Reviewed an ESG data provider's financial, regulatory, and product materials for preliminary due diligence.",
+        "Examined how its carbon emissions data was sourced, calculated, and audited.",
+        "Prepared diligence checklists and coordinated accounting and legal documents for the deal team."
+      ]
+    },
+    {
+      "period": [
+        { "datetime": "2024-12", "label": "Dec 2024" },
+        { "datetime": "2025-05", "label": "May 2025" }
+      ],
+      "location": "Shanghai, remote",
+      "organization": "Huaxi Securities",
+      "role": "Research Assistant, Machinery Industry Team",
+      "description": "Researched China's A-share machinery sector. I used Bloomberg and academic data to build Excel models of stock volatility and industry growth for thematic reports."
+    },
+    {
+      "period": [
+        { "datetime": "2024-07", "label": "Jul" },
+        { "datetime": "2024-09", "label": "Sep 2024" }
+      ],
+      "location": "Chengdu",
+      "organization": "Vanho Securities",
+      "role": "Debt Capital Markets Intern, Investment Banking Department",
+      "description": "Modeled income and capital spending to assess a bond issuer's ability to repay. Coordinated supporting documents with auditors and legal counsel."
+    },
+    {
+      "period": [
+        { "datetime": "2023-07", "label": "Jul" },
+        { "datetime": "2023-08", "label": "Aug 2023" }
+      ],
+      "location": "Chengdu",
+      "organization": "China Household Finance Survey and Research Center",
+      "role": "Quality Control Supervisor",
+      "description": "Audited more than 800 household financial datasets for logic errors and helped improve the Hubei team's field sampling workflow."
+    }
+  ],
+  "education": [
+    {
+      "period": [
+        { "datetime": "2026-08", "label": "Aug 2026" },
+        { "datetime": "2027-12", "label": "Dec 2027" }
+      ],
+      "periodSuffix": "(expected)",
+      "location": "Urbana, IL",
+      "organization": "Gies College of Business, University of Illinois Urbana-Champaign",
+      "role": "Master of Science in Business Analytics",
+      "description": "Coursework in enterprise database management, machine learning in finance, and data storytelling."
+    },
+    {
+      "period": [
+        { "datetime": "2022-09", "label": "Sep 2022" },
+        { "datetime": "2026-06", "label": "Jun 2026" }
+      ],
+      "location": "New York, NY",
+      "organization": "Zicklin School of Business, Baruch College (CUNY)",
+      "role": "Bachelor of Business Administration in Accounting · Joint program with SWUFE",
+      "description": "Studied financial accounting, strategic management, and corporate finance."
+    }
+  ]
+}

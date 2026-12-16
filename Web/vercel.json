@@ -15,10 +15,6 @@
     {
       "source": "/my-experience.json",
       "destination": "/gallery.json"
-    },
-    {
-      "source": "/article/:id",
-      "destination": "/article.html?id=:id"
     }
   ]
 }
