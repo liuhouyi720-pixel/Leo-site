@@ -5,51 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Experience | Leo's Site</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="experience.css">
 </head>
-<body>
+<body class="experience-page">
   <header class="site-header">
     <div class="container">
       <a class="brand" href="index.html">Leo's Site</a>
       <nav class="nav-links">
         <a href="who-am-i.html">About</a>
-        <a href="my-experience.html">Experience</a>
+        <a href="my-experience.html" aria-current="page">Experience</a>
         <a href="projects.html">Projects</a>
         <a href="perspectives.html">Perspectives</a>
+        <a href="gallery.html">Gallery</a>
         <a href="who-am-i.html#contact-me" class="nav-btn">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="page-main">
-    <section class="container photo-gallery-wrap">
-      <h1 class="sr-only">Photo Gallery</h1>
-      <div id="photo-gallery" class="photo-gallery" aria-live="polite"></div>
+  <main class="container page-main">
+    <header class="experience-intro">
+      <p class="experience-meta">Finance &middot; Analytics &middot; Applied AI</p>
+      <h1>Experience</h1>
+      <p>From testing the reliability of ESG data in Shanghai to modeling pediatric care in Nashville.</p>
+    </header>
+
+    <section class="experience-section" aria-labelledby="work">
+      <h2 id="work">Work experience</h2>
+      <div class="timeline">
+        <article>
+          <p class="experience-meta"><time datetime="2025-01">Jan</time> &ndash; <time datetime="2025-05">May 2025</time> &middot; Shanghai</p>
+          <h3>J.P. Morgan Securities (China) Co., Ltd.</h3>
+          <p class="role">M&amp;A Intern, Investment Banking Division</p>
+          <ul>
+            <li>Reviewed an ESG data provider's financial, regulatory, and product materials for preliminary due diligence.</li>
+            <li>Examined how its carbon emissions data was sourced, calculated, and audited.</li>
+            <li>Prepared diligence checklists and coordinated accounting and legal documents for the deal team.</li>
+          </ul>
+        </article>
+
+        <article>
+          <p class="experience-meta"><time datetime="2024-12">Dec 2024</time> &ndash; <time datetime="2025-05">May 2025</time> &middot; Shanghai, remote</p>
+          <h3>Huaxi Securities</h3>
+          <p class="role">Research Assistant, Machinery Industry Team</p>
+          <p>Researched China's A-share machinery sector. I used Bloomberg and academic data to build Excel models of stock volatility and industry growth for thematic reports.</p>
+        </article>
+
+        <article>
+          <p class="experience-meta"><time datetime="2024-07">Jul</time> &ndash; <time datetime="2024-09">Sep 2024</time> &middot; Chengdu</p>
+          <h3>Vanho Securities</h3>
+          <p class="role">Debt Capital Markets Intern, Investment Banking Department</p>
+          <p>Modeled income and capital spending to assess a bond issuer's ability to repay. Coordinated supporting documents with auditors and legal counsel.</p>
+        </article>
+
+        <article>
+          <p class="experience-meta"><time datetime="2023-07">Jul</time> &ndash; <time datetime="2023-08">Aug 2023</time> &middot; Chengdu</p>
+          <h3>China Household Finance Survey and Research Center</h3>
+          <p class="role">Quality Control Supervisor</p>
+          <p>Audited more than 800 household financial datasets for logic errors and helped improve the Hubei team's field sampling workflow.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience-section" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div class="timeline">
+        <article>
+          <p class="experience-meta"><time datetime="2026-08">Aug 2026</time> &ndash; <time datetime="2027-12">Dec 2027</time> (expected) &middot; Urbana, IL</p>
+          <h3>Gies College of Business, University of Illinois Urbana-Champaign</h3>
+          <p class="role">Master of Science in Business Analytics</p>
+          <p>Coursework in enterprise database management, machine learning in finance, and data storytelling.</p>
+        </article>
+
+        <article>
+          <p class="experience-meta"><time datetime="2022-09">Sep 2022</time> &ndash; <time datetime="2026-06">Jun 2026</time> &middot; New York, NY</p>
+          <h3>Zicklin School of Business, Baruch College (CUNY)</h3>
+          <p class="role">Bachelor of Business Administration in Accounting &middot; Joint program with SWUFE</p>
+          <p>Studied financial accounting, strategic management, and corporate finance.</p>
+        </article>
+      </div>
     </section>
   </main>
-
-  <dialog id="photo-viewer" class="photo-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-caption">
-    <div class="viewer-stage">
-      <img id="viewer-image" alt="">
-      <button type="button" class="viewer-control viewer-close" aria-label="Close viewer" autofocus>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg>
-      </button>
-      <button type="button" class="viewer-control viewer-prev" aria-label="Previous photo">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg>
-      </button>
-      <button type="button" class="viewer-control viewer-next" aria-label="Next photo">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5l7 7-7 7"/></svg>
-      </button>
-      <span id="viewer-count"></span>
-    </div>
-    <div class="viewer-details" aria-live="polite" aria-atomic="true">
-      <h2 id="viewer-title"></h2>
-      <p id="viewer-caption"></p>
-      <a id="viewer-source" hidden>
-        <span></span>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </a>
-    </div>
-  </dialog>
 
   <footer class="footer section">
     <div class="container">
@@ -70,6 +105,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="who-am-i.html">About</a></li>
             <li><a href="projects.html">Projects</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
           </ul>
         </div>
         <div>
@@ -89,135 +125,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    function humanizeFileName(filePath) {
-      const name = (filePath || '')
-        .split('/')
-        .pop()
-        .replace(/\.[^/.]+$/, '')
-        .replace(/[-_]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      if (!name) {
-        return 'Untitled Photo';
-      }
-
-      return name.replace(/\b\w/g, function capitalize(letter) {
-        return letter.toUpperCase();
-      });
-    }
-
-    const viewer = document.getElementById('photo-viewer');
-    const viewerImage = document.getElementById('viewer-image');
-    const sourceLink = document.getElementById('viewer-source');
-    const prev = viewer.querySelector('.viewer-prev');
-    const next = viewer.querySelector('.viewer-next');
-    let photos = [];
-    let current = 0;
-
-    function showPhoto(index) {
-      current = (index + photos.length) % photos.length;
-      const photo = photos[current];
-      viewerImage.src = photo.src;
-      viewerImage.alt = photo.alt || photo.title;
-      document.getElementById('viewer-count').textContent = `${current + 1} / ${photos.length}`;
-      document.getElementById('viewer-title').textContent = photo.title;
-      document.getElementById('viewer-caption').textContent = photo.caption || '';
-
-      const source = photo.source;
-      if (!source && document.activeElement === sourceLink) next.focus();
-      sourceLink.hidden = !source;
-      if (source) {
-        sourceLink.href = source.href;
-        sourceLink.querySelector('span').textContent = source.label;
-      } else {
-        sourceLink.removeAttribute('href');
-      }
-    }
-
-    viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
-    prev.addEventListener('click', () => showPhoto(current - 1));
-    next.addEventListener('click', () => showPhoto(current + 1));
-    viewer.addEventListener('keydown', (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === 'ArrowLeft') showPhoto(current - 1);
-      if (event.key === 'ArrowRight') showPhoto(current + 1);
-    });
-
-    let touchStart;
-    viewerImage.addEventListener('touchstart', (event) => {
-      touchStart = event.touches.length === 1 && !(window.visualViewport?.scale > 1)
-        ? event.touches[0] : null;
-    }, { passive: true });
-    // Keep horizontal swipes from starting a fling that consumes the next tap.
-    viewerImage.addEventListener('touchmove', (event) => {
-      if (!touchStart || !event.cancelable) return;
-      const dx = event.touches[0].clientX - touchStart.clientX;
-      const dy = event.touches[0].clientY - touchStart.clientY;
-      if (Math.abs(dx) > Math.abs(dy)) event.preventDefault();
-    }, { passive: false });
-    viewerImage.addEventListener('touchend', (event) => {
-      if (!touchStart) return;
-      const dx = event.changedTouches[0].clientX - touchStart.clientX;
-      const dy = event.changedTouches[0].clientY - touchStart.clientY;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-        showPhoto(current + (dx < 0 ? 1 : -1));
-      }
-    });
-
-    function createGalleryCard(photo, index) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'gallery-card';
-      if (photo.wide) button.classList.add('gallery-card-wide');
-      button.setAttribute('aria-haspopup', 'dialog');
-      button.setAttribute('aria-label', 'View photo: ' + photo.title);
-      button.innerHTML = `
-        <span class="gallery-card-inner">
-          <img class="gallery-face" loading="lazy" decoding="async">
-          <span class="gallery-face gallery-face-back" aria-hidden="true">
-            <strong></strong>
-            <span></span>
-          </span>
-        </span>`;
-      const img = button.querySelector('img');
-      img.alt = photo.alt || photo.title;
-      img.src = photo.src;
-      button.querySelector('strong').textContent = photo.title;
-      button.querySelector('.gallery-face-back span').textContent = photo.caption || '';
-      button.addEventListener('click', () => {
-        showPhoto(index);
-        viewer.showModal();
-      });
-      return button;
-    }
-
-    async function loadExperience() {
-      const gallery = document.getElementById('photo-gallery');
-
-      try {
-        const response = await fetch('my-experience.json');
-        if (!response.ok) throw new Error('Unable to load gallery');
-        const items = await response.json();
-        photos = items.filter(item => item?.src && item.enabled !== false)
-          .map(item => ({ ...item, title: item.title?.trim() || humanizeFileName(item.src) }));
-
-        if (photos.length === 0) {
-          gallery.innerHTML = '<p class="gallery-message">No photos available.</p>';
-          return;
-        }
-
-        prev.hidden = next.hidden = photos.length < 2;
-        gallery.replaceChildren(...photos.map(createGalleryCard));
-      } catch (error) {
-        gallery.innerHTML = '<p class="gallery-message">Unable to load photos.</p>';
-      }
-    }
-
-    loadExperience();
-  </script>
 </body>
 </html>
-
