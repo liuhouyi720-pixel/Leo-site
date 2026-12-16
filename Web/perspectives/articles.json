@@ -1,5 +1,34 @@
 [
   {
+    "id": "follow-my-heart",
+    "title": "Follow My Heart, Wherever It Leads",
+    "date": "2026-12-16",
+    "summary": "Reflections on conscience, courage, and the American Dream",
+    "imageUrl": "perspectives/images/follow-my-heart/hands.webp",
+    "imageOrientation": "portrait",
+    "imageAlt": "Two people clasp hands beneath the Chinatown gate as marchers hold a banner in memory of Jacky Liang",
+    "imageCaption": "Chicago’s Chinatown, December 12, 2026",
+    "markdownFile": "perspectives/follow-my-heart.md",
+    "defaultLanguage": "en",
+    "translations": {
+      "en": {
+        "label": "English",
+        "title": "Follow My Heart, Wherever It Leads",
+        "summary": "Reflections on conscience, courage, and the American Dream",
+        "markdownFile": "perspectives/follow-my-heart.md"
+      },
+      "zh": {
+        "label": "中文",
+        "title": "无问西东",
+        "summary": "关于良知、勇气与美国梦的思考",
+        "imageAlt": "芝加哥唐人街牌楼下，两只手紧握在一起，身后的人群举着追思梁杰财的横幅",
+        "imageCaption": "芝加哥唐人街，2026 年 12 月 12 日",
+        "markdownFile": "perspectives/follow-my-heart-zh.md"
+      }
+    },
+    "galleryImages": []
+  },
+  {
     "id": "rethinking-american-healthcare",
     "title": "Rethinking American Healthcare",
     "date": "2026-12-15",

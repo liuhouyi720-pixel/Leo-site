@@ -953,6 +953,11 @@ html:has(.photo-viewer[open]) {
   margin: 0 0 1.2em;
 }
 
+.article-content:lang(zh) {
+  line-height: 1.85;
+  line-break: strict;
+}
+
 .article-content a {
   text-decoration: underline;
   text-underline-offset: .15em;
@@ -982,6 +987,16 @@ html:has(.photo-viewer[open]) {
   max-height: 820px;
   object-fit: contain;
   background: #111;
+}
+
+.article-content figure.article-figure--full.article-figure--portrait {
+  max-width: 615px;
+  margin-inline: auto;
+}
+
+.article-content figure.article-figure--full img {
+  height: auto;
+  max-height: none;
 }
 
 .article-content figcaption {

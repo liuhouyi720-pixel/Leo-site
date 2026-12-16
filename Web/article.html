@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Article | Leo's Site</title>
-  <link rel="stylesheet" href="style.css?v=20261124a">
+  <link rel="stylesheet" href="style.css?v=20261216">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
 </head>
 <body>
@@ -87,7 +87,7 @@
     const fallbackImage = 'perspectives/images/silicon-valley-fire-1.jpg';
 
     function formatDate(value, language = 'en') {
-      const locale = language === 'fr' ? 'fr-FR' : 'en-US';
+      const locale = { en: 'en-US', fr: 'fr-FR', zh: 'zh-CN' }[language] || 'en-US';
       return new Date(`${value}T00:00:00`).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' });
     }
 
@@ -229,10 +229,10 @@
         titleEl.textContent = translation.title;
         subtitleEl.textContent = `${formatDate(selected.date, translation.language)} - ${translation.summary}`;
         imageEl.src = selected.imageUrl;
-        imageEl.alt = selected.imageAlt || translation.title;
+        imageEl.alt = translation.imageAlt || selected.imageAlt || translation.title;
         imageEl.parentElement.classList.toggle('article-lead-image--portrait', selected.imageOrientation === 'portrait');
-        imageCaptionEl.textContent = selected.imageCaption || '';
-        imageCaptionEl.hidden = !selected.imageCaption;
+        imageCaptionEl.textContent = translation.imageCaption || selected.imageCaption || '';
+        imageCaptionEl.hidden = !imageCaptionEl.textContent;
         imageEl.onerror = () => { imageEl.src = fallbackImage; };
         renderLanguageSwitcher(selected, translation.language);
         renderArticleGallery(selected);
