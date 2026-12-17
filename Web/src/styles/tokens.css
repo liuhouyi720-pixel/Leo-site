@@ -1,0 +1,34 @@
+:root {
+  --color-bg: #fafafa;
+  --color-ink: #121212;
+  --color-ink-70: rgb(18 18 18 / 70%);
+  --color-ink-50: rgb(18 18 18 / 50%);
+  --color-ink-30: rgb(18 18 18 / 30%);
+  --color-ink-10: rgb(18 18 18 / 10%);
+  --color-ink-5: rgb(18 18 18 / 5%);
+  --color-white-100: #fafafa;
+  --color-white-60: rgb(250 250 250 / 60%);
+  --scrim-bottom: linear-gradient(180deg, transparent, rgb(18 18 18 / 70%));
+  --page-pad: 32px;
+  --split-gap: 48px;
+  --title: 28px;
+  --heading: 20px;
+  --lead: 18px;
+  --line: 1px solid var(--color-ink-10);
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --title: 24px;
+    --split-gap: 32px;
+  }
+}
+@media (max-width: 809px) {
+  :root {
+    --title: 22px;
+    --heading: 18px;
+    --lead: 16px;
+    --split-gap: 24px;
+    --page-pad: 16px;
+  }
+}

@@ -1,31 +1,24 @@
-'use client';
-
-export function ContactForm() {
+export function ContactForm({ email }: { email: string }) {
   return (
-    <form
-      className="contact-grid"
-      action="mailto:liuhy0720@outlook.com"
-      method="post"
-      encType="text/plain"
-    >
+    <form className="contact-grid" action={'mailto:' + email} method="post" encType="text/plain">
       <div className="input-wrap">
         <label htmlFor="first-name">First name</label>
-        <input id="first-name" name="firstName" type="text" placeholder="Jane" />
+        <input id="first-name" name="firstName" type="text" />
       </div>
       <div className="input-wrap">
         <label htmlFor="last-name">Last name</label>
-        <input id="last-name" name="lastName" type="text" placeholder="Smitherton" />
+        <input id="last-name" name="lastName" type="text" />
       </div>
       <div className="input-wrap input-full">
-        <label htmlFor="email">Email address</label>
-        <input id="email" name="email" type="email" placeholder="email@example.com" />
+        <label htmlFor="email">Email</label>
+        <input id="email" name="email" type="email" required />
       </div>
       <div className="input-wrap input-full">
-        <label htmlFor="message">Your message</label>
-        <textarea id="message" name="message" placeholder="Enter your question or message" />
+        <label htmlFor="message">Message</label>
+        <textarea id="message" name="message" required />
       </div>
-      <button className="submit-btn" type="submit">
-        Submit
+      <button className="button" type="submit">
+        Send message
       </button>
     </form>
   );

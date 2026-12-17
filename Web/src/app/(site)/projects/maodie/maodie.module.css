@@ -1,4 +1,4 @@
-.page { max-width: 1360px; margin: 0 auto; padding: clamp(30px, 5vw, 76px) clamp(20px, 5vw, 72px) 80px; color: #382c23; }
+.page { max-width: 1360px; margin: 0 auto; padding: 96px clamp(20px, 5vw, 72px) 80px; color: #382c23; }
 .back, .notes a { color: #834225; text-underline-offset: .22em; }
 .spread { margin: clamp(24px, 4vw, 58px) 0; display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.55fr); align-items: center; gap: clamp(24px, 4vw, 65px); }
 .intro h1 { font: normal clamp(3.3rem, 5.2vw, 5.8rem)/1.04 Georgia, serif; letter-spacing: -.055em; margin: 0 0 20px; }

@@ -1,64 +1,43 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
+import { useState } from 'react';
 import type { ArticleItem } from '@/lib/types';
 
-const FALLBACK_IMAGE = '/perspectives/images/silicon-valley-fire-1.jpg';
-const INITIAL_VISIBLE = 4;
-const LOAD_MORE_STEP = 8;
+const fallbackImage = '/perspectives/images/silicon-valley-fire-1.jpg';
+const dateFormat = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 
-function formatDateUpper(value: string): string {
-  return new Date(`${value}T00:00:00`)
-    .toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    })
-    .toUpperCase();
-}
-
-interface PerspectivesBrowserProps {
-  articles: ArticleItem[];
-}
-
-export function PerspectivesBrowser({ articles }: PerspectivesBrowserProps) {
-  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
-
-  if (articles.length === 0) {
-    return (
-      <div id="perspectives-grid" className="perspectives-grid" style={{ marginTop: '40px' }}>
-        <p className="perspectives-empty">No articles available.</p>
-      </div>
-    );
-  }
-
-  const visibleArticles = articles.slice(0, visibleCount);
-  const hasMore = visibleCount < articles.length;
-
+export function PerspectivesBrowser({ articles }: { articles: ArticleItem[] }) {
+  const [count, setCount] = useState(4);
   return (
     <>
-      <div id="perspectives-grid" className="perspectives-grid" style={{ marginTop: '40px' }}>
-        {visibleArticles.map((article) => (
+      <section className="perspectives-grid" aria-live="polite">
+        {articles.length === 0 && <p className="perspectives-empty">No articles available.</p>}
+        {articles.slice(0, count).map((article) => (
           <article key={article.id} className="perspective-card">
             <Link
               className="perspective-link"
-              href={`/article/${encodeURIComponent(article.id)}`}
+              href={'/article/' + encodeURIComponent(article.id)}
               aria-label={article.title}
             >
               <img
-                src={article.imageUrl}
-                alt={article.title}
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = FALLBACK_IMAGE;
+                src={article.imageUrl || fallbackImage}
+                alt=""
+                onError={({ currentTarget }) => {
+                  if (currentTarget.getAttribute('src') !== fallbackImage)
+                    currentTarget.src = fallbackImage;
                 }}
               />
-              <span className="perspective-tag">ARTICLE</span>
+              <span className="perspective-tag">Article</span>
               <div className="perspective-panel">
                 <p className="perspective-meta">
-                  <span>ARTICLE</span>
-                  <span>{formatDateUpper(article.date)}</span>
+                  <span>Article</span>
+                  <time dateTime={article.date}>{dateFormat.format(new Date(article.date))}</time>
                 </p>
                 <h2>{article.title}</h2>
                 <p className="perspective-summary">{article.summary}</p>
@@ -69,20 +48,18 @@ export function PerspectivesBrowser({ articles }: PerspectivesBrowserProps) {
             </Link>
           </article>
         ))}
-      </div>
-
-      <div className="perspectives-actions">
-        <button
-          id="view-more-btn"
-          className="perspectives-view-more"
-          type="button"
-          hidden={!hasMore}
-          disabled={!hasMore}
-          onClick={() => setVisibleCount((count) => count + LOAD_MORE_STEP)}
-        >
-          VIEW MORE ↓
-        </button>
-      </div>
+      </section>
+      {articles.length > count && (
+        <div className="perspectives-actions">
+          <button
+            type="button"
+            className="perspectives-view-more"
+            onClick={() => setCount(count + 8)}
+          >
+            VIEW MORE ↓
+          </button>
+        </div>
+      )}
     </>
   );
 }

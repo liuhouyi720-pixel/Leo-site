@@ -2,7 +2,39 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { Showcase } from './Showcase';
+import introductions from '@/content/gallery-intros.json';
 import type { GalleryPhoto } from '@/lib/types';
+
+const summaries: Record<string, string> = introductions;
+
+function PhotoSource({
+  source,
+  onNavigate,
+}: {
+  source: NonNullable<GalleryPhoto['source']>;
+  onNavigate: () => void;
+}) {
+  const path = source.href.split(/[?#]/)[0];
+  const summary = summaries[path];
+  const isProject = path.startsWith('/projects');
+  const isArticle = path.startsWith('/article/');
+  if (!isArticle && !isProject)
+    return (
+      <Link className="source-link" href={source.href} onClick={onNavigate}>
+        {source.label} →
+      </Link>
+    );
+  return (
+    <section className="photo-source">
+      <h3>{source.label}</h3>
+      {summary && <p>{summary}</p>}
+      <Link className="source-link" href={source.href} onClick={onNavigate}>
+        {isProject ? 'View project' : 'Read article'} →
+      </Link>
+    </section>
+  );
+}
 
 interface GalleryViewerProps {
   photos: GalleryPhoto[];
@@ -11,7 +43,7 @@ interface GalleryViewerProps {
 export function GalleryViewer({ photos }: GalleryViewerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const nextBtnRef = useRef<HTMLButtonElement>(null);
-  const sourceLinkRef = useRef<HTMLAnchorElement>(null);
+  const [grid, setGrid] = useState(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -19,12 +51,12 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
     (index: number) => {
       if (photos.length === 0) return;
       const nextIdx = (index + photos.length) % photos.length;
-      if (!photos[nextIdx]?.source && document.activeElement === sourceLinkRef.current) {
+      if (!photos[nextIdx]?.source && document.activeElement?.matches('.source-link')) {
         nextBtnRef.current?.focus();
       }
       setCurrentIndex(nextIdx);
     },
-    [photos]
+    [photos],
   );
 
   const openPhoto = (index: number) => {
@@ -51,47 +83,62 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
 
   return (
     <>
-      <section className="container photo-gallery-wrap">
-        <h1 className="sr-only">Photo Gallery</h1>
-        <div id="photo-gallery" className="photo-gallery" aria-live="polite">
-          {photos.length === 0 ? (
-            <p className="gallery-message">No photos available.</p>
-          ) : (
-            photos.map((photo, index) => (
-              <button
-                key={`${photo.src}-${index}`}
-                type="button"
-                className={`gallery-card${photo.wide ? ' gallery-card-wide' : ''}`}
-                aria-haspopup="dialog"
-                aria-label={`View photo: ${photo.title}`}
-                onClick={() => openPhoto(index)}
-              >
-                <span className="gallery-card-inner">
-                  <img
-                    className="gallery-face"
-                    src={photo.src}
-                    alt={photo.alt || photo.title}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="gallery-face gallery-face-back" aria-hidden="true">
-                    <strong>{photo.title}</strong>
-                    <span>{photo.caption || ''}</span>
-                  </span>
-                </span>
-              </button>
-            ))
-          )}
+      <header className="gallery-heading">
+        <h1>Gallery</h1>
+        <p>Frames from campuses, cities, and the road.</p>
+        <div role="group" aria-label="Gallery layout">
+          <button aria-pressed={!grid} onClick={() => setGrid(false)}>
+            Stack
+          </button>
+          <button aria-pressed={grid} onClick={() => setGrid(true)}>
+            Grid
+          </button>
         </div>
-      </section>
-
+      </header>
+      <Showcase grid={grid}>
+        {photos.length === 0 && <p>No photos available.</p>}
+        {photos.map((photo, index) => (
+          <button
+            key={photo.src}
+            type="button"
+            className={photo.wide ? 'gallery-card wide' : 'gallery-card'}
+            aria-haspopup="dialog"
+            aria-label={'View photo: ' + photo.title}
+            onClick={() => openPhoto(index)}
+          >
+            <img
+              draggable={false}
+              src={photo.src}
+              alt={photo.alt || photo.title}
+              loading="lazy"
+              decoding="async"
+            />
+            <span>{photo.title}</span>
+          </button>
+        ))}
+      </Showcase>
       <dialog
         ref={dialogRef}
         id="photo-viewer"
-        className="photo-viewer"
         aria-labelledby="viewer-title"
         aria-describedby="viewer-caption"
       >
+        <div className="viewer-head">
+          <span>
+            {currentIndex + 1} / {photos.length}
+          </span>
+          <button hidden={!hasMultiple} onClick={() => showPhoto(currentIndex - 1)}>
+            Previous
+          </button>
+          <button
+            hidden={!hasMultiple}
+            ref={nextBtnRef}
+            onClick={() => showPhoto(currentIndex + 1)}
+          >
+            Next
+          </button>
+          <button onClick={() => dialogRef.current?.close()}>Close</button>
+        </div>
         <div className="viewer-stage">
           {currentPhoto && (
             <img
@@ -104,12 +151,8 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
                     ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
                     : null;
               }}
-              onTouchMove={(event) => {
-                const start = touchStartRef.current;
-                if (!start || !event.cancelable) return;
-                const dx = event.touches[0].clientX - start.x;
-                const dy = event.touches[0].clientY - start.y;
-                if (Math.abs(dx) > Math.abs(dy)) event.preventDefault();
+              onTouchCancel={() => {
+                touchStartRef.current = null;
               }}
               onTouchEnd={(event) => {
                 const start = touchStartRef.current;
@@ -123,66 +166,15 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
               }}
             />
           )}
-          <button
-            type="button"
-            className="viewer-control viewer-close"
-            aria-label="Close viewer"
-            autoFocus
-            onClick={() => dialogRef.current?.close()}
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M6 6l12 12M6 18L18 6" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            className="viewer-control viewer-prev"
-            aria-label="Previous photo"
-            hidden={!hasMultiple}
-            onClick={() => showPhoto(currentIndex - 1)}
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M14 5l-7 7 7 7" />
-            </svg>
-          </button>
-          <button
-            ref={nextBtnRef}
-            type="button"
-            className="viewer-control viewer-next"
-            aria-label="Next photo"
-            hidden={!hasMultiple}
-            onClick={() => showPhoto(currentIndex + 1)}
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M10 5l7 7-7 7" />
-            </svg>
-          </button>
-          <span id="viewer-count">
-            {photos.length > 0 ? `${currentIndex + 1} / ${photos.length}` : ''}
-          </span>
         </div>
-        <div className="viewer-details" aria-live="polite" aria-atomic="true">
-          <h2 id="viewer-title">{currentPhoto?.title || ''}</h2>
-          <p id="viewer-caption">{currentPhoto?.caption || ''}</p>
-          {currentPhoto?.source ? (
-            <Link
-              ref={sourceLinkRef}
-              id="viewer-source"
-              href={currentPhoto.source.href}
-              onClick={() => dialogRef.current?.close()}
-            >
-              <span>{currentPhoto.source.label}</span>
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M5 12h14m-6-6 6 6-6 6" />
-              </svg>
-            </Link>
-          ) : (
-            <a ref={sourceLinkRef} id="viewer-source" hidden>
-              <span />
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M5 12h14m-6-6 6 6-6 6" />
-              </svg>
-            </a>
+        <div className="viewer-details" aria-live="polite">
+          <h2 id="viewer-title">{currentPhoto?.title}</h2>
+          <p id="viewer-caption">{currentPhoto?.caption}</p>
+          {currentPhoto?.source && (
+            <PhotoSource
+              source={currentPhoto.source}
+              onNavigate={() => dialogRef.current?.close()}
+            />
           )}
         </div>
       </dialog>
