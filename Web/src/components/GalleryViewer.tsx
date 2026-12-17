@@ -2,7 +2,39 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { Showcase } from './Showcase';
+import introductions from '@/content/gallery-intros.json';
 import type { GalleryPhoto } from '@/lib/types';
+
+const summaries: Record<string, string> = introductions;
+
+function PhotoSource({
+  source,
+  onNavigate,
+}: {
+  source: NonNullable<GalleryPhoto['source']>;
+  onNavigate: () => void;
+}) {
+  const path = source.href.split(/[?#]/)[0];
+  const summary = summaries[path];
+  const isProject = path.startsWith('/projects');
+  const isArticle = path.startsWith('/article/');
+  if (!isArticle && !isProject)
+    return (
+      <Link className="source-link" href={source.href} onClick={onNavigate}>
+        {source.label} →
+      </Link>
+    );
+  return (
+    <section className="photo-source">
+      <h3>{source.label}</h3>
+      {summary && <p>{summary}</p>}
+      <Link className="source-link" href={source.href} onClick={onNavigate}>
+        {isProject ? 'View project' : 'Read article'} →
+      </Link>
+    </section>
+  );
+}
 
 interface GalleryViewerProps {
   photos: GalleryPhoto[];
@@ -11,7 +43,7 @@ interface GalleryViewerProps {
 export function GalleryViewer({ photos }: GalleryViewerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const nextBtnRef = useRef<HTMLButtonElement>(null);
-  const sourceLinkRef = useRef<HTMLAnchorElement>(null);
+  const [grid, setGrid] = useState(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -19,7 +51,7 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
     (index: number) => {
       if (photos.length === 0) return;
       const nextIdx = (index + photos.length) % photos.length;
-      if (!photos[nextIdx]?.source && document.activeElement === sourceLinkRef.current) {
+      if (!photos[nextIdx]?.source && document.activeElement?.matches('.source-link')) {
         nextBtnRef.current?.focus();
       }
       setCurrentIndex(nextIdx);
@@ -51,7 +83,19 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
 
   return (
     <>
-      <section id="photo-gallery" className="photo-gallery">
+      <header className="gallery-heading">
+        <h1>Gallery</h1>
+        <p>Frames from campuses, cities, and the road.</p>
+        <div role="group" aria-label="Gallery layout">
+          <button aria-pressed={!grid} onClick={() => setGrid(false)}>
+            Stack
+          </button>
+          <button aria-pressed={grid} onClick={() => setGrid(true)}>
+            Grid
+          </button>
+        </div>
+      </header>
+      <Showcase grid={grid}>
         {photos.length === 0 && <p>No photos available.</p>}
         {photos.map((photo, index) => (
           <button
@@ -62,11 +106,17 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
             aria-label={'View photo: ' + photo.title}
             onClick={() => openPhoto(index)}
           >
-            <img src={photo.src} alt={photo.alt || photo.title} loading="lazy" decoding="async" />
+            <img
+              draggable={false}
+              src={photo.src}
+              alt={photo.alt || photo.title}
+              loading="lazy"
+              decoding="async"
+            />
             <span>{photo.title}</span>
           </button>
         ))}
-      </section>
+      </Showcase>
       <dialog
         ref={dialogRef}
         id="photo-viewer"
@@ -77,7 +127,6 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
           <span>
             {currentIndex + 1} / {photos.length}
           </span>
-          <h2 id="viewer-title">{currentPhoto?.title}</h2>
           <button hidden={!hasMultiple} onClick={() => showPhoto(currentIndex - 1)}>
             Previous
           </button>
@@ -119,15 +168,13 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
           )}
         </div>
         <div className="viewer-details" aria-live="polite">
+          <h2 id="viewer-title">{currentPhoto?.title}</h2>
           <p id="viewer-caption">{currentPhoto?.caption}</p>
           {currentPhoto?.source && (
-            <Link
-              ref={sourceLinkRef}
-              href={currentPhoto.source.href}
-              onClick={() => dialogRef.current?.close()}
-            >
-              Read: {currentPhoto.source.label} →
-            </Link>
+            <PhotoSource
+              source={currentPhoto.source}
+              onNavigate={() => dialogRef.current?.close()}
+            />
           )}
         </div>
       </dialog>

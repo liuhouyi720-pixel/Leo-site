@@ -1,48 +1,85 @@
-.home {
-  padding-bottom: var(--page-pad);
+.gallery-page:has(.showcase) {
+  min-height: 100svh;
+  padding-inline: 0;
+  padding-bottom: 100px;
 }
-.hero {
-  max-width: 460px;
-  padding-bottom: 32px;
+.gallery-heading {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  margin-bottom: 28px;
 }
-.hero div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-  margin-top: 20px;
+.gallery-heading p {
+  margin: 8px 0 18px;
+  color: var(--color-ink-70);
+}
+.gallery-heading button {
+  padding: 6px 0;
+  color: var(--color-ink-70);
+  border-bottom: 1px solid transparent;
+}
+.gallery-heading button + button {
+  margin-left: 22px;
+}
+.gallery-heading button[aria-pressed='true'] {
+  color: var(--color-ink);
+  border-bottom-color: currentColor;
+  font-weight: 500;
+}
+.gallery-page:has(.showcase) .gallery-heading {
+  margin-left: var(--page-pad);
 }
 .showcase {
+  display: flex;
   isolation: isolate;
-  display: grid;
-  gap: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: 0 var(--page-pad);
+  gap: 8px;
+  scrollbar-width: none;
 }
-@media (min-width: 1200px) and (min-height: 540px) and (prefers-reduced-motion: no-preference) {
-  .home {
+.showcase .gallery-card {
+  flex: none;
+  width: min(82vw, 520px);
+  height: clamp(300px, 100svh - 358px, 680px);
+  scroll-snap-align: center;
+}
+.showcase .gallery-card span {
+  opacity: 1;
+}
+.showcase .gallery-card:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 1000px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .gallery-page:has(.showcase) {
     height: 100dvh;
-    overflow: clip;
-    padding-top: clamp(72px, calc(30dvh - 150px), 120px);
     position: relative;
+    overflow: clip;
+    padding-top: clamp(72px, 13dvh, 120px);
   }
-  body:has(.home) .site-footer {
+  body:has(.gallery-page .showcase) .site-footer {
     display: none;
   }
-  .hero {
-    position: relative;
-    z-index: 10;
+  .gallery-page:has(.showcase) .gallery-heading {
+    max-width: 320px;
+    margin-bottom: 0;
     pointer-events: none;
   }
-  .hero a {
+  .gallery-heading button {
     pointer-events: auto;
   }
   .showcase {
+    display: block;
     position: absolute;
     inset: 0;
-    display: block;
+    overflow: clip;
     touch-action: pan-y;
     user-select: none;
     cursor: grab;
+    scroll-snap-type: none;
   }
-  .showcase .media-card {
+  .showcase .gallery-card {
     position: absolute;
     top: 0;
     left: 0;
@@ -52,42 +89,25 @@
     background: var(--color-bg);
     will-change: transform;
   }
-  .showcase .media-card:not([style]) {
+  .showcase .gallery-card:not([style]) {
     visibility: hidden;
   }
-  .showcase .media-card img {
+  .showcase .gallery-card img {
     opacity: 0.95;
   }
-  .showcase .card-copy {
-    padding: 90px 24px 24px;
+  .showcase .gallery-card span {
     opacity: 0;
-    transition: opacity 0.2s;
+    padding: 72px 24px 24px;
+    font-size: var(--lead);
   }
-  .showcase:not(.dragging) .media-card:is(:hover, :focus-visible) {
+  .showcase:not(.dragging) .gallery-card:is(:hover, :focus-visible) {
     z-index: 150 !important;
   }
-  .showcase:not(.dragging) .media-card:is(:hover, :focus-visible) .card-copy {
-    opacity: 1;
-  }
-  .showcase:not(.dragging) .media-card:is(:hover, :focus-visible) img {
+  .showcase:not(.dragging) .gallery-card:is(:hover, :focus-visible) :is(span, img) {
     opacity: 1;
   }
   .showcase.dragging,
-  .showcase.dragging a {
+  .showcase.dragging button {
     cursor: grabbing;
-  }
-}
-@media (min-width: 1200px) and (max-height: 740px) {
-  .hero h1 {
-    font-size: clamp(22px, 3.5dvh, 26px);
-  }
-  .hero div {
-    margin-top: 12px;
-  }
-}
-@media (min-width: 1200px) and (max-height: 539px),
-  (min-width: 1200px) and (prefers-reduced-motion: reduce) {
-  .showcase {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

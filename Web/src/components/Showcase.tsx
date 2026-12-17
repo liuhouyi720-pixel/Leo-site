@@ -2,16 +2,20 @@
 
 import { useEffect, useRef } from 'react';
 
-export function Showcase({ children }: { children: React.ReactNode }) {
+export function Showcase({ children, grid }: { children: React.ReactNode; grid: boolean }) {
   const stage = useRef<HTMLElement>(null);
   useEffect(() => {
     const root = stage.current!;
-    const cards = Array.from(root.querySelectorAll('a'));
+    if (grid) return;
+    const cards = Array.from(root.querySelectorAll('button'));
+    const viewer = root.parentElement?.querySelector('dialog');
     const desktop = matchMedia(
-      '(min-width: 1200px) and (min-height: 540px) and (prefers-reduced-motion: no-preference)',
+      '(min-width: 1000px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)',
     );
     if (!cards.length) return;
-    let offset = 1.6;
+    // Keep a readable gap between cards even as the collection grows.
+    const slots = Math.min(9, cards.length);
+    let offset = slots * 0.43;
     let speed = 0;
     let frame = 0;
     let last = 0;
@@ -21,8 +25,12 @@ export function Showcase({ children }: { children: React.ReactNode }) {
     function draw() {
       cards.forEach((card, index) => {
         // Wrap outside the viewport. Quadratic spacing compresses the distant end.
-        const position = (index + offset) / cards.length;
-        const depth = position - Math.floor(position);
+        const position = (index + offset) % cards.length;
+        const depth = (position < 0 ? position + cards.length : position) / slots;
+        if (depth >= 1) {
+          card.style.transform = 'translateX(120vw)';
+          return;
+        }
         const x = -37 + 185 * depth - 46 * depth * depth;
         const y = 45 - 0.37 * x;
         const scale = 1.18 - depth * 0.68;
@@ -33,9 +41,9 @@ export function Showcase({ children }: { children: React.ReactNode }) {
     function animate(now: number) {
       const elapsed = Math.min(40, now - last);
       last = now;
-      const paused = root.querySelector('a:hover, a:focus-visible');
-      if (!drag && (!paused || Math.abs(speed) > 0.00001)) {
-        if (!paused) offset += elapsed * 0.000055;
+      const paused = root.querySelector('button:hover, button:focus-visible');
+      if (!drag && !viewer?.open && (!paused || Math.abs(speed) > 0.00001)) {
+        if (!paused) offset -= elapsed * 0.000075;
         offset += speed * elapsed;
         speed *= Math.exp(-elapsed / 165);
         draw();
@@ -44,6 +52,7 @@ export function Showcase({ children }: { children: React.ReactNode }) {
     }
     function changeMode() {
       cancelAnimationFrame(frame);
+      root.scrollLeft = 0;
       if (desktop.matches) {
         draw();
         frame = requestAnimationFrame(animate);
@@ -87,10 +96,10 @@ export function Showcase({ children }: { children: React.ReactNode }) {
       dragged = false;
     }
     function focus(event: FocusEvent) {
-      const card = event.target as HTMLAnchorElement;
+      const card = event.target as HTMLButtonElement;
       if (!desktop.matches || !card.matches(':focus-visible')) return;
       speed = 0;
-      offset = cards.length * 0.46 - cards.indexOf(card);
+      offset = slots * 0.46 - cards.indexOf(card);
       draw();
     }
 
@@ -105,6 +114,8 @@ export function Showcase({ children }: { children: React.ReactNode }) {
     root.addEventListener('focusin', focus);
     return () => {
       cancelAnimationFrame(frame);
+      cards.forEach((card) => card.removeAttribute('style'));
+      root.classList.remove('dragging');
       desktop.removeEventListener('change', changeMode);
       root.removeEventListener('wheel', wheel);
       root.removeEventListener('pointerdown', start);
@@ -114,9 +125,14 @@ export function Showcase({ children }: { children: React.ReactNode }) {
       root.removeEventListener('click', click, true);
       root.removeEventListener('focusin', focus);
     };
-  }, []);
+  }, [grid]);
   return (
-    <section className="showcase" aria-label="Featured projects and essays" ref={stage}>
+    <section
+      id="photo-gallery"
+      className={grid ? 'photo-gallery' : 'showcase'}
+      aria-label="Photographs"
+      ref={stage}
+    >
       {children}
     </section>
   );

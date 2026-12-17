@@ -4,7 +4,7 @@
     "description": "Business analytics, AI consulting, and project thinking translated into clear stories, practical frameworks, and shipped work.",
     "image": {
       "src": "/image/Four of July.jpg",
-      "alt": "Hero image"
+      "alt": "Fourth of July fireworks over the New York skyline"
     },
     "actions": [
       { "label": "About Me", "href": "/who-am-i", "variant": "primary" },
@@ -65,7 +65,7 @@
   "ctaStrip": {
     "heading": "Let's Build Something Useful",
     "actions": [
-      { "label": "Contact", "href": "mailto:houyi.leo@example.com", "variant": "primary" },
+      { "label": "Contact", "href": "/who-am-i#contact-me", "variant": "primary" },
       { "label": "Read More", "href": "/perspectives", "variant": "light" }
     ]
   }

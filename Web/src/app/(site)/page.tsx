@@ -1,51 +1,87 @@
 import Link from 'next/link';
-import { Showcase } from '@/components/Showcase';
-import { MediaCard, projectImage } from '@/components/MediaCard';
-import { getProjects, getSortedArticles } from '@/lib/content';
+import { getHomeContent, getSortedArticles } from '@/lib/content';
+import type { HomeAction } from '@/lib/types';
+import '@/styles/home.css';
+
+function HomeActions({ actions }: { actions: HomeAction[] }) {
+  return (
+    <div className="home-actions">
+      {actions.map((action) => (
+        <Link key={action.href} href={action.href} className={action.variant}>
+          {action.label}
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export default async function HomePage() {
-  const [projects, articles] = await Promise.all([getProjects(), getSortedArticles()]);
-  const featured = projects
-    .filter((item) => item.featured || item.detailUrl)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 4);
-  const work = featured.map((project) => (
-    <MediaCard
-      key={project.id}
-      href={'/projects?id=' + project.id}
-      image={projectImage(project)?.src}
-      title={project.title}
-      meta="Project"
-    />
-  ));
-  const writing = articles
-    .slice(0, 8 - work.length)
-    .map((article) => (
-      <MediaCard
-        key={article.id}
-        href={'/article/' + encodeURIComponent(article.id)}
-        image={article.imageUrl}
-        title={article.title}
-        portrait={article.imageOrientation === 'portrait'}
-        meta="Essay"
-      />
-    ));
-  const cards = work.flatMap((project, i) => (writing[i] ? [project, writing[i]] : [project]));
-  cards.push(...writing.slice(work.length));
-
+  const [home, articles] = await Promise.all([getHomeContent(), getSortedArticles()]);
+  const { hero, currentFocus, howIWork, latestPerspectives, ctaStrip } = home;
+  const dateFormat = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
   return (
     <main className="home">
-      <section className="hero">
-        <h1>
-          Houyi (Leo) Liu builds analytics, financial models, and applied AI tools translated into
-          clear decisions.
-        </h1>
+      <section className="home-hero">
+        <img src={hero.image.src} alt={hero.image.alt} fetchPriority="high" />
         <div>
-          <Link href="/projects">View all projects →</Link>
-          <Link href="/perspectives">Read perspectives →</Link>
+          <h1>{hero.title}</h1>
+          <p>{hero.description}</p>
+          <HomeActions actions={hero.actions} />
         </div>
       </section>
-      <Showcase>{cards}</Showcase>
+
+      <section className="home-section">
+        <h2>{currentFocus.heading}</h2>
+        <div className="home-focus">
+          {currentFocus.cards.map((card) => (
+            <article key={card.title}>
+              <img src={card.image.src} alt={card.image.alt} loading="lazy" />
+              <h3>{card.title}</h3>
+              <p>{card.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-section home-work">
+        <div>
+          <h2>{howIWork.heading}</h2>
+          {howIWork.items.map((item) => (
+            <div key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          ))}
+          <HomeActions actions={howIWork.actions} />
+        </div>
+        <img {...howIWork.image} alt={howIWork.image.alt} loading="lazy" />
+      </section>
+
+      <section className="home-section">
+        <h2>{latestPerspectives.heading}</h2>
+        <div className="home-latest" id="latest-perspectives">
+          {articles.slice(0, latestPerspectives.count).map((item) => (
+            <Link key={item.id} href={'/article/' + encodeURIComponent(item.id)}>
+              <img src={item.imageUrl} alt={item.imageAlt || ''} loading="lazy" />
+              <h3>{item.title}</h3>
+              <time dateTime={item.date}>{dateFormat.format(new Date(item.date))}</time>
+              <p>{item.summary}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-cta">
+        <div className="home-section">
+          <h2>{ctaStrip.heading}</h2>
+          <HomeActions actions={ctaStrip.actions} />
+        </div>
+      </section>
     </main>
   );
 }

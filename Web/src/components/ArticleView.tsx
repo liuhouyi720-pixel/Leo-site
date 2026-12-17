@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArticlePhotos } from './ArticlePhotos';
 import { ArticleCard } from './MediaCard';
 import { getArticles } from '@/lib/content';
 import { renderMarkdownFile } from '@/lib/markdown';
@@ -88,55 +89,61 @@ export async function ArticleView({ articleId, requestedLanguage }: ArticleViewP
   const galleryImages = selected.galleryImages ?? [];
   const related = articles.filter((article) => article.id !== selected.id).slice(0, 3);
   return (
-    <main>
+    <main className="article-page">
       <article className="reader" lang={translation.language}>
-        <header className="article-head">
-          <Link className="back" href="/perspectives">
-            ← Perspectives
-          </Link>
-          <h1 id="article-title">{translation.title}</h1>
-          <time dateTime={selected.date}>{formatDate(selected.date, translation.language)}</time>
-          <p className="lead">{translation.summary}</p>
-          {hasMultipleLanguages && translations && (
-            <nav
-              id="article-language-switcher"
-              className="article-language-switcher"
-              aria-label="Article language"
-            >
-              <div
-                className="article-language-options"
-                role="group"
-                aria-label="Choose article language"
-              >
-                {Object.entries(translations).map(([language, tr]) => {
-                  const isActive = language === translation.language;
-                  const href = `/article/${encodeURIComponent(selected.id)}?lang=${encodeURIComponent(language)}`;
-                  return (
-                    <Link
-                      key={language}
-                      className={`article-language-link${isActive ? ' is-active' : ''}`}
-                      href={href}
-                      lang={language}
-                      aria-current={isActive ? 'page' : undefined}
-                    >
-                      {tr.label || language.toUpperCase()}
-                    </Link>
-                  );
-                })}
-              </div>
-            </nav>
-          )}
-        </header>
+        <div className="reader-rail">
+          <header className="article-head">
+            <div className="article-meta">
+              <Link className="back" href="/perspectives">
+                ← Perspectives
+              </Link>
+              <time dateTime={selected.date}>
+                {formatDate(selected.date, translation.language)}
+              </time>
+              {hasMultipleLanguages && translations && (
+                <nav
+                  id="article-language-switcher"
+                  className="article-language-switcher"
+                  aria-label="Article language"
+                >
+                  <div
+                    className="article-language-options"
+                    role="group"
+                    aria-label="Choose article language"
+                  >
+                    {Object.entries(translations).map(([language, tr]) => {
+                      const isActive = language === translation.language;
+                      const href = `/article/${encodeURIComponent(selected.id)}?lang=${encodeURIComponent(language)}`;
+                      return (
+                        <Link
+                          key={language}
+                          className={`article-language-link${isActive ? ' is-active' : ''}`}
+                          href={href}
+                          lang={language}
+                          aria-current={isActive ? 'page' : undefined}
+                        >
+                          {tr.label || language.toUpperCase()}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </nav>
+              )}
+            </div>
+            <h1 id="article-title">{translation.title}</h1>
+            <p className="lead">{translation.summary}</p>
+          </header>
+          <ArticlePhotos
+            key={selected.id + ':' + translation.language}
+            language={translation.language}
+            cover={{
+              src: selected.imageUrl || FALLBACK_IMAGE,
+              alt: imageAlt,
+              caption: imageCaption,
+            }}
+          />
+        </div>
         <div className="reading-column">
-          <figure
-            className={`article-lead-image${
-              selected.imageOrientation === 'portrait' ? ' article-lead-image--portrait' : ''
-            }`}
-          >
-            <img id="article-image" src={selected.imageUrl || FALLBACK_IMAGE} alt={imageAlt} />
-            {imageCaption && <figcaption id="article-image-caption">{imageCaption}</figcaption>}
-          </figure>
-
           <section
             id="article-content"
             className="article-content"
