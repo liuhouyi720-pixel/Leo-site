@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00.250 --> 00:04.570
+Meet Maodie, a little orange cat for your Codex desktop.
+
+00:04.650 --> 00:09.300
+Open the Maodie repository on GitHub,
+download the ZIP, and extract it.
+
+00:09.610 --> 00:14.760
+Choose a pet folder. Keep the pet.json file
+and the sprite sheet together.
+
+00:14.890 --> 00:20.950
+On Windows, copy the whole folder into
+.codex, then pets, inside your user folder.
+
+00:21.130 --> 00:25.950
+Back in Codex, open Settings,
+choose Pets, and select Refresh.
+
+00:26.250 --> 00:28.390
+Look for Maodie in the pet list.
+
+00:28.490 --> 00:32.490
+If your cat is tucked away,
+type /pet to bring it out.
+
+00:33.200 --> 00:37.650
+When Codex is idle, Maodie sits quietly and blinks.
+
+00:37.880 --> 00:41.350
+While Codex works, look for the little paw movements.
+
+00:41.600 --> 00:45.350
+Drag Maodie to the left or right
+to see the running animation.
+
+00:45.440 --> 00:50.480
+When you drag straight up or down,
+Maodie moves with your mouse and stays seated.

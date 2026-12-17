@@ -1,5 +1,30 @@
 [
   {
+    "id": "maodie",
+    "title": "Maodie, my Codex desk cat",
+    "subtitle": "An orange cat with a cardboard tube and a surprisingly busy schedule.",
+    "date": "2026-12-17",
+    "tags": [
+      "Just for fun"
+    ],
+    "status": "Ready to adopt",
+    "featuredCluster": "Personal project",
+    "detailUrl": "/projects/maodie",
+    "detailLabel": "Meet Maodie",
+    "oneLiner": "I made two desktop pets out of a Chinese internet cat I love. One blinks at me while I code. The other rides a bike in a tiny white outfit.",
+    "cover": {
+      "src": "/projects/maodie/cover.webp",
+      "alt": "Maodie the orange tabby sitting with a cardboard tube between his paws.",
+      "caption": "The realistic edition, complete with his favourite cardboard tube."
+    },
+    "downloads": [
+      {
+        "label": "Get the pets on GitHub",
+        "path": "https://github.com/liuhouyi720-pixel/Codex-pets-Maodie"
+      }
+    ]
+  },
+  {
     "id": "healthcare-case-competition",
     "title": "Beyond the Financial Model",
     "subtitle": "Cornell–Vanderbilt Healthcare Case Competition",
