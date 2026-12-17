@@ -1,20 +1,26 @@
 import type { Metadata } from 'next';
-import '@/styles/style.css';
+import { SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter } from '@/components/SiteFooter';
+import { getSiteConfig } from '@/lib/content';
+import '@fontsource-variable/inter';
+import '@/styles/tokens.css';
+import '@/styles/fiber.css';
 
 export const metadata: Metadata = {
   title: "Leo's Site",
   description:
-    'Business analytics, AI consulting, and project thinking translated into clear stories, practical frameworks, and shipped work.',
+    'Business analytics, financial models, applied AI tools and essays by Houyi (Leo) Liu.',
 };
 
-export default function SiteRootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function SiteRootLayout({ children }: { children: React.ReactNode }) {
+  const site = await getSiteConfig();
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SiteHeader site={site} />
+        {children}
+        <SiteFooter site={site} />
+      </body>
     </html>
   );
 }
