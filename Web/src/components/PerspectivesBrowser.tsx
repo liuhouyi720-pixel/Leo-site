@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
 import type { ArticleItem } from '@/lib/types';
 
 const fallbackImage = '/perspectives/images/silicon-valley-fire-1.jpg';
@@ -12,13 +11,19 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 });
 
-export function PerspectivesBrowser({ articles }: { articles: ArticleItem[] }) {
-  const [count, setCount] = useState(4);
+export function PerspectivesBrowser({
+  articles,
+  expanded,
+}: {
+  articles: ArticleItem[];
+  expanded: boolean;
+}) {
+  const visibleArticles = expanded ? articles : articles.slice(0, 4);
   return (
     <>
       <section className="perspectives-grid" aria-live="polite">
         {articles.length === 0 && <p className="perspectives-empty">No articles available.</p>}
-        {articles.slice(0, count).map((article) => (
+        {visibleArticles.map((article) => (
           <article key={article.id} className="perspective-card">
             <Link
               className="perspective-link"
@@ -61,15 +66,16 @@ export function PerspectivesBrowser({ articles }: { articles: ArticleItem[] }) {
           </article>
         ))}
       </section>
-      {articles.length > count && (
+      {articles.length > visibleArticles.length && (
         <div className="perspectives-actions">
-          <button
-            type="button"
+          <Link
+            href="/perspectives?view=all"
             className="perspectives-view-more"
-            onClick={() => setCount(count + 8)}
+            replace
+            scroll={false}
           >
             View more ↓
-          </button>
+          </Link>
         </div>
       )}
     </>
