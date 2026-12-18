@@ -31,6 +31,7 @@ const nextConfig = {
   },
   async rewrites() {
     return [
+      { source: '/projects/data-center-site-selection', destination: '/projects/data-center-site-selection/study.html' },
       { source: '/my-experience.json', destination: '/gallery.json' },
     ];
   },
