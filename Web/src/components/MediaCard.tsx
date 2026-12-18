@@ -1,5 +1,6 @@
 import { responsive } from '@/lib/media';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import type { ArticleItem, ProjectItem } from '@/lib/types';
 
 export function projectImage(project: ProjectItem) {
@@ -17,29 +18,19 @@ export function projectImage(project: ProjectItem) {
 export function MediaCard({
   href,
   title,
-  image,
+  children,
   meta,
   summary,
-  portrait,
 }: {
   href: string;
   title: string;
-  image?: string;
+  children: ReactNode;
   meta: string;
   summary?: string;
-  portrait?: boolean;
 }) {
   return (
     <Link href={href} className="media-card" draggable={false}>
-      {image && (
-        <img
-          {...responsive(image)} src={image}
-          alt=""
-          className={portrait ? 'portrait' : undefined}
-          draggable={false}
-          loading="lazy"
-        />
-      )}
+      {children}
       <div className="card-copy">
         <div>
           <span>{meta}</span>
@@ -71,11 +62,20 @@ export function ArticleCard({ article }: { article: ArticleItem }) {
   return (
     <MediaCard
       href={'/article/' + encodeURIComponent(article.id)}
-      image={article.imageUrl}
       title={article.title}
       meta={[date, languages].filter(Boolean).join(' · ')}
-      portrait={article.imageOrientation === 'portrait'}
       summary={article.summary}
-    />
+    >
+      {article.imageUrl && (
+        <img
+          {...responsive(article.imageUrl)}
+          src={article.imageUrl}
+          alt=""
+          className={article.imageOrientation === 'portrait' ? 'portrait' : undefined}
+          draggable={false}
+          loading="lazy"
+        />
+      )}
+    </MediaCard>
   );
 }

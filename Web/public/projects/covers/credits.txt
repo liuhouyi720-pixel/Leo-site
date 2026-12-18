@@ -1,0 +1,36 @@
+Project cover images
+
+F1 Pitwall Voice Agent
+Nenad Kaevik, Monza, via Unsplash
+https://unsplash.com/photos/formula-one-race-car-on-track-LzQSYVRqCFU
+
+The Shape of Threat
+Gregorio Cavana, via Unsplash
+https://unsplash.com/photos/a-group-of-people-on-a-field-playing-soccer-lx9-v1KkJKk
+
+Carbon Tax Rate Prediction for China
+Roger Starnes Sr, via Unsplash
+https://unsplash.com/photos/smokestacks-emitting-white-smoke-LjQgCmbVaLM
+
+Unsplash License
+https://unsplash.com/license
+
+K-means MNIST Digit Recognition
+MnistExamples.png by Josef Steppan, unchanged, via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:MnistExamples.png
+Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Ensemble Learning on Amazon Reviews
+Amazon wordmark, Amazon.com, Inc., via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Amazon_2024.svg
+
+When Green Acquisitions Deliver
+AI-generated illustration of two connected wastewater clarifiers.
+
+Maodie, my Codex desk cat
+Frames from the original Maodie sprite sheet
+https://github.com/liuhouyi720-pixel/Codex-pets-Maodie
+
+Beyond the Financial Model
+Team photograph from the healthcare case competition in Nashville.

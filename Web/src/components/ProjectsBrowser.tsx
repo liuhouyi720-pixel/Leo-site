@@ -17,6 +17,24 @@ function dateLabel(project: ProjectItem) {
   );
 }
 
+function ProjectCover({ project }: { project: ProjectItem }) {
+  const src = project.listingImage || projectImage(project)?.src;
+  if (!src) return null;
+  if (project.id === 'maodie' && project.listingImage) {
+    return (
+      <div className="maodie-strip" aria-hidden="true">
+        {[0, 2, 4].map((row) => (
+          <span
+            key={row}
+            style={{ backgroundImage: `url(${src})`, backgroundPositionY: `${row * 10}%` }}
+          />
+        ))}
+      </div>
+    );
+  }
+  return <img className={project.id} src={src} alt="" draggable={false} loading="lazy" />;
+}
+
 export function ProjectsBrowser({ projects, id }: { projects: ProjectItem[]; id?: string }) {
   const [activeTag, setActiveTag] = useState('All');
   useEffect(() => {
@@ -65,11 +83,15 @@ export function ProjectsBrowser({ projects, id }: { projects: ProjectItem[]; id?
             key={project.id}
             href={'/projects?id=' + project.id}
             title={project.title}
-            image={projectImage(project)?.src}
             meta={dateLabel(project) + ' · ' + project.status}
-          />
+          >
+            <ProjectCover project={project} />
+          </MediaCard>
         ))}
       </section>
+      <a className="project-credits" href="/projects/covers/credits.txt">
+        Image credits
+      </a>
     </>
   );
 }

@@ -27,7 +27,8 @@ export function PerspectivesBrowser({ articles }: { articles: ArticleItem[] }) {
               aria-label={article.title}
             >
               <img
-                {...responsive(article.imageUrl)} src={article.imageUrl || fallbackImage}
+                {...responsive(article.imageUrl)}
+                src={article.imageUrl || fallbackImage}
                 alt=""
                 onError={({ currentTarget }) => {
                   if (currentTarget.getAttribute('src') !== fallbackImage)
@@ -37,14 +38,26 @@ export function PerspectivesBrowser({ articles }: { articles: ArticleItem[] }) {
               <span className="perspective-tag">{article.category || 'Article'}</span>
               <div className="perspective-panel">
                 <p className="perspective-meta">
-                  <span>{article.category || 'Article'}</span>
                   <time dateTime={article.date}>{dateFormat.format(new Date(article.date))}</time>
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </p>
                 <h2>{article.title}</h2>
-                <p className="perspective-summary">{article.summary}</p>
-                <span className="perspective-cta" aria-hidden="true">
-                  LEARN MORE →
-                </span>
+                <div className="perspective-reveal">
+                  <div>
+                    <p className="perspective-summary">{article.summary}</p>
+                    <span className="perspective-cta" aria-hidden="true">
+                      Read article →
+                    </span>
+                  </div>
+                </div>
               </div>
             </Link>
           </article>
@@ -57,7 +70,7 @@ export function PerspectivesBrowser({ articles }: { articles: ArticleItem[] }) {
             className="perspectives-view-more"
             onClick={() => setCount(count + 8)}
           >
-            VIEW MORE ↓
+            View more ↓
           </button>
         </div>
       )}
