@@ -106,6 +106,7 @@ export interface ProjectDownload {
 
 export interface ProjectItem {
   id: string;
+  listingImage?: string;
   title: string;
   subtitle: string;
   date: string;

@@ -1,6 +1,7 @@
 [
   {
     "id": "maodie",
+    "listingImage": "/projects/covers/maodie.webp",
     "title": "Maodie, my Codex desk cat",
     "subtitle": "An orange cat with a cardboard tube and a surprisingly busy schedule.",
     "date": "2026-12-17",
@@ -26,6 +27,7 @@
   },
   {
     "id": "healthcare-case-competition",
+    "listingImage": "/projects/healthcare-case-competition/images/team.jpg",
     "title": "Beyond the Financial Model",
     "subtitle": "Cornell–Vanderbilt Healthcare Case Competition",
     "date": "2026-11",
@@ -49,6 +51,7 @@
   },
   {
     "id": "f1-pitwall-voice-agent",
+    "listingImage": "/projects/covers/pitwall.webp",
     "title": "F1 Pitwall Voice Agent",
     "subtitle": "Explore race strategy with an AI race engineer on team radio",
     "date": "2026-12",
@@ -76,6 +79,7 @@
   },
   {
     "id": "green-ma-thesis",
+    "listingImage": "/projects/covers/green-acquisitions.webp",
     "title": "When Green Acquisitions Deliver",
     "subtitle": "Performance commitments in Zhongyuan Environmental Protection's acquisition of Zhengzhou Sewage Purification Company",
     "date": "2026-03",
@@ -93,6 +97,7 @@
   },
   {
     "id": "the-shape-of-threat",
+    "listingImage": "/projects/covers/threat.webp",
     "title": "The Shape of Threat",
     "subtitle": "Reading attacking patterns through expected threat and tactical clustering",
     "date": "2026-09-14",
@@ -124,6 +129,7 @@
   },
   {
     "id": "carbon-tax-rate-prediction",
+    "listingImage": "/projects/covers/carbon.webp",
     "title": "Carbon Tax Rate Prediction for China",
     "subtitle": "XGBoost with K-means similarity weighting and SHAP interpretation",
     "date": "2025-06-04",
@@ -206,6 +212,7 @@
   },
   {
     "id": "kmeans-mnist-digit-recognition",
+    "listingImage": "/projects/covers/mnist.png",
     "title": "K-means MNIST Digit Recognition",
     "subtitle": "Unsupervised digit clustering with initialization strategy comparison",
     "date": "2025-03-21",
@@ -293,6 +300,7 @@
   },
   {
     "id": "ensemble-learning-amazon-reviews",
+    "listingImage": "/projects/covers/amazon.svg",
     "title": "Ensemble Learning on Amazon Reviews",
     "subtitle": "TF-IDF text representation with SVM/Tree and Bagging/AdaBoost combinations",
     "date": "2025-04-08",

@@ -39,124 +39,153 @@ body:has(.perspectives-listing) {
 }
 
 .perspective-link {
+  --lift: 0.44s cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
+  display: block;
+  height: 540px;
   overflow: hidden;
   border-radius: 12px;
-  height: 540px;
-  display: block;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+  box-shadow:
+    0 2px 6px rgb(23 29 38 / 6%),
+    0 10px 22px rgb(23 29 38 / 8%);
   background: #cfd3d7;
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transform var(--lift),
+    box-shadow var(--lift);
 }
 
 .perspective-link img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition:
-    transform 0.35s ease,
-    filter 0.35s ease;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .perspective-tag {
   position: absolute;
-  top: 20px;
-  left: 20px;
-  z-index: 4;
+  top: 16px;
+  left: 16px;
   display: inline-flex;
-  align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 7px 14px;
   border-radius: 999px;
-  padding: 8px 18px;
-  color: #fff;
-  background: rgba(69, 75, 80, 0.6);
-  letter-spacing: 0.06em;
-  font-size: 13px;
-  font-weight: 700;
+  border: 1px solid rgb(255 255 255 / 42%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 15%),
+    0 2px 8px rgb(0 0 0 / 9%);
+  background: rgb(15 20 28 / 60%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+  color: white;
+  font-size: 11px;
+  font-weight: 650;
   text-transform: uppercase;
+  letter-spacing: 0.08em;
   transition:
-    opacity 0.24s ease,
-    transform 0.24s ease;
+    opacity 0.25s,
+    transform var(--lift);
 }
 
 .perspective-panel {
   position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
-  z-index: 3;
-  padding: 22px;
-  border-radius: 18px;
-  background: rgba(238, 241, 245, 0.93);
-  backdrop-filter: blur(6px);
-  transition:
-    inset 0.3s ease,
-    padding 0.3s ease,
-    border-radius 0.3s ease,
-    background 0.3s ease;
+  inset: auto 14px 14px;
+  padding: 19px 20px 22px;
+  border-radius: 24px;
+  background: #edf0f4;
+  color: #101316;
+  border: 1px solid rgb(255 255 255 / 56%);
+  box-shadow:
+    inset 1px 1px 1px rgb(255 255 255 / 60%),
+    inset -1px -1px 1px rgb(255 255 255 / 24%),
+    inset 0 -3px 9px rgb(255 255 255 / 14%),
+    0 2px 4px rgb(20 26 35 / 7%),
+    0 10px 28px rgb(20 26 35 / 14%);
+  transition: background-color var(--lift);
+}
+
+/* Extend the curves where the browser supports continuous corners. */
+@supports (corner-shape: superellipse(1.5)) {
+  .perspective-link {
+    border-radius: 16px;
+    corner-shape: superellipse(1.5);
+  }
+  .perspective-panel {
+    border-radius: 32px;
+    corner-shape: superellipse(1.5);
+  }
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .perspective-panel {
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / 40%), transparent 48%, rgb(255 255 255 / 14%)),
+      rgb(242 246 251 / 53%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+  }
+  .perspective-link:is(:hover, :focus-visible) .perspective-panel {
+    background-color: rgb(242 246 251 / 70%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .perspective-link .perspective-panel,
+  .perspective-link:is(:hover, :focus-visible) .perspective-panel {
+    background: #edf0f4;
+  }
+  .perspective-tag {
+    background: #292e36;
+  }
 }
 
 .perspective-meta {
-  margin: 0 0 14px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 14px;
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #2e3338;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #20252b;
 }
 
 .perspective-panel h2 {
-  margin: 0;
   font-size: 24px;
-  line-height: 1.25;
-  letter-spacing: -0.4px;
-  font-weight: 700;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  font-weight: 640;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.perspective-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--lift),
+    opacity 0.2s;
+}
+
+.perspective-reveal > div {
   overflow: hidden;
 }
 
 .perspective-summary {
-  margin: 12px 0 0;
-  color: #3f454b;
-  font-size: 16px;
+  padding-block: 14px 20px;
+  color: #191e24;
+  font-size: 15px;
   line-height: 1.45;
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transform: translateY(6px);
-  transition:
-    opacity 0.24s ease,
-    max-height 0.24s ease,
-    transform 0.24s ease;
 }
 
 .perspective-cta {
-  margin-top: 18px;
-  margin-left: auto;
   display: inline-flex;
   align-items: center;
-  border-radius: 16px;
-  background: #69ea58;
-  color: #0f2f12;
-  padding: 10px 20px;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transform: translateY(8px);
-  transition:
-    opacity 0.24s ease,
-    max-height 0.24s ease,
-    transform 0.24s ease;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgb(14 18 21 / 92%);
+  color: white;
+  font-size: 14px;
+  font-weight: 550;
 }
 
 .perspectives-actions {
@@ -166,15 +195,12 @@ body:has(.perspectives-listing) {
 }
 
 .perspectives-view-more {
-  border: 0;
-  border-radius: 16px;
-  background: #64ea4f;
-  color: #08300c;
-  font-size: 24px;
-  line-height: 1.1;
-  font-weight: 700;
-  padding: 16px 28px;
-  cursor: pointer;
+  border-radius: 999px;
+  background: #89e56a;
+  color: #0b280d;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 24px;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -182,7 +208,7 @@ body:has(.perspectives-listing) {
 
 .perspectives-view-more:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 22px rgba(68, 183, 56, 0.35);
+  box-shadow: 0 8px 20px rgb(60 145 43 / 18%);
 }
 
 .perspectives-empty {
@@ -193,13 +219,14 @@ body:has(.perspectives-listing) {
 
 @media (hover: hover) and (pointer: fine) and (min-width: 1101px) {
   .perspective-link:is(:hover, :focus-visible) {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.14);
+    transform: translateY(-4px);
+    box-shadow:
+      0 4px 10px rgb(23 29 38 / 8%),
+      0 18px 32px rgb(23 29 38 / 14%);
   }
 
   .perspective-link:is(:hover, :focus-visible) img {
-    transform: scale(1.035);
-    filter: blur(3px) brightness(0.7);
+    transform: scale(1.04);
   }
 
   .perspective-link:is(:hover, :focus-visible) .perspective-tag {
@@ -207,35 +234,24 @@ body:has(.perspectives-listing) {
     transform: translateY(-6px);
   }
 
-  .perspective-link:is(:hover, :focus-visible) .perspective-panel {
-    top: 12px;
-    bottom: 12px;
-    left: 12px;
-    right: 12px;
-    padding: 26px 24px;
-    display: flex;
-    flex-direction: column;
-    border-radius: 0;
-    background: rgba(236, 240, 243, 0.96);
-  }
-
-  .perspective-link:is(:hover, :focus-visible) .perspective-panel h2 {
-    flex-shrink: 0;
-    -webkit-line-clamp: unset;
-  }
-
-  .perspective-link:is(:hover, :focus-visible) .perspective-summary {
+  .perspective-link:is(:hover, :focus-visible) .perspective-reveal {
+    grid-template-rows: 1fr;
     opacity: 1;
-    max-height: 100%;
-    transform: translateY(0);
+    transition:
+      grid-template-rows var(--lift),
+      opacity 0.26s 0.08s;
   }
+}
 
-  .perspective-link:is(:hover, :focus-visible) .perspective-cta {
-    opacity: 1;
-    flex-shrink: 0;
-    max-height: 64px;
-    transform: translateY(0);
-    margin-top: auto;
+@media (min-width: 1101px) and (max-width: 1250px) {
+  .perspective-panel {
+    padding: 18px 16px;
+  }
+  .perspective-panel h2 {
+    font-size: 22px;
+  }
+  .perspective-summary {
+    line-height: 1.4;
   }
 }
 

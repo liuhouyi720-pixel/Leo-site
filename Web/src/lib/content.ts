@@ -88,6 +88,7 @@ export async function getProjects(): Promise<ProjectItem[]> {
   const rawList = await readJson<Array<Partial<ProjectItem>>>('projects.json');
   return rawList.map((raw) => ({
     id: raw.id || 'untitled-project',
+      listingImage: raw.listingImage && normalizeAssetUrl(raw.listingImage),
     title: raw.title || 'Untitled Project',
     subtitle: raw.subtitle || '',
     date: raw.date || '',
