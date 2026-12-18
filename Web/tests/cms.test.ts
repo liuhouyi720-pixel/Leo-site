@@ -4,7 +4,7 @@ import type { RichTextItemResponse } from '@notionhq/client';
 import { transition } from '../src/lib/cms/publish';
 import { rich } from '../src/lib/cms/notion';
 import { pageId, publicVersions, type Version } from '../src/lib/cms/model';
-import { sign, verify } from '../src/lib/cms/auth';
+import { hasPreviewSettings, sign, verify } from '../src/lib/cms/auth';
 import { uploadImage } from '../src/lib/cms/images';
 
 test('CMS IDs and rich text are safe for the article renderer', () => {
@@ -29,6 +29,24 @@ test('Session purpose, signature and expiry are enforced', () => {
   assert.equal(verify('session', session + 'x'), undefined);
   assert.equal(verify('login', session), undefined);
   assert.equal(verify('session', sign('session', '123', -1)), undefined);
+});
+
+test('Unconfigured previews stop before sign-in or reading a draft', (t) => {
+  t.mock.property(process, 'env', {
+    CMS_ORIGIN: 'https://site.test',
+    CMS_GITHUB_CLIENT_ID: 'id',
+    CMS_GITHUB_CLIENT_SECRET: 'test',
+    CMS_OWNER_ID: '1',
+    CMS_SECRET: 's'.repeat(32),
+    BLOB_READ_WRITE_TOKEN: 'test',
+    NOTION_ARTICLES_ID: 'a'.repeat(32),
+    NOTION_GALLERY_ID: 'b'.repeat(32),
+  });
+  assert.equal(hasPreviewSettings(), false);
+  process.env.NOTION_TOKEN = 'test';
+  assert.equal(hasPreviewSettings(), true);
+  process.env.NOTION_GALLERY_ID = process.env.NOTION_ARTICLES_ID;
+  assert.equal(hasPreviewSettings(), false);
 });
 
 test('Reject non-Notion media before any network access', async () => {

@@ -2,7 +2,7 @@ import { redirect, notFound } from 'next/navigation';
 import { ArticleView } from '@/components/ArticleView';
 import { GalleryViewer } from '@/components/GalleryViewer';
 import { PublishControls } from '@/components/PublishControls';
-import { owner } from '@/lib/cms/auth';
+import { hasPreviewSettings, owner } from '@/lib/cms/auth';
 import { article, CmsError, gallery, pageId } from '@/lib/cms/model';
 import { review } from '@/lib/cms/notion';
 import { readCatalog } from '@/lib/cms/storage';
@@ -20,6 +20,17 @@ export default async function Preview({ params }: { params: Promise<{ id: string
   const raw = (await params).id;
   if (!/^[0-9a-f]{32}$/i.test(raw.replaceAll('-', ''))) notFound();
   const id = pageId(raw);
+  if (!hasPreviewSettings())
+    return (
+      <main>
+        <header className="page-intro">
+          <h1>Website Studio needs setup</h1>
+          <p>This website isn’t connected to Notion yet.</p>
+        </header>
+        <p>In Notion, open <strong>Website Studio → Setup &amp; sources</strong>.</p>
+        <p>Finish the one-time connection, then tap <strong>Preview</strong> again.</p>
+      </main>
+    );
   if (!(await owner())) redirect('/api/cms/login?id=' + id);
   let entry, draft, error;
   try {
