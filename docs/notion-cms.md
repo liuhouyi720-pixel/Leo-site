@@ -2,11 +2,11 @@
 
 ## Daily phone workflow
 
-1. In the Notion app, create an entry using one of the templates below. Fill in Title. Write in the page body and upload images directly. Wait for uploads to finish.
-2. Tap **Preview**. Use the same browser each time. If the in-app browser blocks GitHub, open the link in Safari or Chrome. Sign in with the owner account when prompted. Sessions last eight hours.
+1. Open **Favorites → Website Studio** in the Notion iOS or Android app. Choose **Article**, **Short post** or **Photo album** and tap **New** or **+** in that view. If a template picker opens, choose the matching name. Add a title and content. For photos, tap **+ → Image** in the body and wait for uploads to finish. No URL, ID, date or status entry is needed.
+2. Tap **Preview** on the entry or beside its title under **Drafts**. If the in-app browser blocks GitHub, open the link in Safari on iOS or Chrome on Android. Use the same browser each time. Sign in with the owner account when prompted. Sessions last eight hours.
 3. Check the page, including captions and the full-screen photo viewer. Return to Notion to edit, then tap **Refresh** in the preview. Edited content stays private until you approve it.
-4. Tap **Publish** or **Update**. Wait for success and tap **View live**. Publishing takes effect immediately. The Date field controls display and sorting, not scheduling.
-5. **Unpublish** removes the entry from live listings, article routes and public media access. **Roll back** makes the preceding publication live again, including from an unpublished state. It swaps two saved versions. Your Notion text stays unchanged. Preview continues to show the Notion draft.
+4. Tap **Publish** or **Update**. Wait for **Notion synced**, then tap **View live**. In Studio, switch from **Drafts** to **Published** in Writing or Photography. The first publication sets the date in UTC. Updates keep it unless you deliberately choose another date. A future date changes the sort order and does not schedule publication.
+5. **Unpublish** takes the entry offline and returns it to Drafts with its date and slug intact. **Roll back** swaps the two saved versions and restores the earlier publication date, including from an unpublished state. Refresh to review the draft again. The text and photos in Notion stay unchanged.
 
 Use the website controls for all publication changes. Manually changing Status, moving a page, or deleting it in Notion does not take a publication offline. Unpublish before archiving or disconnecting an entry. Anyone who has already downloaded a public photo can retain their copy.
 
@@ -14,36 +14,52 @@ Use the website controls for all publication changes. Manually changing Status, 
 
 Start on a trusted, protected preview deployment using synthetic text and a disposable photo. Use separate test and production credentials, data sources and private storage. Never connect production secrets to an untrusted branch. Avoid putting secrets in Notion content, Git, browser variables or chat.
 
-### 1. Create two private Notion databases
+### 1. Connect Website Studio
 
-Name them **Blog and Essays** and **Photography and Gallery**. Give both data sources the same properties with the exact spelling and types below. All columns must exist. Only Title needs typing for every entry.
+If Website Studio is in Favorites, open **Setup & sources** there. The two private databases, three templates, filtered lists, shortcuts and formulas are already in place. Use the data source IDs and branch URL on that private page. Skip the rebuild instructions below.
+
+1. As a workspace owner, create an [internal Notion connection](https://developers.notion.com/guides/authorization/overview) in the [developer portal](https://www.notion.so/my-integrations) with **Read content** and **Update content**. Save its token directly in Vercel.
+2. Open each source database from **Setup & sources**. Use **••• → Add connections**, choose the connection and confirm. Grant access only to these two databases. Keep public sharing off.
+3. In each Studio shortcut's destination view, use the arrow beside **New**. Select **•••** next to the matching [database template](https://www.notion.com/help/database-templates) → **Set as default** → **This view**. Repeat separately for each format. This optional setting saves a tap.
+4. On desktop or web, open each database's settings → **Appearance & layout → Customize layout → Heading**. [Pin Preview and Status](https://www.notion.com/help/layouts) in that order. Hide Slug and Edited in the property group, hide empty optional fields and apply the layout to all pages. The list links also work without pinning.
+5. For optional [one-tap buttons](https://www.notion.com/help/buttons), type `/button` in Studio. Choose **Add page to**, choose the source and template below or set its two defaults, then add **Open page or URL** targeting the page created by the first action. Save one button per format. Leave Title blank. The three existing links use the native view's New action and require no automation.
+
+#### Rebuild only in a new workspace
+
+Create a private **Website Studio** page and a **Setup & sources** subpage. Add two full-page databases under the subpage, **Blog and Essays** and **Photography and Gallery**. Use the following schema in both. Title is the only field to type for every entry.
 
 | Property | Notion type | Usage |
 | --- | --- | --- |
 | Title | Title | Up to 180 characters |
 | Status | Select | Add Draft and Published, default Draft. The website writes this field |
-| Category | Select | Optional, e.g. Essay, Note, Travel |
+| Category | Select | Essay or Note for writing, Album for photography |
 | Cover | Files & media | Optional direct upload. One for an essay, multiple for a gallery |
 | Summary | Text | Optional lead or caption, up to 600 characters |
 | Slug | Text | Leave blank to derive from title and page ID. Optional lowercase ASCII words with single hyphens. Fixed after publication |
 | Date | Date | Leave blank for the first publication day in UTC |
 | Preview | Formula | Use the formula below with the matching deployment origin |
+| Edited | Last edited time | Optional for the server. Used for sorting drafts |
 
 ```text
 link("Preview", "https://YOUR-DOMAIN/preview/" + replaceAll(id(), "-", ""))
 ```
 
-Pin Preview and Status near the top of the mobile page layout. Keep the databases private. Create an internal integration in Notion with **Read content** and **Update content**. Connect it only to these two databases using their Connections menus. Copy each **data source ID** from the data source settings. If necessary, use the [Retrieve a database API](https://developers.notion.com/reference/retrieve-a-database) and take the appropriate ID in `data_sources`. A view ID or database ID is different.
+Use the stable branch alias during testing. Match the origin exactly to `CMS_ORIGIN`. The formula strips dashes from the current page ID and makes a fresh link for every new page. The website authenticates the owner and checks the source. The link contains no credentials. Copy each **data source ID** from its settings or use [Retrieve a database](https://developers.notion.com/reference/retrieve-a-database) and read `data_sources`. A view ID or database ID is different.
 
-### Reusable mobile templates
+#### Templates, shortcuts and lists
 
-In each database choose the menu beside New, create a template, and set its properties. These are starter layouts. Remove any prompts before publishing.
+In each database use **New → New template**. Set the two properties below and leave the body empty. The last column describes what to add when writing. Leave Slug, Date, Summary and Cover empty.
 
 | Template | Database and defaults | Page body |
 | --- | --- | --- |
-| Essay | Blog and Essays, Draft, Essay | Opening paragraph, Heading 1, paragraphs, quote, captioned image, closing paragraph |
-| Quick post | Blog and Essays, Draft, Note | A sentence or two and an uploaded photo. The first image becomes the cover if Cover is empty |
-| Photo set | Photography and Gallery, Draft, Travel | Add one or more Image blocks with captions. Optional plain paragraphs supply a shared caption. Cover uploads also appear as photos |
+| Article | Blog and Essays, Draft, Essay | Paragraphs with optional headings, quotes and captioned images |
+| Short post | Blog and Essays, Draft, Note | A sentence or two and an optional photo. The first image becomes the cover when Cover is empty |
+| Photo album | Photography and Gallery, Draft, Album | Add one or more Image blocks with captions. Optional plain paragraphs supply a shared caption. Cover uploads also appear as photos |
+
+1. Make a list view per template in its source database. Give it the template name. Filter by **Status = Draft AND Category = the template category**. Show Title and Preview. Use **Copy link to view** for each and stack the links at the top of Studio.
+2. Below the shortcuts, add a **Writing** heading. Use `/linked` to show Blog and Essays as a list. Name the tab **Drafts**. Filter by **Status = Draft OR Status is empty** and sort by Edited descending. Show Title and Preview.
+3. Add a **Published** list tab filtered by **Status = Published** and sorted by Date descending, then Edited descending. Show Title, Date and Preview. A published entry stays here while edits are private.
+4. Repeat steps 2–3 under **Photography** with Photography and Gallery. Add Studio to Favorites and complete the connection steps above.
 
 Use direct JPEG, PNG, WebP or AVIF uploads. On iPhone use Most Compatible or export JPEG if the original is HEIC. Avoid external embeds. Essays support paragraphs, three heading levels, nested lists, quotes, inline formatting, web and email links, code, tables, dividers and images. Unsupported blocks stop review. Use no more than 500 blocks, eight nested levels, ten images, 16 MB and 52 megapixels per input, and 300 KB of normalized text and metadata per post. A gallery uses the existing gallery route, without separate detail URLs.
 
@@ -69,19 +85,19 @@ Set the following **server-side** variables in Vercel for the matching environme
 | NOTION_GALLERY_ID | Photography and Gallery data source ID |
 | BLOB_READ_WRITE_TOKEN | Connected private store credential |
 
-Apply settings with a fresh **preview** deployment. Test before approving the one-time production deployment. Routine publishing uses no deployments.
+Scope test settings to the trusted CMS branch and apply them with a fresh **preview** deployment. Test before approving the one-time production deployment. At cutover, use the production OAuth app, server settings and private store. Give the production connection exclusive access to the final databases. Change only the origin in both Preview formulas to match production. This updates all links at once. Routine publishing uses no deployments.
 
 ### 3. Live acceptance check
 
-Use the phone and a signed-out browser. Check both templates with disposable content. Confirm the preview requires GitHub, a different account is denied, signed-out requests for the draft photo return 404 and the entry is absent on the public side of the test site. Publish and check the actual public URL, home list, essay reader or gallery and Status, Date and Slug in Notion. Change the text, confirm the live copy stays unchanged, and try publishing from a stale preview. Refresh, update, roll back and unpublish. Check the route and photo disappear in a fresh browser. Check older translated articles, photo sources and projects. Never test with confidential material.
+Use the phone and a signed-out browser. Check all three templates with disposable content. Confirm each Preview link has its own 32-character page ID, the preview requires GitHub, a different account is denied, signed-out requests for the draft photo return 404 and the entry is absent on the public side of the test site. Publish and check the actual public URL, home list, essay reader or gallery and Status, Date and Slug in Notion. Change the text, confirm the live copy stays unchanged, and try publishing from a stale preview. Refresh, update, roll back and unpublish. Check the route and photo disappear in a fresh browser. Check older translated articles, photo sources and projects. Never test with confidential material.
 
 ## Data integrity, cost and recovery
 
 The owner preview reads only entries under the two configured data sources. The SDK paginates block children and retries throttled requests. The server escapes rich text, compresses and strips image metadata with Sharp, and stages private WebP variants at up to 640 and 1920 pixels. A preview can consume storage. SHA-256 paths deduplicate images. Public media requests check the current publication catalog. The same file shared by two entries remains visible if either is live.
 
-Publishing reads the entry again and verifies its normalized content hash against the preview. Immutable snapshots and required images are checked before activation. A conditional Blob write reserves the catalog while readers still see the previous version. The server updates Notion and conditionally swaps the catalog, then revalidates site paths. Public routes read current snapshots without fetching Notion. Competing submissions must refresh.
+Publishing reads the entry again and verifies its normalized content hash against the preview. Immutable snapshots, required images and source access are checked before activation. A conditional Blob write activates the approved version and locks out other writers. Only then does the server sync Notion, release the lock and revalidate site paths. A rejected activation leaves Notion untouched. Public routes read the catalog without fetching Notion. Competing submissions must refresh.
 
-Blob and Notion cannot share an atomic transaction. If interrupted, check **View live** and refresh. A reservation expires after 330 seconds. A failed activation attempts to restore Status. Generated Date and Slug may remain filled. If the function was killed mid-write, reconcile the Notion Status with the live site before retrying. The Blob catalog determines visibility. Keep a backup and avoid editing it by hand.
+Blob and Notion cannot share an atomic transaction. The approved version can be visible during the Notion request. If that request fails, a conditional write restores the previous catalog. If a request times out or the server stops mid-write, refresh and check **View live**. The catalog determines visibility. A lock expires after 330 seconds. Recheck the preview before retrying. Repeating **Update** for the same reviewed content syncs the metadata without duplicating the entry or replacing its rollback history. Keep a backup and avoid editing the catalog by hand.
 
 The app stops new asset writes above a projected 750 MB of store contents and caps the publication catalog at 512 KB. These are application safeguards, not a guarantee of free capacity. Concurrent previews, other stores, operations, transfer and function usage also count. Check current [Vercel Blob usage and pricing](https://vercel.com/docs/vercel-blob/usage-and-pricing) and the account Usage screen. Private reads and uncached media trade bandwidth for access control. High traffic may exhaust Hobby limits. No paid service or automatic upgrade is configured.
 
