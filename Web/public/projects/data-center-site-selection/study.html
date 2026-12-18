@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore a 50-state data center screening study with adjustable priorities, interactive rankings and county energy burden estimates.">
+<title>U.S. data center site selection | Team Triple Six</title>
+<link rel="stylesheet" href="/projects/data-center-site-selection/study.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="mapIcon" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></symbol>
+<symbol id="tableIcon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M2 15h20M9 9v12"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+<symbol id="cursor" viewBox="0 0 24 24"><path d="M4 3 21 11 13 13 10 21Z"/></symbol>
+<symbol id="menuIcon" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+</defs>
+</svg>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/projects" aria-label="Back to all projects">← Projects</a>
+<nav id="nav" aria-label="Project"><a class="active" href="#overview">Overview</a><a href="#rankings">Rankings</a><a href="#methodology">Methodology</a><a href="#findings">Findings</a><a href="#outlook">Outlook</a></nav>
+<button class="btn" id="download" title="Download all 50 states with current weights as CSV"><svg class="icon"><use href="#export"/></svg>Export CSV</button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon"><use href="#menuIcon"/></svg></button>
+</div>
+</header>
+<main>
+<section class="hero" id="overview" style="padding:0">
+<div class="wrap">
+<div class="eyebrow">U.S. site selection study</div>
+<h1>Where should we build<br>the next data center?</h1>
+<p>We screened all 50 states for the cost and reliability of running a data center, then compared household energy burdens in the leading state.</p>
+<div class="group">
+<a class="btn primary" href="#rankings">Explore rankings <svg class="icon"><use href="#down"/></svg></a>
+<a class="btn secondary" href="#methodology">Our approach <svg class="icon"><use href="#right"/></svg></a>
+</div>
+</div>
+</section>
+<section id="rankings" class="wrap">
+<div class="heading">
+<div><h2>State rankings</h2><p id="summary">38 states scored · 12 without a listed tax incentive</p></div>
+<div class="controls">
+<div class="segment" role="group" aria-label="Ranking view">
+<button aria-pressed="true" id="mapMode"><svg class="icon"><use href="#mapIcon"/></svg>Map</button>
+<button aria-pressed="false" id="tableMode"><svg class="icon"><use href="#tableIcon"/></svg>Table</button>
+</div>
+<button class="btn" id="adjust" aria-expanded="false" aria-controls="weights"><svg class="icon"><use href="#tune"/></svg>Adjust weights</button>
+</div>
+</div>
+<div class="card weights" id="weights" hidden>
+<div class="bar"><h3>Test a different priority</h3><button id="reset" class="link">Reset to 25% each</button></div>
+<p>Moving one slider redistributes the remaining weight across the other factors. All four add up to 100%. The team’s published result uses equal weights.</p>
+<div class="sliders" id="sliders"></div>
+<div id="scenario" role="status"></div>
+</div>
+<div class="explorer" id="mapPanel">
+<div class="card mapBox">
+<div class="bar"><h3>Cost-effectiveness score</h3><div class="legend">Low<i></i>High<b style="background:var(--orange)"></b>First<b></b>Unscored</div></div>
+<div class="mapStage"><svg id="map" role="group" aria-label="State scores. Choose a state for raw factors and county results." viewBox="-61 0 1030 618"></svg></div>
+<div class="mapFoot"><svg class="icon"><use href="#cursor"/></svg>Select a state to see its score and county breakdown.</div>
+</div>
+<aside class="card leaders">
+<div class="bar"><h3>Top 5 states</h3><span>Score / 1.00</span></div>
+<div id="leaders"></div>
+<button id="allStates" class="link">View all 50 states <svg class="icon"><use href="#right"/></svg></button>
+</aside>
+</div>
+<div id="hint" hidden></div>
+<div id="tablePanel" class="card" hidden>
+<div class="filter"><input id="search" type="search" placeholder="Search states" aria-label="Search by state name or code">
+<select id="scope" aria-label="Score status"><option value="all">All states</option><option value="scored">Scored only</option><option value="excluded">Unscored only</option></select>
+<span id="count" class="small" role="status"></span></div>
+<div class="scroll"><table aria-label="Sortable state results"><thead><tr id="columns"></tr></thead><tbody id="results"></tbody></table></div>
+</div>
+</section>
+<section id="methodology">
+<div class="wrap">
+<div class="prose">
+<div><div class="eyebrow">Methodology</div><h2>How we narrowed the search</h2></div>
+<div><p>We chose data centers because one power grid serves two very different customers. A developer needs affordable electricity and reliable service. For a family, the question is how much income already goes toward keeping the lights and heat on.</p>
+<p>Our pitch focused on electricity prices, natural hazards and household bills. Feedback exposed two gaps. A cheap rate says little about outages, and a low household bill tells us little about local support. We added network and reliability measures, screened for incentives and moved household affordability into a separate county comparison.</p></div>
+</div>
+<div class="tabs" role="group" aria-label="Methodology topics">
+<button aria-pressed="true" data-topic="sources">Data sources</button><button aria-pressed="false" data-topic="warehouse">Warehouse</button><button aria-pressed="false" data-topic="score">Scoring &amp; weights</button>
+</div>
+<div id="sources">
+<p class="small">Seven public inputs informed the study. Open a source to see how we used it and where to find the original data.</p>
+<div id="sourceRows"></div>
+</div>
+<div id="warehouse" class="story" hidden>
+<article><h3>One row per state</h3>
+<p>We loaded ten Parquet files into DuckDB and standardized geographic identifiers. For example, “Alabama,” “AL” and “1” all map to the two-character FIPS code 01. We kept leading zeros and limited the comparison to the 50 states.</p>
+<p>We aggregated each source before joining it to the state lookup. The state fact table holds one row per state, including the states excluded from scoring. A separate SQL view calculates the ranking so the underlying measurements stay available for checking.</p>
+<a class="link" href="https://github.com/Business-Analytics-at-Gies/badm554-f26-an2-t06/blob/main/shared/M6-warehouse-erDiagram.md" target="_blank" rel="noopener">Inspect the schema ↗</a></article>
+<article><h3>One row per county and income group</h3>
+<p>A second fact table holds 15,712 observations across 3,143 counties. This keeps a state’s annual electricity figure from being counted once for every county and income group. Three county and income-group combinations were absent, so we left them missing.</p>
+<p>We rebuilt the local warehouse twice. Each build passed 72 checks, including key uniqueness, burden arithmetic and ranking. A separate BigQuery deployment let us compare the cloud and local results. The HTML uses a snapshot of the local results.</p>
+<a class="link" href="https://github.com/Business-Analytics-at-Gies/badm554-f26-an2-t06/blob/main/members/houyi2/m6-integration-evidence/rebuild-results.md" target="_blank" rel="noopener">Review the validation results ↗</a></article>
+</div>
+<div id="score" hidden>
+<div class="story">
+<article><h3>Filter first, then compare</h3>
+<p>We chose to start with states that had a recorded data center tax incentive. That screen left 38 states, each with all four valid indicators. Minima and maxima come from those 38. In an early test, including an ineligible state changed another state’s score from 0.750 to 0.875 just by stretching the hazard range.</p>
+<p>For facilities we use (value − minimum) ÷ (maximum − minimum). For electricity, outages and building loss, we subtract that result from 1 so lower values score higher. A constant factor earns 0.5 for everyone. States with missing or invalid inputs receive no score. Equal scores share a rank.</p></article>
+<article><h3>Why we started at 25% each</h3>
+<p>We had no measured stakeholder preferences to justify more precise weights. We rejected unsupported percentages and retained an equal split as a provisional baseline. Fitting weights to existing data center counts would have shifted the question toward explaining past construction.</p>
+<p>The total is the sum of each normalized value multiplied by its weight. For New York, (0.7190 + 0.9532 + 0.8695 + 0.7500) ÷ 4 gives about 0.823. The sliders let you test which priorities would change the result.</p>
+<button class="link" id="tryWeights">Test the weights <svg class="icon"><use href="#right"/></svg></button></article>
+</div>
+<details><summary>How we calculated county energy burden</summary>
+<p>Within each state, we combined the two income groups below 60% of state median income. We divided their combined annual home energy spending by their combined income, then ranked counties from lowest burden to highest. The calculation includes all home energy fuels. It requires both groups and a positive income total. Incomplete counties have no rank.</p>
+<a class="link" href="https://github.com/Business-Analytics-at-Gies/badm554-f26-an2-t06/blob/main/shared/M6-data-contract.md" target="_blank" rel="noopener">Read the data contract ↗</a></details>
+</div>
+</div>
+</section>
+<section id="findings" class="dark">
+<div class="wrap">
+<div class="eyebrow">Findings · Equal-weight baseline</div>
+<h2>Why New York came out ahead</h2>
+<p class="lead">New York scored 0.822936 out of 1. Its strongest advantage over runner-up Virginia was the time customers spent without power.</p>
+<div class="findings">
+<article>
+<h3>New York and Virginia, side by side</h3>
+<table aria-label="Original New York and Virginia comparison"><thead><tr><th>Measure</th><th>New York</th><th>Virginia</th></tr></thead>
+<tbody><tr><td>Industrial price (¢/kWh)</td><td>9.16</td><td>8.99</td></tr><tr><td>Outage minutes</td><td>169.95</td><td>319.70</td></tr><tr><td>Building loss rate</td><td>0.0983%</td><td>0.1016%</td></tr><tr><td>Network facilities</td><td>85</td><td>85</td></tr><tr><td>Overall score</td><td><b>0.822936</b></td><td>0.798815</td></tr></tbody></table>
+<p>Virginia’s slightly cheaper power couldn’t offset New York’s lower hazard rate and nearly 150 fewer outage minutes per customer.</p>
+<p>How sensitive is the result? If electricity gets 40% and each other factor gets 20%, Texas takes first place at 0.813742, ahead of New York at 0.802155.</p>
+<button class="link" id="texasCase">Try the 40% electricity scenario <svg class="icon"><use href="#right"/></svg></button>
+</article>
+<article><h3>What Manhattan’s 5.33% means</h3>
+<p>Among New York’s 62 counties, New York County (Manhattan) had the lowest household energy burden for the income groups we studied. About 211,138 households spent a combined $196.8 million on home energy against $3.69 billion in income in 2022.</p>
+<p>That result surprised us. The county comparison answers an affordability question. It tells us little about available land, power connections or how residents would respond to a proposed campus.</p>
+<p>We recommend investigating New York first. A decision about a specific site needs local evidence.</p>
+<button class="link" data-open="NY">Explore all New York counties <svg class="icon"><use href="#right"/></svg></button>
+</article>
+</div></div>
+</section>
+<section id="outlook" class="wrap">
+<div class="eyebrow">Reflection &amp; outlook</div>
+<h2>What would change our recommendation?</h2>
+<p class="lead">The most useful lesson came from the gap between a high score and a buildable site. We would change the next study in three ways.</p>
+<details open><summary>Test whether a site can actually get power</summary><p>Start with parcels, zoning and utility interconnection timelines. Check how many megawatts the utility can deliver, when that capacity becomes available, and what upgrades cost. Compare grid supply with an on-site generation scenario that includes construction, fuel and operating costs. A state gas price alone leaves out most of that decision.</p></details>
+<details><summary>Ask developers which trade-offs matter</summary><p>Use swing weighting. Show each reviewer the same worst-to-best improvement on each factor. Give the most valuable improvement 100 points, rate the others relative to it and divide each rating by the total. Compare the shortlists under different reviewers’ priorities. We have yet to collect these ratings.</p></details>
+<details><summary>Measure the local impact on residents</summary><p>Pair updated household data with local electricity tariffs, proposals for allocating grid upgrade costs, public hearing records and water availability. Investigate what changes for residents if a development proceeds. A historical burden ratio alone cannot estimate that change or establish community support.</p></details>
+</section>
+</main>
+<footer><div class="wrap">
+<div class="bar"><div><b>Team Triple Six · BADM 554</b><br>Houyi (Leo) Liu · Yue Li · Yu Hsuan (Sherry) Chen</div><div>University of Illinois Urbana-Champaign<br>Enterprise Data Management · Fall 2026</div><a class="link" href="#overview">Back to top ↑</a></div>
+<p class="small">The interactive results use the team’s December 2026 warehouse snapshot. <a href="https://github.com/Business-Analytics-at-Gies/badm554-f26-an2-t06" target="_blank" rel="noopener">Project repository</a> · State boundaries from <a href="https://github.com/topojson/us-atlas" target="_blank" rel="noopener">US Atlas</a> · AI-generated campus illustration</p>
+</div></footer>
+<dialog id="detail" aria-labelledby="stateName">
+<div class="dialogBody">
+<div class="bar"><h3 id="stateName"></h3><button id="close" aria-label="Close state details">×</button></div>
+<p class="small" id="detailSummary"></p><div id="detailGrid"></div>
+<h4>County energy burden</h4>
+<p class="small" id="countyIntro"></p>
+<input type="search" id="countySearch" placeholder="Search county name or FIPS" aria-label="Search counties">
+<div class="scroll"><table aria-label="County energy burden"><thead><tr><th>Rank</th><th>County</th><th>Households</th><th>Burden</th></tr></thead><tbody id="counties"></tbody></table></div>
+</div>
+</dialog>
+<script src="/projects/data-center-site-selection/states.js"></script>
+<script src="/projects/data-center-site-selection/explorer.js"></script>
+</body></html>
