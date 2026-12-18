@@ -24,6 +24,57 @@
   height: 440px;
   aspect-ratio: auto;
 }
+.projects-grid .card-copy {
+  background: linear-gradient(transparent, rgb(0 0 0 / 64%) 62%, rgb(0 0 0 / 85%));
+}
+.projects-grid .card-copy div > span {
+  color: #fff;
+}
+.projects-grid .green-ma-thesis {
+  object-position: 50% 38%;
+}
+.projects-grid .f1-pitwall-voice-agent {
+  object-position: 62% 55%;
+}
+.projects-grid .the-shape-of-threat {
+  object-position: 50% 48%;
+}
+.projects-grid .carbon-tax-rate-prediction {
+  object-position: 78% center;
+}
+.projects-grid .ensemble-learning-amazon-reviews {
+  object-fit: contain;
+  padding: 0 21% 72px;
+  background: #f3f0e9;
+}
+.projects-grid .kmeans-mnist-digit-recognition {
+  image-rendering: pixelated;
+}
+.projects-grid .kmeans-mnist-digit-recognition + .card-copy {
+  background: linear-gradient(transparent, rgb(0 0 0 / 84%) 60%, #090909);
+}
+.maodie-strip {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 6%;
+  background: #f5dfbd;
+}
+/* The original pet sprite sheet has eight columns and eleven rows. */
+.maodie-strip span {
+  width: min(30%, 192px);
+  aspect-ratio: 192 / 208;
+  background-size: 800% 1100%;
+}
+.project-credits {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--color-ink-70);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 @media (min-width: 810px) {
   .split.project-detail {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

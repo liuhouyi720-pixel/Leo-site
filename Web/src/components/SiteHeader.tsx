@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { SiteConfig } from '@/lib/types';
 
 const destinations = [
@@ -51,12 +51,35 @@ function Intro() {
 
 export function SiteHeader({ site }: { site: SiteConfig }) {
   const clock = useRef<HTMLTimeElement>(null);
+  const dock = useRef<HTMLElement>(null);
   const path = usePathname();
   const active = path.startsWith('/article')
     ? '/perspectives'
-    : path === '/my-experience'
-      ? '/who-am-i'
-      : path;
+    : path.startsWith('/projects/')
+      ? '/projects'
+      : path === '/my-experience'
+        ? '/who-am-i'
+        : path;
+
+  useLayoutEffect(() => {
+    const nav = dock.current!;
+    const current = nav.querySelector<HTMLElement>('[aria-current]');
+    if (!current) {
+      delete nav.dataset.ready;
+      return;
+    }
+    // Follow the actual label widths, including the shorter mobile label.
+    const align = () => {
+      nav.style.setProperty('--selection-x', current.offsetLeft + 'px');
+      nav.style.setProperty('--selection-width', current.offsetWidth + 'px');
+      nav.dataset.ready = '';
+    };
+    align();
+    const observer = new ResizeObserver(align);
+    for (const item of nav.children) observer.observe(item, { box: 'border-box' });
+    return () => observer.disconnect();
+  }, [active]);
+
   useEffect(() => {
     const time = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'America/Chicago',
@@ -95,7 +118,7 @@ export function SiteHeader({ site }: { site: SiteConfig }) {
           <a href={'mailto:' + site.contactEmail}>Email</a>
         </nav>
       </header>
-      <nav className="dock" aria-label="Main">
+      <nav className="dock" aria-label="Main" ref={dock}>
         {destinations.map(([label, href]) => (
           <Link key={href} href={href} aria-current={active === href ? 'page' : undefined}>
             {href === '/perspectives' ? (
