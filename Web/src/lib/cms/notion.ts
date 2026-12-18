@@ -232,31 +232,39 @@ export async function review(id: string, existing?: Version) {
   const { html, ...metadata } = snapshot;
   return {
     version: { ...metadata, revision },
+    editedAt: latest.last_edited_time,
     html,
     persist: () => store('cms/posts/' + revision + '.json', json, 'application/json'),
   };
 }
 
-export async function syncStatus(
+// Check permissions and the source before changing the live catalog, even for
+// rollback and unpublish. Only send the patch once the catalog write succeeds.
+export async function preparePublicationSync(
   id: string,
   version: Version,
   live: boolean,
-  fillDefaults = false,
+  reviewedAt?: string,
 ) {
   const notion = client();
-  const authorized = await authorizedPage(id, notion);
-  if (authorized.kind !== version.kind) throw new CmsError('The entry moved. Refresh.');
-  const { Slug, Date: date } = authorized.page.properties;
-  await notion.pages.update({
-    page_id: id,
-    properties: {
-      Status: { select: { name: live ? 'Published' : 'Draft' } },
-      ...(fillDefaults && Slug?.type === 'rich_text' && !plain(Slug.rich_text)
-        ? { Slug: { rich_text: [{ text: { content: version.slug } }] } }
-        : {}),
-      ...(fillDefaults && date?.type === 'date' && !date.date
-        ? { Date: { date: { start: version.date } } }
-        : {}),
-    },
-  });
+  const { page, kind } = await authorizedPage(id, notion);
+  if (kind !== version.kind) throw new CmsError('The entry moved. Refresh.');
+  if (reviewedAt && page.last_edited_time !== reviewedAt)
+    throw new CmsError('Draft changed. Refresh and review before publishing.');
+  const { Slug, Date: date, Status } = page.properties;
+  if (Status?.type !== 'select' || date?.type !== 'date' || Slug?.type !== 'rich_text')
+    throw new CmsError('Check the Status, Date and Slug properties in Notion.');
+
+  // Keep the first publication day when taking a page offline. Restoring a
+  // snapshot also restores its date, even if a later edition used another day.
+  const properties = {
+    Status: { select: { name: live ? 'Published' : 'Draft' } },
+    ...(live && !plain(Slug.rich_text)
+      ? { Slug: { rich_text: [{ text: { content: version.slug } }] } }
+      : {}),
+    ...(live && date.date?.start.slice(0, 10) !== version.date
+      ? { Date: { date: { start: version.date } } }
+      : {}),
+  };
+  return () => notion.pages.update({ page_id: id, properties });
 }

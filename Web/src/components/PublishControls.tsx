@@ -50,10 +50,10 @@ export function PublishControls({
       setStatus(result);
       setMessage(
         action === 'rollback'
-          ? 'Previous version restored. Preview still shows Notion edits.'
+          ? `Previous version restored (${result.date}). Refresh to review your Notion edits.`
           : result.live
-            ? 'Published successfully.'
-            : 'Removed from the public site.',
+            ? `Published successfully. Notion synced · ${result.date}`
+            : 'Removed from the public site. Back in Drafts.',
       );
     } catch {
       setMessage('Connection interrupted. Refresh to check publication status.');

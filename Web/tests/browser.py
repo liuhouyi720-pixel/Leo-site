@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import time
 import urllib.parse
+from datetime import datetime, timezone
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright, expect
@@ -16,6 +17,23 @@ article = base + '/article/test-essay-aaaaaaaa'
 
 
 def run(browser, path):
+    log = Path(str(path) + '.log')
+
+    def writes():
+        return [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
+
+    def check_sync(letter, live, first=False):
+        event = writes()[-1]
+        assert event['id'] == letter * 32 and event['live'] is live
+        patch = event['patch']
+        assert patch['Status']['select']['name'] == ('Published' if live else 'Draft')
+        if first:
+            assert patch['Date']['date']['start'] == event['date'] == datetime.now(timezone.utc).date().isoformat()
+            assert patch['Slug']['rich_text'][0]['text']['content'].endswith('-' + letter * 8)
+        if not live:
+            assert set(patch) == {'Status'}
+        return event
+
     def edit(body='First revision', **flags):
         path.write_text(json.dumps(dict(body=body, **flags)))
 
@@ -60,25 +78,35 @@ def run(browser, path):
     edit('Unreviewed')
     press('Publish', 'Draft changed')
     assert request.get(article).status == 404
+    edit(failActivation=True)
+    press('Publish', 'Publication interrupted')
+    assert not writes() and request.get(article).status == 404
     edit()
     press('Publish', 'Published successfully')
+    first_date = check_sync('a', True, first=True)['date']
+    expect(page.get_by_role('status')).to_contain_text('Notion synced')
     assert request.get(media).ok and request.get(media + '?size=640').ok
     assert 'Test essay' in request.get(base + '/perspectives').text()
-    edit('Next revision', fail=True)
+    edit('Next revision', date='2024-06-07', fail=True)
     page.reload()
     expect(page.locator('#article-content')).to_contain_text('Next revision')
     press('Update', 'Could not confirm')
     assert 'First revision' in request.get(article).text()
+    before_failure = writes()
     edit('Next revision', failActivation=True)
     press('Update', 'Publication interrupted')
+    assert writes() == before_failure
     assert 'First revision' in request.get(article).text()
     edit('Next revision')
     press('Update', 'Published successfully')
+    assert check_sync('a', True)['date'] == '2024-06-07'
     assert 'Next revision' in request.get(article).text()
     page.set_viewport_size({'width': 1440, 'height': 900})
     press('Roll back', 'restored')
+    assert check_sync('a', True)['patch']['Date']['date']['start'] == first_date
     assert 'First revision' in request.get(article).text()
     press('Unpublish', 'Removed')
+    check_sync('a', False)
     assert request.get(article).status == request.get(media).status == 404
     assert 'Test essay' not in request.get(base + '/perspectives').text()
     page.set_viewport_size({'width': 390, 'height': 844})
@@ -88,9 +116,24 @@ def run(browser, path):
     expect(page.locator('#viewer-caption')).to_contain_text('Photo caption')
     page.get_by_role('button', name='Close', exact=True).click()
     press('Publish', 'Published successfully')
+    check_sync('b', True, first=True)
     assert 'Test gallery' in request.get(base + '/gallery').text()
     press('Unpublish', 'Removed')
+    check_sync('b', False)
     assert 'Test gallery' not in request.get(base + '/gallery').text()
+    page.set_viewport_size({'width': 360, 'height': 800})
+    edit('One sentence from a phone.')
+    page.goto(base + '/preview/' + 'd' * 32)
+    expect(page.locator('#article-content')).to_contain_text('One sentence from a phone.')
+    press('Publish', 'Published successfully')
+    check_sync('d', True, first=True)
+    page.reload()
+    press('Update', 'Published successfully')
+    assert set(check_sync('d', True)['patch']) == {'Status'}
+    assert page.get_by_role('button', name='Roll back').count() == 0
+    assert 'One sentence from a phone.' in request.get(base + '/article/test-note-dddddddd').text()
+    press('Unpublish', 'Removed')
+    check_sync('d', False)
     print('Desktop and mobile CMS checks passed')
 
 

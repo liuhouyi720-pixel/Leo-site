@@ -27,6 +27,7 @@ export async function POST(request: Request) {
       revalidatePath(path);
     return Response.json({
       live: result.live,
+      date: result.current.date,
       generation: result.generation,
       rollback: !!result.previous,
     });

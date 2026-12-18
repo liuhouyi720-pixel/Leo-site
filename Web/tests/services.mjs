@@ -1,9 +1,10 @@
 // Preloaded only by the local browser test. No test routes or auth overrides in the app.
-import { readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 if (!process.env.CMS_TEST_FILE || process.env.VERCEL) throw Error('Local test only');
 const objects = new Map();
+const pages = new Map();
 const json = Response.json.bind(Response);
 const text = (plain_text) => [{ plain_text, annotations: { bold: true } }];
 const file = { type: 'file', file: { url: 'https://s3.amazonaws.com/test.jpg' } };
@@ -18,26 +19,47 @@ globalThis.fetch = async (input, init = {}) => {
   if (hostname === 'api.github.com') return json({ id: state.denied ? 42 : 1 });
   if (hostname === 'api.notion.com') {
     const gallery = pathname.includes('bbbbbbbb');
+    const note = pathname.includes('dddddddd');
     if (pathname.includes('/pages/')) {
-      if (init.method === 'PATCH' && state.fail)
-        return json({ code: 'validation_error', message: 'test' }, { status: 400 });
+      const id = pathname.split('/').at(-1).replaceAll('-', '');
+      const meta = pages.get(id) || { status: 'Draft' };
+      if (state.date) meta.date = state.date;
+      if (init.method === 'PATCH') {
+        const patch = JSON.parse(init.body).properties;
+        const active = JSON.parse(objects.get('cms/catalog.json').data).entries[id];
+        const event = { id, patch, live: active?.live, date: active?.current.date };
+        appendFileSync(process.env.CMS_TEST_FILE + '.log', JSON.stringify(event) + '\n');
+        if (state.fail)
+          return json({ code: 'validation_error', message: 'test' }, { status: 400 });
+        meta.status = patch.Status.select.name;
+        if (patch.Date) meta.date = patch.Date.date.start;
+        if (patch.Slug) meta.slug = patch.Slug.rich_text[0].text.content;
+      }
+      pages.set(id, meta);
       return json({
         object: 'page',
         url: 'https://notion.so/test',
         last_edited_time: '2026-02-01',
         parent: { type: 'data_source_id', data_source_id: (gallery ? '2' : '1').repeat(32) },
         properties: {
-          Title: { type: 'title', title: text(gallery ? 'Test gallery' : 'Test essay') },
-          Status: { type: 'select' },
-          Category: { type: 'select' },
-          Date: { type: 'date' },
-          Cover: { type: 'files', files: gallery ? [] : [file] },
-          Slug: { type: 'rich_text', rich_text: [] },
+          Title: { type: 'title', title: text(gallery ? 'Test gallery' : note ? 'Test note' : 'Test essay') },
+          Status: { type: 'select', select: { name: meta.status } },
+          Category: { type: 'select', select: { name: gallery ? 'Album' : note ? 'Note' : 'Essay' } },
+          Date: { type: 'date', date: meta.date ? { start: meta.date } : null },
+          Cover: { type: 'files', files: gallery || note ? [] : [file] },
+          Slug: { type: 'rich_text', rich_text: meta.slug ? text(meta.slug) : [] },
           Summary: { type: 'rich_text', rich_text: [] },
         },
       });
     }
     const block = (type, value) => ({ object: 'block', type, [type]: value });
+    if (note)
+      return json({
+        object: 'list',
+        results: [block('paragraph', { rich_text: text(state.body) })],
+        has_more: false,
+        next_cursor: null,
+      });
     const nested = pathname.includes('cccccccc');
     const second = searchParams.has('start_cursor');
     const more = !gallery && !nested && !second;
@@ -110,8 +132,7 @@ api
       key === 'cms/catalog.json' &&
       JSON.parse(readFileSync(process.env.CMS_TEST_FILE)).failActivation
     ) {
-      const catalog = JSON.parse(data);
-      if (!catalog.busyUntil && Object.values(catalog.entries)[0]?.previous)
+      if (JSON.parse(data).busyUntil)
         return { statusCode: 412, data: { error: { code: 'precondition_failed' } } };
     }
     const meta = { etag: String(++serial), pathname: key, size: data.length };
