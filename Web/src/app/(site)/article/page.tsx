@@ -10,7 +10,7 @@ export async function generateMetadata({ searchParams }: ArticleQueryPageProps):
   const { id, lang } = await searchParams;
   const articles = await getArticles();
   const norm = String(id || '').trim().toLowerCase();
-  const selected = articles.find((a) => a.id.toLowerCase() === norm) || articles[0];
+  const selected = articles.find((a) => a.id.toLowerCase() === norm) || (!norm ? articles[0] : undefined);
   if (!selected) return { title: "Article | Leo's Site" };
   const tr = resolveArticleTranslation(selected, lang);
   return { title: `${tr.title} | Leo's Site` };
@@ -20,3 +20,5 @@ export default async function ArticleQueryPage({ searchParams }: ArticleQueryPag
   const { id, lang } = await searchParams;
   return <ArticleView articleId={id} requestedLanguage={lang} />;
 }
+
+export const dynamic = 'force-dynamic';

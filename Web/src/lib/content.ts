@@ -1,3 +1,5 @@
+import { article, gallery, publicVersions } from './cms/model';
+import { publicCatalog } from './cms/storage';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type {
@@ -132,6 +134,11 @@ export async function getProjects(): Promise<ProjectItem[]> {
 }
 
 export async function getArticles(): Promise<ArticleItem[]> {
+  const published = publicVersions(await publicCatalog(), 'article').map(article);
+  return [...published, ...await legacyArticles()];
+}
+
+export async function legacyArticles(): Promise<ArticleItem[]> {
   const rawList = await readJson<ArticleItem[]>('perspectives/articles.json');
   return rawList.map((article) => ({
     ...article,
@@ -154,7 +161,9 @@ export async function getSortedArticles(): Promise<ArticleItem[]> {
 
 export async function getGalleryPhotos(): Promise<GalleryPhoto[]> {
   const rawList = await readJson<GalleryPhoto[]>('gallery.json');
-  return rawList
+  const photos = publicVersions(await publicCatalog(), 'gallery').flatMap(gallery);
+  const published = [...new Map(photos.map(photo => [photo.src, photo])).values()];
+  const legacy = rawList
     .filter((item) => Boolean(item?.src) && item.enabled !== false)
     .map((item) => ({
       ...item,
@@ -167,4 +176,5 @@ export async function getGalleryPhotos(): Promise<GalleryPhoto[]> {
           }
         : undefined,
     }));
+  return [...published, ...legacy];
 }

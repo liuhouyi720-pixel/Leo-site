@@ -1,7 +1,26 @@
+// Sharp loads libvips through the native loader. Next's function tracer only
+// sees the JS package and binding unless the shared library is also included.
+const imageRuntime = ['./node_modules/@img/sharp-libvips-linux-*/lib/*.so*'];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingIncludes: {
+    '/preview/*': imageRuntime,
+    '/api/cms/publish': imageRuntime,
+  },
   images: {
     unoptimized: true,
+  },
+  async headers() {
+    return ['/preview/:path*', '/api/cms/:path*'].map(source => ({
+      source,
+      headers: [
+        { key: 'Cache-Control', value: 'private, no-store' },
+        { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+        { key: 'Referrer-Policy', value: 'no-referrer' },
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+      ],
+    }));
   },
   async redirects() {
     return [

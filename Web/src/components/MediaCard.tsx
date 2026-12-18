@@ -1,3 +1,4 @@
+import { responsive } from '@/lib/media';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { ArticleItem, ProjectItem } from '@/lib/types';
@@ -67,6 +68,7 @@ export function ArticleCard({ article }: { article: ArticleItem }) {
     >
       {article.imageUrl && (
         <img
+          {...responsive(article.imageUrl)}
           src={article.imageUrl}
           alt=""
           className={article.imageOrientation === 'portrait' ? 'portrait' : undefined}

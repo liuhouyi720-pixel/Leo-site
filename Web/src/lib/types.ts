@@ -150,6 +150,8 @@ export interface ArticleGalleryImage {
 }
 
 export interface ArticleItem {
+  revision?: string;
+  category?: string;
   id: string;
   title: string;
   date: string;

@@ -1,5 +1,6 @@
 'use client';
 
+import { responsive } from '@/lib/media';
 import Link from 'next/link';
 import type { ArticleItem } from '@/lib/types';
 
@@ -31,6 +32,7 @@ export function PerspectivesBrowser({
               aria-label={article.title}
             >
               <img
+                {...responsive(article.imageUrl)}
                 src={article.imageUrl || fallbackImage}
                 alt=""
                 onError={({ currentTarget }) => {
@@ -38,7 +40,7 @@ export function PerspectivesBrowser({
                     currentTarget.src = fallbackImage;
                 }}
               />
-              <span className="perspective-tag">Article</span>
+              <span className="perspective-tag">{article.category || 'Article'}</span>
               <div className="perspective-panel">
                 <p className="perspective-meta">
                   <time dateTime={article.date}>{dateFormat.format(new Date(article.date))}</time>
