@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation';
+import { readSnapshot } from '@/lib/cms/storage';
 import Link from 'next/link';
 import { ArticlePhotos } from './ArticlePhotos';
 import { ArticleCard } from './MediaCard';
@@ -52,33 +54,35 @@ export function resolveArticleTranslation(article: ArticleItem, requestedLanguag
 }
 
 interface ArticleViewProps {
+  preview?: { article: ArticleItem; html: string };
   articleId?: string;
   requestedLanguage?: string;
 }
 
-export async function ArticleView({ articleId, requestedLanguage }: ArticleViewProps) {
+export async function ArticleView({ preview, articleId, requestedLanguage }: ArticleViewProps) {
   const articles = await getArticles();
   const normalizedArticleId = normalizeId(articleId);
   const selected =
-    articles.find((article) => normalizeId(article.id) === normalizedArticleId) || articles[0];
-
-  if (!selected)
-    return (
-      <main>
-        <h1>Article not found</h1>
-      </main>
-    );
+    preview?.article ??
+    (normalizedArticleId
+      ? articles.find((article) => normalizeId(article.id) === normalizedArticleId)
+      : articles[0]);
+  if (!selected) notFound();
 
   const translation = resolveArticleTranslation(selected, requestedLanguage);
   let renderedHtml = '<p>Unable to load the markdown content for this article.</p>';
-  try {
-    renderedHtml = await renderMarkdownFile(translation.markdownFile);
-    const heading = renderedHtml.match(/^<h1>([^<]+)<\/h1>/);
-    if (heading && heading[1].trim() === translation.title.trim()) {
-      renderedHtml = renderedHtml.slice(heading[0].length);
+  if (preview) renderedHtml = preview.html;
+  else if (selected.revision) renderedHtml = (await readSnapshot(selected.revision)).html;
+  else {
+    try {
+      renderedHtml = await renderMarkdownFile(translation.markdownFile);
+      const heading = renderedHtml.match(/^<h1>([^<]+)<\/h1>/);
+      if (heading && heading[1].trim() === translation.title.trim()) {
+        renderedHtml = renderedHtml.slice(heading[0].length);
+      }
+    } catch {
+      // Fallback message already set above.
     }
-  } catch {
-    // Fallback message already set above.
   }
 
   const imageAlt = translation.imageAlt || selected.imageAlt || translation.title;

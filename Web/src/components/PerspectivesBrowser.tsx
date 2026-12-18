@@ -1,5 +1,6 @@
 'use client';
 
+import { responsive } from '@/lib/media';
 import Link from 'next/link';
 import { useState } from 'react';
 import type { ArticleItem } from '@/lib/types';
@@ -26,17 +27,17 @@ export function PerspectivesBrowser({ articles }: { articles: ArticleItem[] }) {
               aria-label={article.title}
             >
               <img
-                src={article.imageUrl || fallbackImage}
+                {...responsive(article.imageUrl)} src={article.imageUrl || fallbackImage}
                 alt=""
                 onError={({ currentTarget }) => {
                   if (currentTarget.getAttribute('src') !== fallbackImage)
                     currentTarget.src = fallbackImage;
                 }}
               />
-              <span className="perspective-tag">Article</span>
+              <span className="perspective-tag">{article.category || 'Article'}</span>
               <div className="perspective-panel">
                 <p className="perspective-meta">
-                  <span>Article</span>
+                  <span>{article.category || 'Article'}</span>
                   <time dateTime={article.date}>{dateFormat.format(new Date(article.date))}</time>
                 </p>
                 <h2>{article.title}</h2>

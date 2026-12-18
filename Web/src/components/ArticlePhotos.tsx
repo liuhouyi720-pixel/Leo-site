@@ -1,5 +1,6 @@
 'use client';
 
+import { responsive } from '@/lib/media';
 import { useEffect, useRef, useState } from 'react';
 import { ArticleLightbox, PhotoCaption, photoLabels, type Photo } from './ArticleLightbox';
 
@@ -133,7 +134,7 @@ export function ArticlePhotos({ cover, language }: { cover: Photo; language: str
               onClick={() => setViewing(index)}
             >
               <img
-                src={photo.src}
+                {...responsive(photo.src)} src={photo.src}
                 alt={photo.alt}
                 className={photo.clockwise ? 'clockwise' : undefined}
                 fetchPriority={index === 0 ? 'high' : 'auto'}

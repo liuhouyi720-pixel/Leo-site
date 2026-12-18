@@ -17,3 +17,5 @@ export default async function PerspectivesPage() {
     </main>
   );
 }
+
+export const dynamic = 'force-dynamic';

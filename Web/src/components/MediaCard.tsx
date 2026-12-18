@@ -1,3 +1,4 @@
+import { responsive } from '@/lib/media';
 import Link from 'next/link';
 import type { ArticleItem, ProjectItem } from '@/lib/types';
 
@@ -32,7 +33,7 @@ export function MediaCard({
     <Link href={href} className="media-card" draggable={false}>
       {image && (
         <img
-          src={image}
+          {...responsive(image)} src={image}
           alt=""
           className={portrait ? 'portrait' : undefined}
           draggable={false}

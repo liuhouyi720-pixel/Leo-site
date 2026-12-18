@@ -1,5 +1,6 @@
 'use client';
 
+import { responsive } from '@/lib/media';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Showcase } from './Showcase';
@@ -43,7 +44,7 @@ interface GalleryViewerProps {
 export function GalleryViewer({ photos }: GalleryViewerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const nextBtnRef = useRef<HTMLButtonElement>(null);
-  const [grid, setGrid] = useState(false);
+  const [grid, setGrid] = useState(photos.length < 3);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -108,7 +109,7 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
           >
             <img
               draggable={false}
-              src={photo.src}
+              {...responsive(photo.src)} src={photo.src}
               alt={photo.alt || photo.title}
               loading="lazy"
               decoding="async"
