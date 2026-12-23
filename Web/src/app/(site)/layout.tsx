@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { getSiteConfig } from '@/lib/content';
@@ -20,6 +21,7 @@ export default async function SiteRootLayout({ children }: { children: React.Rea
         <SiteHeader site={site} />
         {children}
         <SiteFooter site={site} />
+        <Analytics />
       </body>
     </html>
   );
