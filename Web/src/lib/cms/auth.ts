@@ -1,7 +1,7 @@
 import 'server-only';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
-import { pageId, required } from './model';
+import { hasBlobStore, pageId, required } from './model';
 
 // This check never calls an external service or reveals settings to a visitor.
 export function hasPreviewSettings() {
@@ -10,8 +10,8 @@ export function hasPreviewSettings() {
     required('CMS_GITHUB_CLIENT_ID');
     required('CMS_GITHUB_CLIENT_SECRET');
     required('NOTION_TOKEN');
-    required('BLOB_READ_WRITE_TOKEN');
     return (
+      hasBlobStore() &&
       /^\d+$/.test(required('CMS_OWNER_ID')) &&
       required('CMS_SECRET').length >= 32 &&
       pageId(required('NOTION_ARTICLES_ID')) !== pageId(required('NOTION_GALLERY_ID'))

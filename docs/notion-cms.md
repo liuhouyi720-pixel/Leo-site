@@ -83,7 +83,9 @@ Set the following **server-side** variables in Vercel for the matching environme
 | NOTION_TOKEN | Internal integration token |
 | NOTION_ARTICLES_ID | Blog and Essays data source ID |
 | NOTION_GALLERY_ID | Photography and Gallery data source ID |
-| BLOB_READ_WRITE_TOKEN | Connected private store credential |
+| BLOB_STORE_ID | Added when you connect a private Vercel Blob store to the project |
+
+In Vercel, open **Storage → your private Blob store → Projects** and check that the website is connected for **Preview**. Confirm `BLOB_STORE_ID` appears in the project's environment variables. Vercel supplies short-lived credentials automatically through OIDC. Leave `BLOB_WEBHOOK_PUBLIC_KEY` as provided. You do not need to create a token. Existing setups using `BLOB_READ_WRITE_TOKEN` still work.
 
 Scope test settings to the trusted CMS branch and apply them with a fresh **preview** deployment. Test before approving the one-time production deployment. At cutover, use the production OAuth app, server settings and private store. Give the production connection exclusive access to the final databases. Change only the origin in both Preview formulas to match production. This updates all links at once. Routine publishing uses no deployments.
 
@@ -105,7 +107,7 @@ Old snapshots and abandoned preview photos remain private. Before cleanup, expor
 
 ### Portable export
 
-From Web with Node 24, dependencies installed and the private store token set in your shell, run `npm run export:cms -- /absolute/new/directory`. The directory must be new and outside Web. The default is the ignored repository-level cms-export directory. The command verifies hashes and saves active CMS entries in published.json with HTML, dates, categories, slugs, captions and relative paths to full-size WebP files in media/. Keep this separate from source control. Original uploads remain in Notion. This export excludes drafts, rollback history and legacy files.
+From Web with Node 24 and dependencies installed, run `npm run export:cms -- /absolute/new/directory` in a shell with the private store ID and valid Vercel OIDC credentials or an existing Blob read-write token. The directory must be new and outside Web. The default is the ignored repository-level cms-export directory. The command verifies hashes and saves active CMS entries in published.json with HTML, dates, categories, slugs, captions and relative paths to full-size WebP files in media/. Keep this separate from source control. Original uploads remain in Notion. This export excludes drafts, rollback history and legacy files.
 
 ### Legacy migration
 

@@ -1,13 +1,13 @@
 import 'server-only';
 import { get, list, put } from '@vercel/blob';
 import { cache } from 'react';
-import { type Catalog, CmsError, digest, required, type Snapshot } from './model';
+import { type Catalog, CmsError, digest, hasBlobStore, type Snapshot } from './model';
 
 const index = 'cms/catalog.json';
 const privateBlob = { access: 'private', addRandomSuffix: false } as const;
 
 export async function readCatalog() {
-  required('BLOB_READ_WRITE_TOKEN');
+  if (!hasBlobStore()) throw new CmsError('Connect a private Blob store to the CMS.');
   const result = await get(index, { access: 'private', useCache: false });
   if (!result) return { entries: {} as Catalog, etag: undefined };
   if (!result.stream || !result.blob.etag) throw new CmsError('Cannot read publication index.');
@@ -18,7 +18,7 @@ export async function readCatalog() {
 }
 
 export const publicCatalog = cache(async (): Promise<Catalog> => {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return {};
+  if (!hasBlobStore()) return {};
   return (await readCatalog()).entries;
 });
 

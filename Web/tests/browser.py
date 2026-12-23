@@ -1,4 +1,5 @@
 """Run from Web after npm run build, with Python Playwright and Chromium installed."""
+import base64
 import json
 import os
 import shutil
@@ -140,10 +141,13 @@ def run(browser, path):
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
     state = Path(tmp) / 'state.json'
     state.write_text('{}')
+    # The SDK reads the expiry before sending the test credential to the mock store.
+    claims = base64.urlsafe_b64encode(json.dumps({'exp': int(time.time()) + 3600}).encode()).decode().rstrip('=')
     env = dict(os.environ, CMS_TEST_FILE=str(state), CMS_ORIGIN=base, CMS_SECRET='a'*48,
                CMS_OWNER_ID='1', CMS_GITHUB_CLIENT_ID='test', CMS_GITHUB_CLIENT_SECRET='test',
                NOTION_TOKEN='test', NOTION_ARTICLES_ID='1'*32, NOTION_GALLERY_ID='2'*32,
-               BLOB_READ_WRITE_TOKEN='vercel_blob_rw_test_local')
+               BLOB_STORE_ID='store_test', VERCEL_OIDC_TOKEN=f'test.{claims}.mock')
+    env.pop('BLOB_READ_WRITE_TOKEN', None)
     server = subprocess.Popen(['node', '--import', './tests/services.mjs', 'node_modules/next/dist/bin/next',
                                'start', '-H', '127.0.0.1', '-p', '3271'], env=env)
     try:

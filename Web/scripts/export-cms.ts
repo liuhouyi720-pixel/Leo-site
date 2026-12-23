@@ -1,11 +1,10 @@
 import { get } from '@vercel/blob';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, relative, isAbsolute, sep } from 'node:path';
-import { digest, required } from '../src/lib/cms/model';
+import { digest } from '../src/lib/cms/model';
 import { readCatalog, readSnapshot, mediaPath } from '../src/lib/cms/storage';
 
 async function main() {
-  required('BLOB_READ_WRITE_TOKEN');
   const out = resolve(process.argv[2] || '../cms-export');
   const path = relative(process.cwd(), out);
   if (!path.startsWith('..' + sep) && !isAbsolute(path))

@@ -45,6 +45,10 @@ test('Unconfigured previews stop before sign-in or reading a draft', (t) => {
   assert.equal(hasPreviewSettings(), false);
   process.env.NOTION_TOKEN = 'test';
   assert.equal(hasPreviewSettings(), true);
+  delete process.env.BLOB_READ_WRITE_TOKEN;
+  assert.equal(hasPreviewSettings(), false);
+  process.env.BLOB_STORE_ID = 'store_test';
+  assert.equal(hasPreviewSettings(), true);
   process.env.NOTION_GALLERY_ID = process.env.NOTION_ARTICLES_ID;
   assert.equal(hasPreviewSettings(), false);
 });

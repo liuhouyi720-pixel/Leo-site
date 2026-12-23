@@ -4,6 +4,11 @@ import type { ArticleItem, GalleryPhoto } from '../types';
 
 export class CmsError extends Error {}
 
+// The Blob SDK obtains short-lived Vercel credentials at request time.
+export function hasBlobStore() {
+  return Boolean(process.env.BLOB_STORE_ID?.trim() || process.env.BLOB_READ_WRITE_TOKEN?.trim());
+}
+
 export function required(key: string) {
   const value = process.env[key]?.trim();
   if (!value) throw new CmsError('Missing server setting ' + key);
