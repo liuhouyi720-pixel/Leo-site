@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { RichTextItemResponse } from '@notionhq/client';
+import { BlobError } from '@vercel/blob';
+import { PublicationTrace } from '../src/lib/cms/diagnostics';
 import { transition } from '../src/lib/cms/publish';
 import { rich } from '../src/lib/cms/notion';
 import { pageId, publicVersions, type Version } from '../src/lib/cms/model';
@@ -87,4 +89,23 @@ test('Repeats preserve history, unpublished entries stay hidden, rollback swaps 
   const restored = transition('rollback', hidden);
   assert.deepEqual(publicVersions({ restored }, 'article'), [a]);
   assert.equal(restored.previous, b);
+});
+
+test('Publish diagnostics correlate failures without exposing upstream messages', (t) => {
+  const log = t.mock.method(console, 'error', () => {});
+  const trace = new PublicationTrace();
+  trace.stage = 'catalog.activate';
+  const privateUrl = 'https://example.org/private?token=secret';
+  const failure = trace.log(new BlobError('Failed to fetch blob: 403 ' + privateUrl), 'failed');
+  assert.equal(failure.code, 'BLOB_ACCESS');
+  assert.doesNotMatch(failure.message, /secret/);
+  const network = trace.log(new Error(privateUrl, { cause: { code: 'ECONNRESET' } }), 'failed');
+  assert.equal(network.code, 'NETWORK_ERROR');
+  assert.equal(log.mock.calls.length, 2);
+  for (const call of log.mock.calls) {
+    const line = String(call.arguments[0]);
+    assert.doesNotMatch(line, /secret/);
+    assert.equal(JSON.parse(line).ref, trace.ref);
+    assert.equal(JSON.parse(line).stage, trace.stage);
+  }
 });

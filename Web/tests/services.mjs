@@ -10,11 +10,13 @@ const text = (plain_text) => [{ plain_text, annotations: { bold: true } }];
 const file = { type: 'file', file: { url: 'https://s3.amazonaws.com/test.jpg' } };
 const original = globalThis.fetch;
 let serial = 0;
+let conflictInjected = false;
+const testState = () => JSON.parse(readFileSync(process.env.CMS_TEST_FILE, 'utf8'));
 
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(input.url || input);
   const { hostname, pathname, searchParams } = url;
-  const state = JSON.parse(readFileSync(process.env.CMS_TEST_FILE, 'utf8'));
+  const state = testState();
   if (hostname === 'github.com') return json({ access_token: 'test' });
   if (hostname === 'api.github.com') return json({ id: state.denied ? 42 : 1 });
   if (hostname === 'api.notion.com') {
@@ -107,7 +109,10 @@ agent
           statusCode: 200,
           data: obj.data,
           responseOptions: {
-            headers: { etag: obj.etag, 'content-length': String(obj.size) },
+            headers: {
+              etag: obj.pathname === 'cms/catalog.json' ? 'W/"' + obj.etag + '"' : obj.etag,
+              'content-length': String(obj.size),
+            },
           },
         }
       : { statusCode: 404, data: '' };
@@ -116,10 +121,19 @@ agent
 const api = agent.get('https://vercel.com');
 api
   .intercept({ path: /.*/ })
-  .reply(() => ({
-    statusCode: 200,
-    data: { blobs: [...objects.values()].map(({ pathname, size }) => ({ pathname, size })) },
-  }))
+  .reply(({ path }) => {
+    const key = new URL(path, 'https://vercel.com').searchParams.get('url');
+    if (key) {
+      const item = objects.get(key);
+      if (!item) return { statusCode: 404, data: { error: { code: 'not_found' } } };
+      const etag = testState().mismatch ? 'other-version' : item.etag;
+      return { statusCode: 200, data: { etag, pathname: key, size: item.size } };
+    }
+    return {
+      statusCode: 200,
+      data: { blobs: [...objects.values()].map(({ pathname, size }) => ({ pathname, size })) },
+    };
+  })
   .persist();
 api
   .intercept({ path: /.*/, method: 'PUT' })
@@ -129,15 +143,29 @@ api
     if (new Headers(headers).get('x-if-match') !== (prior?.etag || null))
       return { statusCode: 412, data: { error: { code: 'precondition_failed' } } };
     const data = Buffer.from(body);
-    if (
-      key === 'cms/catalog.json' &&
-      JSON.parse(readFileSync(process.env.CMS_TEST_FILE)).failActivation
-    ) {
-      if (JSON.parse(data).busyUntil)
-        return { statusCode: 412, data: { error: { code: 'precondition_failed' } } };
+    const activation = key === 'cms/catalog.json' && JSON.parse(data).busyUntil;
+    const state = testState();
+    const conflict = { statusCode: 412, data: { error: { code: 'precondition_failed' } } };
+    if (activation) {
+      if (state.denyActivation)
+        return { statusCode: 403, data: { error: { code: 'forbidden' } } };
+      if (state.failActivation) return conflict;
+      if (state.concurrentUpdate) {
+        const catalog = JSON.parse(prior.data);
+        catalog.entries[state.concurrentUpdate].generation = 'other-publisher';
+        const updated = Buffer.from(JSON.stringify(catalog));
+        objects.set(key, { ...prior, data: updated, size: updated.length, etag: String(++serial) });
+        return conflict;
+      }
+      if (state.conflictOnce && !conflictInjected) {
+        conflictInjected = true;
+        objects.set(key, { ...prior, etag: String(++serial) });
+        return conflict;
+      }
     }
     const meta = { etag: String(++serial), pathname: key, size: data.length };
     objects.set(key, { ...meta, data });
+    if (activation && state.lostReply) return conflict;
     return { statusCode: 200, data: meta };
   })
   .persist();

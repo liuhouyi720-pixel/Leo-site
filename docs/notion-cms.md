@@ -107,6 +107,15 @@ The app stops new asset writes above a projected 750 MB of store contents and ca
 
 Old snapshots and abandoned preview photos remain private. Before cleanup, export and back up the store. Pause publishing. Preserve `cms/catalog.json`, every current and previous snapshot, including unpublished entries, and both WebP variants of every image they reference. Only remove verified unreferenced objects after review. Reopen previews afterward.
 
+### Diagnosing a failed publish
+
+Refresh the owner preview and check **View live** before repeating a publish. In Vercel, open the project's **Logs**, select the environment and time of the request, and filter by `/api/cms/publish`. Search for the reference shown in parentheses in the preview. The same `ref` groups the server events for one click. Each event records the stage, error code and attempt number. The diagnostic logger omits credentials, content, URLs and upstream error messages.
+
+- `catalog.read` or `catalog.activate` with `CATALOG_CONFLICT` means the catalog version could not be confirmed. The server compares the uncached download tag to Blob metadata and uses the exact metadata tag for the conditional write. A conflict permits one fresh attempt with all draft, generation and lock checks repeated. If the conflict persists, refresh and verify the current state. Never override the write condition.
+- `BLOB_ACCESS` calls for checking the private store connection and write permissions for the affected Vercel environment. For `BLOB_RATE_LIMIT`, check usage and retry later.
+- `notion.sync` with `NOTION_SYNC` means the previous catalog was restored. Look for the matching `cms.publish.sync` event and its Notion error code, then check page access and properties. A failure at `catalog.restore` requires checking the live site and Notion before taking further action.
+- A `cms.publish.recovered` event means the server verified its own activation after a failed response. A `cms.publish.unlock` warning can follow a successful publish. Check the live entry and allow the lock to expire before another change.
+
 ### Portable export
 
 From Web with Node 24 and dependencies installed, run `npm run export:cms -- /absolute/new/directory` in a shell with the private store ID and valid Vercel OIDC credentials or an existing Blob read-write token. The directory must be new and outside Web. The default is the ignored repository-level cms-export directory. The command verifies hashes and saves active CMS entries in published.json with HTML, dates, categories, slugs, captions and relative paths to full-size WebP files in media/. Keep this separate from source control. Original uploads remain in Notion. This export excludes drafts, rollback history and legacy files.

@@ -46,7 +46,10 @@ export function PublishControls({
       });
       if (response.status === 403) return setMessage('Session expired. Reopen your Notion link.');
       const result = await response.json();
-      if (!response.ok) return setMessage(result.error);
+      if (!response.ok) {
+        const details = result.ref ? ` (${result.stage} · ${result.code} · ${result.ref})` : '';
+        return setMessage(result.error + details);
+      }
       setStatus(result);
       setMessage(
         action === 'rollback'

@@ -74,14 +74,22 @@ def run(browser, path):
         button = page.get_by_role('button', name=name, exact=True)
         assert button.bounding_box()['height'] >= 44
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        button.click()
+        with page.expect_response(lambda r: r.url == base + '/api/cms/publish') as response:
+            button.click()
         expect(page.locator('aside[aria-label="Publishing"] p')).to_contain_text(feedback, timeout=10000)
+        return response.value
 
     edit('Unreviewed')
     press('Publish', 'Draft changed')
     assert request.get(article).status == 404
     edit(failActivation=True)
-    press('Publish', 'Publication interrupted')
+    response = press('Publish', 'Publication interrupted')
+    assert response.status == 409 and response.json()['code'] == 'CATALOG_CONFLICT'
+    expect(page.get_by_role('status')).to_contain_text(response.json()['ref'])
+    edit(denyActivation=True)
+    response = press('Publish', 'Vercel Blob denied access')
+    assert response.status == 502 and response.json()['code'] == 'BLOB_ACCESS'
+    assert response.json()['stage'] == 'catalog.activate'
     assert not writes() and request.get(article).status == 404
     edit()
     press('Publish', 'Published successfully')
@@ -109,17 +117,24 @@ def run(browser, path):
     edit('Next revision', date='2024-06-07', fail=True)
     page.reload()
     expect(page.locator('#article-content')).to_contain_text('Next revision')
-    press('Update', 'Could not confirm')
+    response = press('Update', 'Could not confirm')
+    assert response.status == 502 and response.json()['code'] == 'NOTION_SYNC'
     assert 'First revision' in request.get(article).text()
     before_failure = writes()
     edit('Next revision', failActivation=True)
     press('Update', 'Publication interrupted')
     assert writes() == before_failure
     assert 'First revision' in request.get(article).text()
-    edit('Next revision')
+    edit('Next revision', mismatch=True)
+    response = press('Update', 'Publication interrupted')
+    assert response.status == 409 and response.json()['stage'] == 'catalog.read'
+    assert writes() == before_failure and 'First revision' in request.get(article).text()
+    edit('Next revision', lostReply=True)
     press('Update', 'Published successfully')
+    assert len(writes()) == len(before_failure) + 1
     assert check_sync('a', True)['date'] == '2024-06-07'
     assert 'Next revision' in request.get(article).text()
+    edit('Next revision')
     page.set_viewport_size({'width': 1440, 'height': 900})
     press('Roll back', 'restored')
     assert check_sync('a', True)['patch']['Date']['date']['start'] == first_date
@@ -135,7 +150,11 @@ def run(browser, path):
     page.locator('.gallery-card').first.click()
     expect(page.locator('#viewer-caption')).to_contain_text('Photo caption')
     page.get_by_role('button', name='Close', exact=True).click()
+    edit(conflictOnce=True)
+    previous_writes = len(writes())
     press('Publish', 'Published successfully')
+    assert len(writes()) == previous_writes + 1
+    edit()
     check_sync('b', True, first=True)
     assert 'Test gallery' in request.get(base + '/gallery').text()
     press('Unpublish', 'Removed')
@@ -153,6 +172,13 @@ def run(browser, path):
     assert page.get_by_role('button', name='Roll back').count() == 0
     assert 'Test note' not in request.get(base + '/gallery').text()
     assert 'One sentence from a phone.' in request.get(base + '/article/test-note-dddddddd').text()
+    previous_writes = len(writes())
+    edit('One sentence from a phone.', concurrentUpdate='d' * 32)
+    response = press('Unpublish', 'Publication changed or busy')
+    assert response.status == 409 and response.json()['stage'] == 'catalog.read'
+    assert len(writes()) == previous_writes and request.get(base + '/article/test-note-dddddddd').ok
+    edit('One sentence from a phone.')
+    page.reload()
     press('Unpublish', 'Removed')
     check_sync('d', False)
     print('Desktop and mobile CMS checks passed')
