@@ -166,15 +166,18 @@ export interface ArticleItem {
   galleryImages?: ArticleGalleryImage[];
 }
 
+export interface GallerySource {
+  label: string;
+  href: string;
+  summary?: string;
+}
+
 export interface GalleryPhoto {
   src: string;
   title: string;
   caption?: string;
   alt?: string;
   wide?: boolean;
-  source?: {
-    label: string;
-    href: string;
-  };
-  enabled?: boolean;
+  clockwise?: boolean;
+  sources?: GallerySource[];
 }

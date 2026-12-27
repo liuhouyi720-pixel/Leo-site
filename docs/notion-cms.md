@@ -8,6 +8,8 @@
 4. Tap **Publish** or **Update**. Wait for **Notion synced**, then tap **View live**. In Studio, switch from **Drafts** to **Published** in Writing or Photography. The first publication sets the date in UTC. Updates keep it unless you deliberately choose another date. A future date changes the sort order and does not schedule publication.
 5. **Unpublish** takes the entry offline and returns it to Drafts with its date and slug intact. **Roll back** swaps the two saved versions and restores the earlier publication date, including from an unpublished state. Refresh to review the draft again. The text and photos in Notion stay unchanged.
 
+Publishing an article or short post also puts its cover and inline photos in Gallery. Open a photo and tap **Read article** to return to the story. No separate album or repeat publication is needed. If several posts use the same photo, Gallery shows it once with a link to each live post. A separate album can supply its own title and caption. Updating, unpublishing or rolling back a post also updates these links. Photos still used by another live entry remain visible.
+
 Use the website controls for all publication changes. Manually changing Status, moving a page, or deleting it in Notion does not take a publication offline. Unpublish before archiving or disconnecting an entry. Anyone who has already downloaded a public photo can retain their copy.
 
 ## One-time owner setup
@@ -111,6 +113,6 @@ From Web with Node 24 and dependencies installed, run `npm run export:cms -- /ab
 
 ### Legacy migration
 
-The initial transition keeps all 11 local essays, their translations, and 21 enabled photos in place. Git retains the original Markdown, JSON, assets, dates, metadata, captions, source links and routes. CMS posts appear alongside them. Existing article IDs are reserved. No bulk import, publication or deletion is performed.
+The initial transition keeps all 11 local essays, their translations, and 21 curated photos in place. Gallery also includes local article covers, inline images and extra photos from the article list. A gallery.json entry with enabled set to false keeps a local image out of Gallery. Git retains the original Markdown, JSON, assets, dates, metadata, captions, source links and routes. CMS posts appear alongside them. Existing article IDs are reserved. No bulk import, publication or deletion is performed.
 
 For a future opt-in migration, first inventory each article ID, language, date and asset hash and each gallery source and caption. Map each to one Notion page ID in a private checklist. Import copies as drafts only after approval. Compare previews against the existing desktop and phone pages, including translated URLs, wide photos and source links. Keep entries with unsupported metadata in Git. Before activating a migrated entry, implement a reviewed one-to-one mapping that replaces exactly its legacy item while live and preserves the original slug. Do not work around the reservation with a second slug. Keep the originals and verify rollback and redirects before considering retirement.

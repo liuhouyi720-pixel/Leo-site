@@ -142,3 +142,17 @@ html:has(#photo-viewer[open]) {
     padding-top: 16px;
   }
 }
+.gallery-card:has(.clockwise),
+.viewer-stage:has(.clockwise) {
+  container-type: size;
+}
+.gallery-card img.clockwise,
+.viewer-stage img.clockwise {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  height: 100cqw;
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(90deg);
+}

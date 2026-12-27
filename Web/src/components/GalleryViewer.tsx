@@ -5,19 +5,21 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Showcase } from './Showcase';
 import introductions from '@/content/gallery-intros.json';
-import type { GalleryPhoto } from '@/lib/types';
+import type { GalleryPhoto, GallerySource } from '@/lib/types';
 
 const summaries: Record<string, string> = introductions;
 
 function PhotoSource({
   source,
+  title,
   onNavigate,
 }: {
-  source: NonNullable<GalleryPhoto['source']>;
+  source: GallerySource;
+  title: string;
   onNavigate: () => void;
 }) {
   const path = source.href.split(/[?#]/)[0];
-  const summary = summaries[path];
+  const summary = summaries[path] || source.summary;
   const isProject = path.startsWith('/projects');
   const isArticle = path.startsWith('/article/');
   if (!isArticle && !isProject)
@@ -28,9 +30,14 @@ function PhotoSource({
     );
   return (
     <section className="photo-source">
-      <h3>{source.label}</h3>
+      {title !== source.label && <h3>{source.label}</h3>}
       {summary && <p>{summary}</p>}
-      <Link className="source-link" href={source.href} onClick={onNavigate}>
+      <Link
+        className="source-link"
+        href={source.href}
+        aria-label={`${isProject ? 'View project' : 'Read article'} — ${source.label}`}
+        onClick={onNavigate}
+      >
         {isProject ? 'View project' : 'Read article'} →
       </Link>
     </section>
@@ -52,7 +59,7 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
     (index: number) => {
       if (photos.length === 0) return;
       const nextIdx = (index + photos.length) % photos.length;
-      if (!photos[nextIdx]?.source && document.activeElement?.matches('.source-link')) {
+      if (!photos[nextIdx]?.sources?.length && document.activeElement?.matches('.source-link')) {
         nextBtnRef.current?.focus();
       }
       setCurrentIndex(nextIdx);
@@ -108,6 +115,7 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
             onClick={() => openPhoto(index)}
           >
             <img
+              className={photo.clockwise ? 'clockwise' : undefined}
               draggable={false}
               {...responsive(photo.src)} src={photo.src}
               alt={photo.alt || photo.title}
@@ -144,6 +152,7 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
           {currentPhoto && (
             <img
               id="viewer-image"
+              className={currentPhoto.clockwise ? 'clockwise' : undefined}
               src={currentPhoto.src}
               alt={currentPhoto.alt || currentPhoto.title}
               onTouchStart={(event) => {
@@ -171,12 +180,14 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
         <div className="viewer-details" aria-live="polite">
           <h2 id="viewer-title">{currentPhoto?.title}</h2>
           <p id="viewer-caption">{currentPhoto?.caption}</p>
-          {currentPhoto?.source && (
+          {currentPhoto?.sources?.map((source) => (
             <PhotoSource
-              source={currentPhoto.source}
+              key={source.href}
+              source={source}
+              title={currentPhoto.title}
               onNavigate={() => dialogRef.current?.close()}
             />
-          )}
+          ))}
         </div>
       </dialog>
     </>

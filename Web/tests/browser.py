@@ -67,6 +67,7 @@ def run(browser, path):
     page.wait_for_function("document.querySelector('.photo-frame img').naturalWidth > 0")
     media = base + image.get_attribute('src')
     assert request.get(media).status == 404
+    assert 'Test essay' not in request.get(base + '/gallery').text()
     assert owner.request.post(base + '/api/cms/publish', data={}, headers={'Origin': 'https://example.org'}).status == 403
 
     def press(name, feedback):
@@ -88,6 +89,23 @@ def run(browser, path):
     expect(page.get_by_role('status')).to_contain_text('Notion synced')
     assert request.get(media).ok and request.get(media + '?size=640').ok
     assert 'Test essay' in request.get(base + '/perspectives').text()
+    # A Perspectives publication alone supplies both images to either Gallery layout.
+    viewer = public.new_page()
+    for width, height, layout in [(390, 844, 'Stack'), (1440, 900, 'Grid')]:
+        viewer.set_viewport_size({'width': width, 'height': height})
+        viewer.goto(base + '/gallery')
+        viewer.get_by_role('button', name=layout, exact=True).click()
+        cards = viewer.get_by_role('button', name='View photo: Test essay', exact=True)
+        expect(cards).to_have_count(2)
+        cards.first.click()
+        expect(viewer.locator('#viewer-image')).to_have_attribute('src', urllib.parse.urlsplit(media).path)
+        expect(viewer.locator('.source-link')).to_have_attribute('href', urllib.parse.urlsplit(article).path)
+        viewer.keyboard.press('ArrowRight')
+        expect(viewer.locator('#viewer-caption')).to_have_text('On the beach')
+        viewer.get_by_role('link', name='Read article').click()
+        expect(viewer).to_have_url(article)
+        expect(viewer.locator('#article-content')).to_contain_text('First revision')
+    viewer.close()
     edit('Next revision', date='2024-06-07', fail=True)
     page.reload()
     expect(page.locator('#article-content')).to_contain_text('Next revision')
@@ -110,6 +128,7 @@ def run(browser, path):
     check_sync('a', False)
     assert request.get(article).status == request.get(media).status == 404
     assert 'Test essay' not in request.get(base + '/perspectives').text()
+    assert 'Test essay' not in request.get(base + '/gallery').text()
     page.set_viewport_size({'width': 390, 'height': 844})
     page.goto(base + '/preview/' + 'b' * 32)
     expect(page.locator('.gallery-card')).to_have_count(1)
@@ -132,6 +151,7 @@ def run(browser, path):
     press('Update', 'Published successfully')
     assert set(check_sync('d', True)['patch']) == {'Status'}
     assert page.get_by_role('button', name='Roll back').count() == 0
+    assert 'Test note' not in request.get(base + '/gallery').text()
     assert 'One sentence from a phone.' in request.get(base + '/article/test-note-dddddddd').text()
     press('Unpublish', 'Removed')
     check_sync('d', False)

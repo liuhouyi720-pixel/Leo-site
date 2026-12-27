@@ -70,6 +70,7 @@ globalThis.fetch = async (input, init = {}) => {
         : second
           ? [block('quote', { rich_text: text('Page two') })]
           : [
+              block('image', { type: 'file', file: { url: 'https://s3.amazonaws.com/beach.jpg' }, caption: text('On the beach') }),
               block('heading_1', { rich_text: text('Heading') }),
               block('paragraph', { rich_text: text(state.body + ' <script>') }),
               {
@@ -82,7 +83,7 @@ globalThis.fetch = async (input, init = {}) => {
   }
   if (hostname === 's3.amazonaws.com') {
     const data = await sharp({
-      create: { width: 800, height: 600, channels: 3, background: 'teal' },
+      create: { width: 800, height: 600, channels: 3, background: pathname === '/beach.jpg' ? 'orange' : 'teal' },
     })
       .jpeg()
       .toBuffer();
