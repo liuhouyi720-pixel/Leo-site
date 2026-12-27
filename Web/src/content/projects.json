@@ -1,5 +1,29 @@
 [
   {
+    "id": "data-center-site-selection",
+    "title": "U.S. Data Center Site Selection",
+    "subtitle": "A state-by-state shortlist for the next data center",
+    "date": "2026-12",
+    "dateLabel": "Fall 2026 · BADM 554",
+    "status": "Interactive study",
+    "tags": [
+      "Data Engineering",
+      "Decision Analytics"
+    ],
+    "detailUrl": "/projects/data-center-site-selection",
+    "detailLabel": "Explore the state rankings",
+    "oneLiner": "Our team compared electricity prices, outages, natural hazards and network access across states, then looked at what households pay for energy in the leading state.",
+    "cover": {
+      "src": "/projects/data-center-site-selection/campus.webp",
+      "alt": "Illustration of a data center campus",
+      "caption": "Data center campus illustration from the Team Triple Six study (AI-generated)."
+    },
+    "approach": "We built a DuckDB warehouse from public data and scored the 38 states that passed the tax incentive screen. Change the weights in the explorer to see how much the shortlist depends on your priorities.",
+    "results": "New York leads under equal weights. Raise the electricity price weight to 40% and Texas moves into first place. The county view adds household affordability to the discussion.",
+    "meaning": "This is a starting point for a site visit. A parcel still needs available grid capacity, workable zoning and local support.",
+    "featuredCluster": "Team Triple Six · University of Illinois Urbana-Champaign"
+  },
+  {
     "id": "maodie",
     "listingImage": "/projects/covers/maodie.webp",
     "title": "Maodie, my Codex desk cat",

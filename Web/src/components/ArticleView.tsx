@@ -98,7 +98,7 @@ export async function ArticleView({ preview, articleId, requestedLanguage }: Art
         <div className="reader-rail">
           <header className="article-head">
             <div className="article-meta">
-              <Link className="back" href="/perspectives">
+              <Link className="back" href="/perspectives?view=all">
                 ← Perspectives
               </Link>
               <time dateTime={selected.date}>
