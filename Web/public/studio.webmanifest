@@ -1,0 +1,10 @@
+{
+  "name": "Website Studio",
+  "short_name": "Studio",
+  "start_url": "/studio",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#fafafa",
+  "icons": [{ "src": "/studio.png", "sizes": "512x512", "type": "image/png" }]
+}

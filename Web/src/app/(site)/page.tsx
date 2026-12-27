@@ -1,3 +1,4 @@
+import { responsive } from '@/lib/media';
 import Link from 'next/link';
 import { getHomeContent, getSortedArticles } from '@/lib/content';
 import type { HomeAction } from '@/lib/types';
@@ -67,7 +68,7 @@ export default async function HomePage() {
         <div className="home-latest" id="latest-perspectives">
           {articles.slice(0, latestPerspectives.count).map((item) => (
             <Link key={item.id} href={'/article/' + encodeURIComponent(item.id)}>
-              <img src={item.imageUrl} alt={item.imageAlt || ''} loading="lazy" />
+              <img {...responsive(item.imageUrl)} src={item.imageUrl} alt={item.imageAlt || ''} loading="lazy" />
               <h3>{item.title}</h3>
               <time dateTime={item.date}>{dateFormat.format(new Date(item.date))}</time>
               <p>{item.summary}</p>
@@ -85,3 +86,5 @@ export default async function HomePage() {
     </main>
   );
 }
+
+export const dynamic = 'force-dynamic';
