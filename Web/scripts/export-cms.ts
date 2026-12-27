@@ -4,6 +4,8 @@ import { resolve, relative, isAbsolute, sep } from 'node:path';
 import { digest } from '../src/lib/cms/model';
 import { readCatalog, readSnapshot, mediaPath } from '../src/lib/cms/storage';
 
+const filename = (hash: string) => (hash.endsWith('.jpg') ? hash : hash + '.webp');
+
 async function main() {
   const out = resolve(process.argv[2] || '../cms-export');
   const path = relative(process.cwd(), out);
@@ -22,18 +24,20 @@ async function main() {
       const result = await get(mediaPath(hash), { access: 'private' });
       if (!result?.stream) throw Error('Missing image ' + hash);
       const bytes = Buffer.from(await new Response(result.stream).arrayBuffer());
-      if (digest(bytes) !== hash) throw Error('Damaged image ' + hash);
-      await writeFile(resolve(out, 'media', hash + '.webp'), bytes);
+      if (digest(bytes) !== hash.split('.')[0]) throw Error('Damaged image ' + hash);
+      await writeFile(resolve(out, 'media', filename(hash)), bytes);
       seen.add(hash);
     }
     // Portable, relative paths. The JSON preserves captions and cover order.
     posts.push({
       ...post,
-      photos: post.photos.map((p) => ({ ...p, file: 'media/' + p.hash + '.webp' })),
-      html: post.html.replace(
-        /<img src="\/media\/([0-9a-f]{64})" srcset="[^"]+" sizes="[^"]+"/g,
-        '<img src="media/$1.webp"',
-      ),
+      photos: post.photos.map((p) => ({ ...p, file: 'media/' + filename(p.hash) })),
+      html: post.html
+        .replace(/<img src="\/media\/([0-9a-f]{64}\.jpg)"/g, '<img src="media/$1"')
+        .replace(
+          /<img src="\/media\/([0-9a-f]{64})" srcset="[^"]+" sizes="[^"]+"/g,
+          '<img src="media/$1.webp"',
+        ),
     });
   }
   await writeFile(resolve(out, 'published.json'), JSON.stringify(posts, null, 2));

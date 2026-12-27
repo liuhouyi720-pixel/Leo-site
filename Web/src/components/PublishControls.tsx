@@ -65,6 +65,7 @@ export function PublishControls({
     <aside className={styles.bar} aria-label="Publishing">
       <div>
         <strong>Private preview · {status.live ? 'Published' : 'Draft'}</strong>
+        <a href={'/studio?id=' + id}>Manage photos</a>
         {status.live && url && <a href={url}>View live ↗</a>}
         <button disabled={busy} onClick={() => location.reload()}>
           Refresh

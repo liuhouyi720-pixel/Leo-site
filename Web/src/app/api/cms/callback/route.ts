@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
     const owner = required('CMS_OWNER_ID');
     if (!user.ok || !/^\d+$/.test(owner) || String((await user.json()).id) !== owner)
       return denied();
-    const response = NextResponse.redirect(origin() + '/preview/' + id);
+    const response = NextResponse.redirect(origin() + (id === 'studio' ? '/studio' : '/preview/' + id));
     response.cookies.delete('cms-login');
     response.cookies.set('cms-session', sign('session', owner, 28800), cookieOptions(28800));
     return response;

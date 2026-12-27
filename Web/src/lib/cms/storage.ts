@@ -45,11 +45,21 @@ export async function readSnapshot(revision: string) {
 }
 
 export function mediaPath(hash: string, small = false) {
+  if (hash.endsWith('.jpg')) return 'cms/mobile/' + hash;
   return 'cms/images/' + hash + (small ? '-640' : '') + '.webp';
 }
 
-// Count all objects (including unreferenced revisions) in a dedicated store.
-export async function inventory() {
+export function setting(key: string, fallback: number, max: number) {
+  const value = Number(process.env[key] || fallback);
+  if (!Number.isSafeInteger(value) || value < 1 || value > max)
+    throw new CmsError('Check ' + key + ' in the server settings.');
+  return value;
+}
+
+export const capacity = () => setting('CMS_STORAGE_BYTES', 750_000_000, 1_000_000_000);
+
+// Count all objects including unreferenced revisions in a dedicated store.
+export async function usage() {
   const paths = new Set<string>();
   let bytes = 0;
   let cursor: string | undefined;
@@ -62,10 +72,16 @@ export async function inventory() {
     cursor = page.cursor;
   } while (cursor);
 
+  return { paths, bytes };
+}
+
+export async function inventory() {
+  const { paths, bytes: used } = await usage();
+  let bytes = used;
   return async (path: string, value: Buffer | string, contentType: string) => {
     if (paths.has(path)) return;
     bytes += Buffer.byteLength(value);
-    if (bytes > 750_000_000)
+    if (bytes > capacity())
       throw new CmsError('Storage safety limit reached. Export and review Blob usage.');
     await put(path, value, { ...privateBlob, allowOverwrite: false, contentType });
     paths.add(path);

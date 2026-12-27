@@ -26,7 +26,7 @@ export function transition(action: Operation, old?: Entry, version?: Version): E
 async function checkFiles(version: Version) {
   await readSnapshot(version.revision);
   for (const photo of version.photos) {
-    for (const small of [true, false]) {
+    for (const small of photo.hash.endsWith('.jpg') ? [false] : [true, false]) {
       const file = await get(mediaPath(photo.hash, small), { access: 'private' });
       if (!file?.stream) throw new CmsError('Snapshot media missing. Check storage.');
       await file.stream.cancel();

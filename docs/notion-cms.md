@@ -2,6 +2,8 @@
 
 ## Daily phone workflow
 
+For local compression and reusable photos, use the [media manager](mobile-media.md). Open `/studio` or tap **Manage photos** in a private preview. The direct Notion workflow below remains available.
+
 1. Open **Favorites → Website Studio** in the Notion iOS or Android app. Choose **Article**, **Short post** or **Photo album** and tap **New** or **+** in that view. If a template picker opens, choose the matching name. Add a title and content. For photos, tap **+ → Image** in the body and wait for uploads to finish. No URL, ID, date or status entry is needed.
 2. Tap **Preview** on the entry or beside its title under **Drafts**. If the in-app browser blocks GitHub, open the link in Safari on iOS or Chrome on Android. Use the same browser each time. Sign in with the owner account when prompted. Sessions last eight hours.
 3. Check the page, including captions and the full-screen photo viewer. Return to Notion to edit, then tap **Refresh** in the preview. Edited content stays private until you approve it.
@@ -34,6 +36,7 @@ Create a private **Website Studio** page and a **Setup & sources** subpage. Add 
 | Status | Select | Add Draft and Published, default Draft. The website writes this field |
 | Category | Select | Essay or Note for writing, Album for photography |
 | Cover | Files & media | Optional direct upload. One for an essay, multiple for a gallery |
+| Media | Text | Optional for existing pages. Required to save photos from Studio. Hide this property after setup |
 | Summary | Text | Optional lead or caption, up to 600 characters |
 | Slug | Text | Leave blank to derive from title and page ID. Optional lowercase ASCII words with single hyphens. Fixed after publication |
 | Date | Date | Leave blank for the first publication day in UTC |
@@ -101,13 +104,13 @@ Publishing reads the entry again and verifies its normalized content hash agains
 
 Blob and Notion cannot share an atomic transaction. The approved version can be visible during the Notion request. If that request fails, a conditional write restores the previous catalog. If a request times out or the server stops mid-write, refresh and check **View live**. The catalog determines visibility. A lock expires after 330 seconds. Recheck the preview before retrying. Repeating **Update** for the same reviewed content syncs the metadata without duplicating the entry or replacing its rollback history. Keep a backup and avoid editing the catalog by hand.
 
-The app stops new asset writes above a projected 750 MB of store contents and caps the publication catalog at 512 KB. These are application safeguards, not a guarantee of free capacity. Concurrent previews, other stores, operations, transfer and function usage also count. Check current [Vercel Blob usage and pricing](https://vercel.com/docs/vercel-blob/usage-and-pricing) and the account Usage screen. Private reads and uncached media trade bandwidth for access control. High traffic may exhaust Hobby limits. No paid service or automatic upgrade is configured.
+The app stops new asset writes above a projected 750 MB by default of store contents and caps the publication catalog at 512 KB. These are application safeguards, not a guarantee of free capacity. Concurrent previews, other stores, operations, transfer and function usage also count. Check current [Vercel Blob usage and pricing](https://vercel.com/docs/vercel-blob/usage-and-pricing) and the account Usage screen. Private reads and uncached media trade bandwidth for access control. High traffic may exhaust Hobby limits. No paid service or automatic upgrade is configured.
 
-Old snapshots and abandoned preview photos remain private. Before cleanup, export and back up the store. Pause publishing. Preserve `cms/catalog.json`, every current and previous snapshot, including unpublished entries, and both WebP variants of every image they reference. Only remove verified unreferenced objects after review. Reopen previews afterward.
+Old snapshots and abandoned preview photos remain private. Before cleanup, export and back up the store. Pause publishing. Preserve `cms/catalog.json`, every current and previous snapshot, including unpublished entries, and both WebP variants of every image they reference. Preserve the Studio library index, its JPEG files and all draft references as described in the [media manager guide](mobile-media.md). Only remove verified unreferenced objects after review. Reopen previews afterward.
 
 ### Portable export
 
-From Web with Node 24 and dependencies installed, run `npm run export:cms -- /absolute/new/directory` in a shell with the private store ID and valid Vercel OIDC credentials or an existing Blob read-write token. The directory must be new and outside Web. The default is the ignored repository-level cms-export directory. The command verifies hashes and saves active CMS entries in published.json with HTML, dates, categories, slugs, captions and relative paths to full-size WebP files in media/. Keep this separate from source control. Original uploads remain in Notion. This export excludes drafts, rollback history and legacy files.
+From Web with Node 24 and dependencies installed, run `npm run export:cms -- /absolute/new/directory` in a shell with the private store ID and valid Vercel OIDC credentials or an existing Blob read-write token. The directory must be new and outside Web. The default is the ignored repository-level cms-export directory. The command verifies hashes and saves active CMS entries in published.json with HTML, dates, categories, slugs, captions and relative paths to full-size WebP and Studio JPEG files in media/. Keep this separate from source control. Direct Notion originals remain in Notion. Studio originals remain on your device. This export excludes drafts, rollback history and legacy files.
 
 ### Legacy migration
 

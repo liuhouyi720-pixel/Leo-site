@@ -10,6 +10,7 @@ import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
+from studio import studio
 from playwright.sync_api import sync_playwright, expect
 
 base = 'http://localhost:3271'
@@ -49,7 +50,7 @@ def run(browser, path):
     assert request.post(base + '/api/cms/publish', data={}).status == 403
     assert request.get(preview, max_redirects=0).status == 307
     assert request.get(article).status == 404
-    for route in ['/', '/projects', '/my-experience', '/gallery', '/perspectives', '/article/follow-my-heart?lang=zh']:
+    for route in ['/', '/projects', '/my-experience', '/gallery', '/perspectives', '/projects/data-center-site-selection', '/who-am-i', '/notes', '/article/follow-my-heart?lang=zh']:
         assert request.get(base + route).ok, route
     owner = browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True)
     page = owner.new_page()
@@ -136,6 +137,7 @@ def run(browser, path):
     press('Unpublish', 'Removed')
     check_sync('d', False)
     print('Desktop and mobile CMS checks passed')
+    studio(owner, public, page, base, path)
 
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
@@ -144,9 +146,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
     # The SDK reads the expiry before sending the test credential to the mock store.
     claims = base64.urlsafe_b64encode(json.dumps({'exp': int(time.time()) + 3600}).encode()).decode().rstrip('=')
     env = dict(os.environ, CMS_TEST_FILE=str(state), CMS_ORIGIN=base, CMS_SECRET='a'*48,
+               CMS_STORAGE_BYTES='1500000', CMS_UPLOAD_BYTES='2000000', CMS_BATCH_LIMIT='10',
                CMS_OWNER_ID='1', CMS_GITHUB_CLIENT_ID='test', CMS_GITHUB_CLIENT_SECRET='test',
                NOTION_TOKEN='test', NOTION_ARTICLES_ID='1'*32, NOTION_GALLERY_ID='2'*32,
-               BLOB_STORE_ID='store_test', VERCEL_OIDC_TOKEN=f'test.{claims}.mock')
+               BLOB_STORE_ID='store_test', BLOB_WEBHOOK_PUBLIC_KEY='local-test', VERCEL_OIDC_TOKEN=f'test.{claims}.mock')
     env.pop('BLOB_READ_WRITE_TOKEN', None)
     server = subprocess.Popen(['node', '--import', './tests/services.mjs', 'node_modules/next/dist/bin/next',
                                'start', '-H', '127.0.0.1', '-p', '3271'], env=env)

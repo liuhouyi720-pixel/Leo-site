@@ -8,6 +8,14 @@ import {
   type RichTextItemResponse,
 } from '@notionhq/client';
 import { CmsError, digest, pageId, required, type Snapshot, type Version } from './model';
+import type { Draft, Placement } from '../photo';
+import {
+  checkPlacements,
+  mediaRevision,
+  mediaText,
+  placements,
+  readPlacements,
+} from './placements';
 import { inventory } from './storage';
 import { uploadImage } from './images';
 
@@ -62,6 +70,60 @@ export function rich(items: RichTextItemResponse[]) {
     .join('');
 }
 
+export async function listDrafts() {
+  const notion = client();
+  const drafts: Draft[] = [];
+  for (const kind of ['article', 'gallery'] as const) {
+    const source = pageId(
+      required(kind === 'article' ? 'NOTION_ARTICLES_ID' : 'NOTION_GALLERY_ID'),
+    );
+    for await (const page of iteratePaginatedAPI(notion.dataSources.query, {
+      data_source_id: source,
+      sorts: [{ timestamp: 'last_edited_time', direction: 'descending' }],
+    })) {
+      if (
+        !isFullPage(page) ||
+        page.in_trash ||
+        page.archived ||
+        page.parent.type !== 'data_source_id' ||
+        pageId(page.parent.data_source_id) !== source
+      )
+        continue;
+      const { Title, Status } = page.properties;
+      drafts.push({
+        id: pageId(page.id),
+        kind,
+        title: (Title?.type === 'title' && plain(Title.title)) || 'Untitled',
+        published: Status?.type === 'select' && Status.select?.name === 'Published',
+      });
+    }
+  }
+  return drafts;
+}
+
+export async function draftMedia(id: string) {
+  const { page, kind } = await authorizedPage(id, client());
+  const items = readPlacements(page, kind);
+  return { items, revision: mediaRevision(items), configured: Boolean(page.properties.Media) };
+}
+
+export async function saveMedia(id: string, input: unknown, revision: string) {
+  const notion = client();
+  const { page, kind } = await authorizedPage(id, notion);
+  if (!page.properties.Media) throw new CmsError('Add a Text property named Media in Notion.');
+  const items = placements(input, kind);
+  const current = mediaRevision(readPlacements(page, kind));
+  const next = mediaRevision(items);
+  if (current === next) return { revision: next };
+  if (current !== revision) throw new CmsError('Photos changed elsewhere. Reload before saving.');
+  await checkPlacements(items);
+  await notion.pages.update({
+    page_id: id,
+    properties: { Media: { rich_text: mediaText(items) } },
+  });
+  return { revision: next };
+}
+
 export async function review(id: string, existing?: Version) {
   const notion = client();
   const { page, kind } = await authorizedPage(id, notion);
@@ -110,7 +172,26 @@ export async function review(id: string, existing?: Version) {
   };
   if (snapshot.summary.length > 600) throw new CmsError('Keep Summary below 600 characters.');
   const store = await inventory();
-  let imageCount = 0;
+  const managed = readPlacements(page, kind);
+  await checkPlacements(managed);
+  let imageCount = managed.length;
+  const cover = managed.find((item) => item.cover);
+  const inline = managed.filter((item) => !item.cover);
+  const inserted = new Set<number>();
+  function mobilePhoto({ hash, caption }: Placement) {
+    const key = hash + '.jpg';
+    snapshot.photos.push({ hash: key, caption });
+    return (
+      '<figure><img src="/media/' +
+      key +
+      '" alt="' +
+      escape(caption || title) +
+      '">' +
+      (caption ? '<figcaption>' + escape(caption) + '</figcaption>' : '') +
+      '</figure>'
+    );
+  }
+  if (cover) mobilePhoto(cover);
   async function photo(file: { type?: string; file?: { url: string } }, caption: string) {
     if (file.type !== 'file' || !file.file)
       throw new CmsError('Upload photos to Notion instead of embedding external links.');
@@ -134,7 +215,7 @@ export async function review(id: string, existing?: Version) {
     );
   }
   if (kind === 'article' && Cover.files.length > 1) throw new CmsError('Choose one cover photo.');
-  for (const file of Cover.files) await photo(file, '');
+  if (!cover) for (const file of Cover.files) await photo(file, '');
 
   let count = 0;
   async function children(parent: string, depth = 0): Promise<string> {
@@ -173,6 +254,16 @@ export async function review(id: string, existing?: Version) {
         return '';
       }
       throw new CmsError('Gallery entries accept photos and plain caption paragraphs.');
+    }
+    if (managed.length && b.type === 'paragraph' && !b.has_children) {
+      const marker = /^\[\[photo:(\d+)\]\]$/.exec(plain(b.paragraph.rich_text));
+      if (marker) {
+        const index = Number(marker[1]) - 1;
+        if (!inline[index] || inserted.has(index))
+          throw new CmsError('Check inline photo numbers in Notion.');
+        inserted.add(index);
+        return mobilePhoto(inline[index]);
+      }
     }
     switch (b.type) {
       case 'paragraph':
@@ -217,6 +308,11 @@ export async function review(id: string, existing?: Version) {
     }
   }
   snapshot.html = await children(id);
+  inline.forEach((item, index) => {
+    if (inserted.has(index)) return;
+    const figure = mobilePhoto(item);
+    if (kind === 'article') snapshot.html += figure;
+  });
   if (kind === 'gallery' && snapshot.summary.length > 1500)
     throw new CmsError('Shorten the gallery caption to 1500 characters.');
   if (kind === 'gallery' && !snapshot.photos.length) throw new CmsError('Upload a photo first.');

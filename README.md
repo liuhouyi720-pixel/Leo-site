@@ -4,7 +4,7 @@ Houyi (Leo) Liu's personal website brings together business analytics and AI pro
 
 The site uses the Next.js 16 App Router, React 19, and TypeScript. It reads JSON and Markdown directly from the repository, so you can run it locally without a database, CMS, or API keys.
 
-For daily publishing, use **Website Studio** in Notion. The [mobile publishing guide](docs/notion-cms.md) covers connection settings, templates, previews, rollback, migration and export.
+For daily publishing, use **Website Studio** in Notion. Open the owner-only [media manager](docs/mobile-media.md) at `/studio` for phone uploads, captions and draft photos. The [mobile publishing guide](docs/notion-cms.md) covers connection settings, templates, previews, rollback, migration and export.
 
 ## Run locally
 
@@ -25,7 +25,7 @@ Open [localhost:3000](http://localhost:3000). Run all npm commands from [Web/](W
 | `npm run build` | Create a production build. |
 | `npm start` | Serve the production build locally after building. |
 
-The optional browser suite runs against a separate production process with synthetic data and mocked external services. After building, run `python3 tests/browser.py` from Web on a machine with Python Playwright and Chromium installed. It binds loopback port 3271. Do not preload the fixture on a deployed server.
+The optional browser suite runs against a separate production process with synthetic data and mocked external services. After building, run `python3 tests/browser.py` from Web on a machine with Python Playwright, Pillow and Chromium installed. It binds loopback port 3271. Do not preload the fixture on a deployed server.
 
 ## Site map
 

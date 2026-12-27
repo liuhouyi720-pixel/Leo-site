@@ -33,6 +33,7 @@ test('Session purpose, signature and expiry are enforced', () => {
 
 test('Unconfigured previews stop before sign-in or reading a draft', (t) => {
   t.mock.property(process, 'env', {
+    NODE_ENV: 'test',
     CMS_ORIGIN: 'https://site.test',
     CMS_GITHUB_CLIENT_ID: 'id',
     CMS_GITHUB_CLIENT_SECRET: 'test',

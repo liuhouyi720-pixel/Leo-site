@@ -5,7 +5,8 @@ import { pageId, required } from '@/lib/cms/model';
 
 export function GET(request: NextRequest) {
   try {
-    const id = pageId(request.nextUrl.searchParams.get('id') || '');
+    const target = request.nextUrl.searchParams.get('id');
+    const id = target === 'studio' ? target : pageId(target || '');
     const state = randomBytes(32).toString('hex');
     const verifier = randomBytes(32).toString('base64url');
     const url = new URL('https://github.com/login/oauth/authorize');

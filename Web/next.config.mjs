@@ -7,12 +7,14 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/preview/*': imageRuntime,
     '/api/cms/publish': imageRuntime,
+    '/api/cms/media': imageRuntime,
+    '/studio': imageRuntime,
   },
   images: {
     unoptimized: true,
   },
   async headers() {
-    return ['/preview/:path*', '/api/cms/:path*'].map(source => ({
+    return ['/studio/:path*', '/preview/:path*', '/api/cms/:path*'].map(source => ({
       source,
       headers: [
         { key: 'Cache-Control', value: 'private, no-store' },
