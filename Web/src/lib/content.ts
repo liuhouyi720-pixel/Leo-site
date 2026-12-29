@@ -1,3 +1,5 @@
+import { article, publicVersions } from './cms/model';
+import { publicCatalog } from './cms/storage';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type {
@@ -5,6 +7,7 @@ import type {
   ArticleItem,
   ExperienceContent,
   GalleryPhoto,
+  GallerySource,
   HomeContent,
   ProjectItem,
   SiteConfig,
@@ -132,6 +135,11 @@ export async function getProjects(): Promise<ProjectItem[]> {
 }
 
 export async function getArticles(): Promise<ArticleItem[]> {
+  const published = publicVersions(await publicCatalog(), 'article').map(article);
+  return [...published, ...await legacyArticles()];
+}
+
+export async function legacyArticles(): Promise<ArticleItem[]> {
   const rawList = await readJson<ArticleItem[]>('perspectives/articles.json');
   return rawList.map((article) => ({
     ...article,
@@ -152,19 +160,25 @@ export async function getSortedArticles(): Promise<ArticleItem[]> {
   );
 }
 
-export async function getGalleryPhotos(): Promise<GalleryPhoto[]> {
-  const rawList = await readJson<GalleryPhoto[]>('gallery.json');
-  return rawList
-    .filter((item) => Boolean(item?.src) && item.enabled !== false)
-    .map((item) => ({
+type GalleryEntry = GalleryPhoto & { source?: GallerySource; enabled?: boolean };
+
+export async function legacyGallery() {
+  const entries = await readJson<GalleryEntry[]>('gallery.json');
+  const photos: GalleryPhoto[] = [];
+  const hidden = new Set<string>();
+  for (const { source, enabled, ...item } of entries) {
+    if (!item.src) continue;
+    const src = normalizeAssetUrl(item.src);
+    if (enabled === false) {
+      hidden.add(src);
+      continue;
+    }
+    photos.push({
       ...item,
-      src: normalizeAssetUrl(item.src),
-      title: item.title?.trim() || humanizeFileName(item.src),
-      source: item.source
-        ? {
-            label: item.source.label,
-            href: normalizeInternalHref(item.source.href),
-          }
-        : undefined,
-    }));
+      src,
+      title: item.title?.trim() || humanizeFileName(src),
+      sources: source ? [{ ...source, href: normalizeInternalHref(source.href) }] : [],
+    });
+  }
+  return { photos, hidden };
 }
