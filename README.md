@@ -4,9 +4,11 @@ Houyi (Leo) Liu's personal website brings together business analytics and AI pro
 
 The site uses the Next.js 16 App Router, React 19, and TypeScript. It reads JSON and Markdown directly from the repository, so you can run it locally without a database, CMS, or API keys.
 
+For daily publishing, use **Website Studio** in Notion. The [mobile publishing guide](docs/notion-cms.md) covers connection settings, templates, previews, rollback, migration and export.
+
 ## Run locally
 
-Install Node.js 20.9 or later and npm. From the repository root, run
+Install Node.js 24 and npm. From the repository root, run
 
 ```sh
 cd Web
@@ -19,8 +21,18 @@ Open [localhost:3000](http://localhost:3000). Run all npm commands from [Web/](W
 | Command | Purpose |
 | --- | --- |
 | `npm run lint` | Check the source with ESLint. |
+| `npm test` | Run the CMS unit tests. |
 | `npm run build` | Create a production build. |
 | `npm start` | Serve the production build locally after building. |
+
+The optional browser suite runs against a separate production process with synthetic data and mocked external services. After building, run `python3 tests/browser.py` from Web on a machine with Python Playwright and Chromium installed. It binds loopback port 3271. Do not preload the fixture on a deployed server.
+
+## Site map
+
+- The home page and `/perspectives` use the sorted article list. Both `/article/[id]` and the older query route share ArticleView, translations, article photos and lightbox.
+- `/gallery` uses GalleryViewer and Showcase. The old HTML redirects and JSON rewrite remain in the Next and Vercel configs.
+- Projects, experience, About, notes, and custom project pages remain in Git. No other CMS databases are required.
+- The owner preview lives at `/preview/[Notion page ID]`. Server-only CMS code lives in `Web/src/lib/cms`. The site uses Node functions for previews, publication, private media and dynamic content. Keep the existing Next.js deployment and root directory. Static HTML export cannot run these routes.
 
 ## Update the site
 
@@ -35,7 +47,7 @@ Open [localhost:3000](http://localhost:3000). Run all npm commands from [Web/](W
 
 Store images, videos, and downloadable files in [Web/public/](Web/public/). Use paths relative to the site root in content files. For example, `Web/public/image/IMG_2191.jpg` is available at `/image/IMG_2191.jpg`.
 
-### Add a Perspectives article
+### Add a Perspectives article in Git
 
 1. Write the article in `Web/src/content/perspectives/my-essay.md` and place its cover image in `Web/public/perspectives/images/`.
 2. Add an entry to [articles.json](Web/src/content/perspectives/articles.json) with a unique `id`, title, date (`YYYY-MM-DD`), summary, `imageUrl`, and `imageAlt`. Set `markdownFile` to `perspectives/my-essay.md`, relative to `Web/src/content/`.

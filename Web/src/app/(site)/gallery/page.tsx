@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { GalleryViewer } from '@/components/GalleryViewer';
-import { getGalleryPhotos } from '@/lib/content';
+import { getGalleryPhotos } from '@/lib/gallery';
 import '@/styles/gallery.css';
 
 export const metadata: Metadata = { title: "Gallery | Leo's Site" };
@@ -13,3 +13,5 @@ export default async function GalleryPage() {
     </main>
   );
 }
+
+export const dynamic = 'force-dynamic';
