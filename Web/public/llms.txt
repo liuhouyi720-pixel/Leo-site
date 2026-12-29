@@ -1,0 +1,86 @@
+# Houyi (Leo) Liu
+
+> Personal portfolio of Houyi (Leo) Liu — M.S. in Business Analytics (MSBA) student at the Gies College of Business, University of Illinois Urbana-Champaign, focusing on Business Analytics, Enterprise AI Delivery, and AI Governance/Consulting.
+
+> **Full Context Dossier:** For deep project outcomes, metrics, experience, and essay abstracts in one document, read [`/llms-full.txt`](https://leo-site-web.vercel.app/llms-full.txt).
+
+Website: https://leo-site-web.vercel.app
+Agent View: https://leo-site-web.vercel.app/?view=agent
+Full Dossier: https://leo-site-web.vercel.app/llms-full.txt
+Profile API: https://leo-site-web.vercel.app/api/agent/profile
+Projects API: https://leo-site-web.vercel.app/api/agent/projects
+Perspectives API: https://leo-site-web.vercel.app/api/agent/perspectives
+Location: Urbana, IL
+
+## Focus Areas
+
+- **Enterprise AI Delivery**: Building practical AI workflows that can be adopted by real teams.
+- **Business Analytics**: Turning noisy data into clear decisions and measurable impact.
+- **AI Governance & Consulting**: Connecting academic research, risk discipline, and execution in consulting contexts.
+- **Research to Action**: Translating structured discovery and fast iteration into durable artifacts and decision tools.
+
+## Education
+
+- **M.S. in Business Analytics** (Aug 2026 – Dec 2027 expected) — Gies College of Business, University of Illinois Urbana-Champaign, Urbana, IL. Coursework in enterprise database management, machine learning in finance, and data storytelling.
+- **B.B.A. in Accounting** (Sep 2022 – Jun 2026) — Zicklin School of Business, Baruch College (CUNY) · Joint program with SWUFE, New York, NY. Focused on financial accounting, strategic management, and corporate finance.
+
+## Selected Experience
+
+- **J.P. Morgan Securities (China) Co., Ltd.** — M&A Intern, Investment Banking Division (Jan–May 2025, Shanghai): Preliminary due diligence on an ESG data provider, carbon emissions data sourcing/audit review, and diligence checklists.
+- **Huaxi Securities** — Research Assistant, Machinery Industry Team (Dec 2024–May 2025, Shanghai, remote): A-share machinery sector research and Excel models of stock volatility and industry growth using Bloomberg and academic data.
+- **Vanho Securities** — Debt Capital Markets Intern, Investment Banking Department (Jul–Sep 2024, Chengdu): Cash flow and capital spending modeling for bond repayment feasibility and document coordination.
+- **China Household Finance Survey and Research Center** — Quality Control Supervisor (Jul–Aug 2023, Chengdu): Audited 800+ household financial datasets and improved field sampling workflows.
+
+## Key Projects
+
+- [U.S. Data Center Site Selection](https://leo-site-web.vercel.app/projects/data-center-site-selection) ([Markdown](https://leo-site-web.vercel.app/projects/data-center-site-selection.md)): Interactive state-by-state DuckDB warehouse study comparing electricity prices, outages, hazards, and network access (Fall 2026 · BADM 554).
+- [F1 Pitwall Voice Agent](https://f1-pitwall-voice-agent.vercel.app/) ([Markdown](https://leo-site-web.vercel.app/projects/f1-pitwall-voice-agent.md)): Live MVP combining OpenF1 race data, a 20-car circuit radar, and an ElevenLabs AI race engineer (Dec 2026).
+- [Beyond the Financial Model](https://leo-site-web.vercel.app/projects/healthcare-case-competition) ([Markdown](https://leo-site-web.vercel.app/projects/healthcare-case-competition.md)): Three-year pediatric care growth model, sensitivity analysis, and Monte Carlo simulation for the Cornell–Vanderbilt Healthcare Case Competition (National finalist, Nov 2026).
+- [The Shape of Threat](https://liuhouyi720-pixel-xt-tactical-clust.vercel.app) ([Markdown](https://leo-site-web.vercel.app/projects/the-shape-of-threat.md)): Soccer expected-threat (xT) spatial analysis and PCA + K-means clustering across 288 team profiles using StatsBomb Open Data (Sep 2026).
+- [When Green Acquisitions Deliver](https://leo-site-web.vercel.app/projects/green-ma-thesis) ([Markdown](https://leo-site-web.vercel.app/projects/green-ma-thesis.md)): Undergraduate thesis examining performance commitments in Zhongyuan Environmental Protection's acquisition of Zhengzhou Sewage Purification Company (Mar 2026).
+- [Maodie, my Codex desk cat](https://leo-site-web.vercel.app/projects/maodie) ([Markdown](https://leo-site-web.vercel.app/projects/maodie.md)): Personal desktop pet project built for Codex (Dec 2026).
+- [Carbon Tax Rate Prediction for China](https://leo-site-web.vercel.app/projects#carbon-tax-rate-prediction) ([Markdown](https://leo-site-web.vercel.app/projects/carbon-tax-rate-prediction.md)): Dual-objective XGBoost policy model with K-means similarity weighting and SHAP interpretation (Jun 2025).
+- [Ensemble Learning on Amazon Reviews](https://leo-site-web.vercel.app/projects#ensemble-learning-amazon-reviews) ([Markdown](https://leo-site-web.vercel.app/projects/ensemble-learning-amazon-reviews.md)): TF-IDF text rating prediction comparing SVM/Tree with Bagging and AdaBoost (Apr 2025).
+- [K-means MNIST Digit Recognition](https://leo-site-web.vercel.app/projects#kmeans-mnist-digit-recognition) ([Markdown](https://leo-site-web.vercel.app/projects/kmeans-mnist-digit-recognition.md)): Unsupervised clustering initialization comparison across Random, K-means++, and Density seeds (Mar 2025).
+
+## Latest Perspectives
+
+- [Follow My Heart, Wherever It Leads](https://leo-site-web.vercel.app/article/follow-my-heart) (2026-12-16) ([Markdown](https://leo-site-web.vercel.app/article/follow-my-heart.md) · [中文 Markdown](https://leo-site-web.vercel.app/article/follow-my-heart.md?lang=zh)): Reflections on conscience, courage, and the American Dream.
+- [Rethinking American Healthcare](https://leo-site-web.vercel.app/article/rethinking-american-healthcare) (2026-12-15) ([Markdown](https://leo-site-web.vercel.app/article/rethinking-american-healthcare.md)): Balancing market efficiency, public responsibility, and patient welfare.
+- [Wuxia in the Twenty-First Century](https://leo-site-web.vercel.app/article/wuxia-in-the-twenty-first-century) (2026-11-24) ([Markdown](https://leo-site-web.vercel.app/article/wuxia-in-the-twenty-first-century.md)): Jensen Huang's return to NVIDIA, seen through Jin Yong's martial arts fiction, and what it means to feel irreplaceable in the age of AI.
+- [From New York to Champaign](https://leo-site-web.vercel.app/article/from-new-york-to-champaign) (2026-08-27) ([Markdown](https://leo-site-web.vercel.app/article/from-new-york-to-champaign.md)): A farewell to New York and the beginning of graduate life in Champaign.
+- [Written Before Argentina vs. England](https://leo-site-web.vercel.app/article/before-argentina-england-2026) (2026-07-28) ([Markdown](https://leo-site-web.vercel.app/article/before-argentina-england-2026.md) · [FR Markdown](https://leo-site-web.vercel.app/article/before-argentina-england-2026.md?lang=fr)): On Argentina, absurdity, Cortázar and Camus, and football.
+- [Before Argentina vs. Switzerland](https://leo-site-web.vercel.app/article/before-argentina-switzerland-2026) (2026-07-11) ([Markdown](https://leo-site-web.vercel.app/article/before-argentina-switzerland-2026.md)): A personal World Cup journey with Messi.
+- [Thoughts about Chicago and the Rust belt](https://leo-site-web.vercel.app/article/Thoughts-about-Chicago-and-the-Rust-belt) (2026-05-09) ([Markdown](https://leo-site-web.vercel.app/article/Thoughts-about-Chicago-and-the-Rust-belt.md)): Notes from returning to Chicago.
+- [Artificial Intelligence and Non-Human Consciousness](https://leo-site-web.vercel.app/article/ai-non-human-consciousness) (2026-05-04) ([Markdown](https://leo-site-web.vercel.app/article/ai-non-human-consciousness.md)): Exploring machine-specific consciousness vs. embodied human consciousness.
+- [Fire from Silicon Valley](https://leo-site-web.vercel.app/article/fire-from-silicon-valley) (2026-03-04) ([Markdown](https://leo-site-web.vercel.app/article/fire-from-silicon-valley.md)): Reflections after an AI workshop at Columbia University.
+- [Philosophy and AI](https://leo-site-web.vercel.app/article/philosophy-ai) (2026-02-10) ([Markdown](https://leo-site-web.vercel.app/article/philosophy-ai.md)): How AI systems reshape reasoning, judgment, and responsibility.
+- [MSBA Learning Notes](https://leo-site-web.vercel.app/article/msba-notes) (2025-12-02) ([Markdown](https://leo-site-web.vercel.app/article/msba-notes.md)): Translating statistics and product thinking into practical project delivery.
+
+## Site Index
+
+- [Home](https://leo-site-web.vercel.app/): Overview, current focus, work approach, and latest essays.
+- [About](https://leo-site-web.vercel.app/who-am-i) ([Markdown](https://leo-site-web.vercel.app/who-am-i.md)): Academic foundation, background, and contact form.
+- [Experience](https://leo-site-web.vercel.app/my-experience) ([Markdown](https://leo-site-web.vercel.app/my-experience.md)): Work history and education.
+- [Projects](https://leo-site-web.vercel.app/projects) ([Markdown](https://leo-site-web.vercel.app/projects.md)): Full project catalog and case studies.
+- [Perspectives](https://leo-site-web.vercel.app/perspectives) ([Markdown](https://leo-site-web.vercel.app/perspectives.md)): Essays and multilingual reflections.
+- [Gallery](https://leo-site-web.vercel.app/gallery): Photography archive.
+- [Notes](https://leo-site-web.vercel.app/notes): Shorter study notes.
+
+## Machine-Readable Endpoints
+
+- `GET /llms.txt` — This concise Markdown summary index.
+- `GET /llms-full.txt` — Dynamic full dossier (profile, experience, project outcomes/metrics, and essay abstracts).
+- `GET /api/agent/profile` — Structured JSON profile derived directly from the site content layer.
+- `GET /api/agent/projects` — Structured JSON array of projects with full outcomes (`?slug=<id>` for one project).
+- `GET /api/agent/perspectives` — Structured JSON array of essays (`?slug=<id>` for full Markdown body; optional `&lang=zh|fr`).
+- `GET /projects/<slug>.md` or `GET /article/<slug>.md` — Clean per-page Markdown mirror (`text/markdown; charset=utf-8`).
+- `Accept: text/markdown` — Content negotiation on site, project, and article routes returns Markdown (`text/markdown; charset=utf-8`).
+- `?view=agent` — Interactive human-toggleable Agent View on any main site page.
+
+## Contact
+
+- Email: liuhy0720@outlook.com
+- LinkedIn: https://www.linkedin.com/in/houyi-liu-leo
+- Handshake: https://app.joinhandshake.com/profiles/houyi_leo
+- Resume (PDF): https://leo-site-web.vercel.app/Resume%20Houyi%20LIU.pdf

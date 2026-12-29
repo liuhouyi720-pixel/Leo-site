@@ -4,12 +4,14 @@ const imageRuntime = ['./node_modules/@img/sharp-libvips-linux-*/lib/*.so*'];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    unoptimized: true,
+  },
   outputFileTracingIncludes: {
     '/preview/*': imageRuntime,
     '/api/cms/publish': imageRuntime,
-  },
-  images: {
-    unoptimized: true,
+    '/api/agent/llms': ['./public/llms.txt'],
+    '/*': ['./public/llms.txt'],
   },
   async headers() {
     return ['/preview/:path*', '/api/cms/:path*'].map(source => ({

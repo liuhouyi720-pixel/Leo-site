@@ -6,6 +6,11 @@ export const metadata: Metadata = {
     "Beyond the Financial Model: Reflections on the Cornell–Vanderbilt Healthcare Case Competition | Leo's Site",
   description:
     'Houyi Liu reflects on developing a three-year growth model for Imagine Pediatrics and presenting with his Gies team at the national finals in Nashville.',
+  alternates: {
+    types: {
+      'text/markdown': [{ url: '/llms.txt', title: 'LLM Context' }],
+    },
+  },
 };
 
 export default function HealthcareLayout({
