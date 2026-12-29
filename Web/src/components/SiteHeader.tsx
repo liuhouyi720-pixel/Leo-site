@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useRef } from 'react';
+import { ViewToggle, ViewToggleFallback } from './ViewToggle';
 import type { SiteConfig } from '@/lib/types';
 
 const destinations = [
@@ -108,15 +109,20 @@ export function SiteHeader({ site }: { site: SiteConfig }) {
             <path d="M1 2h4v8h3V2h4v20H8v-8H5v8H1zM14 2h4v16h5v4h-9z" />
           </svg>
         </Link>
-        <nav aria-label="Contact">
-          <a href={site.linkedinUrl} target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          <a href={site.resumePath} target="_blank" rel="noreferrer">
-            Resume
-          </a>
-          <a href={'mailto:' + site.contactEmail}>Email</a>
-        </nav>
+        <div className="masthead-actions">
+          <nav aria-label="Contact">
+            <a href={site.linkedinUrl} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a href={site.resumePath} target="_blank" rel="noreferrer">
+              Resume
+            </a>
+            <a href={'mailto:' + site.contactEmail}>Email</a>
+          </nav>
+          <Suspense fallback={<ViewToggleFallback />}>
+            <ViewToggle />
+          </Suspense>
+        </div>
       </header>
       <nav className="dock" aria-label="Main" ref={dock}>
         {destinations.map(([label, href]) => (

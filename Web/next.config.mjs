@@ -3,6 +3,10 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  outputFileTracingIncludes: {
+    '/api/agent/llms': ['./public/llms.txt'],
+    '/*': ['./public/llms.txt'],
+  },
   async redirects() {
     return [
       { source: '/Web', destination: '/', permanent: false },

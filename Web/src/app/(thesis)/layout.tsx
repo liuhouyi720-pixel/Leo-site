@@ -8,6 +8,11 @@ export const metadata: Metadata = {
   icons: {
     icon: '/projects/green-ma-thesis/assets/favicon.svg',
   },
+  alternates: {
+    types: {
+      'text/markdown': [{ url: '/llms.txt', title: 'LLM Context' }],
+    },
+  },
 };
 
 export default function ThesisLayout({
