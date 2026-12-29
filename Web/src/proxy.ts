@@ -34,20 +34,32 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (prefersMarkdown(request.headers.get('accept'))) {
-    const requestedPath = request.nextUrl.pathname;
+  const requestedPath = request.nextUrl.pathname;
+  const isMarkdownExt = requestedPath.endsWith('.md');
+
+  if (isMarkdownExt || prefersMarkdown(request.headers.get('accept'))) {
     const target = new URL('/api/agent/llms', request.url);
     target.searchParams.set('path', requestedPath);
 
+    const lang = request.nextUrl.searchParams.get('lang');
+    if (lang) {
+      target.searchParams.set('lang', lang);
+    }
+
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set('x-agent-path', requestedPath);
+    if (lang) {
+      requestHeaders.set('x-agent-lang', lang);
+    }
 
     const response = NextResponse.rewrite(target, {
       request: {
         headers: requestHeaders,
       },
     });
-    response.headers.set('Vary', 'Accept');
+    if (!isMarkdownExt) {
+      response.headers.set('Vary', 'Accept');
+    }
     return response;
   }
 

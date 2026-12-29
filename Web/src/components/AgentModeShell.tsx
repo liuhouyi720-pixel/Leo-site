@@ -68,6 +68,13 @@ function AgentViewPanel({ llmsMarkdown }: { llmsMarkdown: string }) {
             <span className="agent-endpoint-type">text/markdown</span>
           </div>
           <div className="agent-endpoint-row">
+            <span className="agent-endpoint-label">Full Dossier</span>
+            <a href="/llms-full.txt" target="_blank" rel="noreferrer">
+              /llms-full.txt
+            </a>
+            <span className="agent-endpoint-type">text/markdown</span>
+          </div>
+          <div className="agent-endpoint-row">
             <span className="agent-endpoint-label">Profile API</span>
             <a href="/api/agent/profile" target="_blank" rel="noreferrer">
               /api/agent/profile
@@ -75,9 +82,23 @@ function AgentViewPanel({ llmsMarkdown }: { llmsMarkdown: string }) {
             <span className="agent-endpoint-type">application/json</span>
           </div>
           <div className="agent-endpoint-row">
+            <span className="agent-endpoint-label">Projects API</span>
+            <a href="/api/agent/projects" target="_blank" rel="noreferrer">
+              /api/agent/projects
+            </a>
+            <span className="agent-endpoint-type">application/json</span>
+          </div>
+          <div className="agent-endpoint-row">
+            <span className="agent-endpoint-label">Perspectives API</span>
+            <a href="/api/agent/perspectives" target="_blank" rel="noreferrer">
+              /api/agent/perspectives
+            </a>
+            <span className="agent-endpoint-type">application/json</span>
+          </div>
+          <div className="agent-endpoint-row">
             <span className="agent-endpoint-label">Negotiation</span>
             <code>curl -H &quot;Accept: text/markdown&quot; https://leo-site-web.vercel.app/</code>
-            <span className="agent-endpoint-type">HTTP Accept</span>
+            <span className="agent-endpoint-type">HTTP Accept / .md</span>
           </div>
         </section>
 
