@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "assess:cms-images": "node --conditions=react-server --import tsx scripts/assess-cms-images.ts",
     "export:cms": "node --conditions=react-server --import tsx scripts/export-cms.ts",
     "test": "node --conditions=react-server --import tsx --test tests/*.test.ts"
   },
@@ -16,6 +17,7 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^3.0.1",
     "gray-matter": "^4.0.3",
+    "heic-decode": "^2.1.0",
     "marked": "^15.0.12",
     "next": "^16.5.3",
     "node-html-parser": "^9.0.23",
@@ -25,6 +27,7 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
+    "@types/heic-decode": "^2.0.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

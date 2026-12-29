@@ -4,6 +4,7 @@ import { pageId } from '@/lib/cms/model';
 import { PublicationTrace } from '@/lib/cms/diagnostics';
 import { publish } from '@/lib/cms/publish';
 
+export const runtime = 'nodejs';
 export const maxDuration = 300;
 
 export async function POST(request: Request) {

@@ -1,11 +1,25 @@
 import 'server-only';
-import sharp from 'sharp';
-import { CmsError, digest } from './model';
-import { mediaPath, type Store } from './storage';
+import { CmsError, digest, type Snapshot } from './model';
+import { edges, inputLimit, prepareImage } from './optimize';
+import { type Store } from './storage';
 
-const limit = 16_000_000;
+export async function readImage(stream: ReadableStream<Uint8Array>) {
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for await (const chunk of stream) {
+    size += chunk.length;
+    if (size > inputLimit) throw new CmsError('Photo exceeds 16 MB. Choose a smaller upload.');
+    chunks.push(chunk);
+  }
+  if (!size) throw new CmsError('Empty photo. Refresh the preview or replace the image.');
+  return Buffer.concat(chunks, size);
+}
 
-export async function uploadImage(url: string, store: Store) {
+export async function uploadImage(
+  url: string,
+  store: Pick<Store, 'cachedImage' | 'saveImage'>,
+  kind: Snapshot['kind'],
+) {
   const source = new URL(url);
   // Only signed Notion file objects, never external embeds or redirects.
   if (
@@ -22,29 +36,12 @@ export async function uploadImage(url: string, store: Store) {
   });
   if (!response.ok || !response.body)
     throw new CmsError('Image download failed. Refresh the preview.');
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  for await (const chunk of response.body) {
-    size += chunk.length;
-    if (size > limit) throw new CmsError('Photo exceeds 16 MB. Choose a smaller upload.');
-    chunks.push(chunk);
-  }
-  const image = sharp(Buffer.concat(chunks), { limitInputPixels: 52_000_000 });
-  const { format } = await image.metadata();
-  if (!['jpeg', 'png', 'webp', 'avif'].includes(format))
-    throw new CmsError('Upload JPEG, PNG, WebP or AVIF photos.');
-  const resize = (width: number) =>
-    image
-      .clone()
-      .rotate()
-      .resize(width, width, { fit: 'inside', withoutEnlargement: true })
-      .webp({ quality: 82 })
-      .toBuffer();
-  const full = await resize(1920);
-  if (full.length > 4_000_000)
-    throw new CmsError('Compressed photo too large. Try a smaller file.');
-  const hash = digest(full);
-  await store(mediaPath(hash), full, 'image/webp');
-  await store(mediaPath(hash, true), await resize(640), 'image/webp');
-  return hash;
+  const input = await readImage(response.body);
+  const image = await prepareImage(input, edges[kind]);
+  // Notion rotates signed URLs. Only the downloaded bytes and encoding policy
+  // identify the photo. Bump this version when the policy changes.
+  const key = 'cms/image-cache/v1/' + image.target + '/' + digest(input) + '.json';
+  const cached = await store.cachedImage(key);
+  if (cached) return cached;
+  return store.saveImage(key, await image.compress());
 }

@@ -23,6 +23,9 @@ def run(browser, path):
     def writes():
         return [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
 
+    def uploaded_images():
+        return [json.loads(line) for line in Path(str(path) + '.images').read_text().splitlines()]
+
     def check_sync(letter, live, first=False):
         event = writes()[-1]
         assert event['id'] == letter * 32 and event['live'] is live
@@ -97,6 +100,23 @@ def run(browser, path):
     expect(page.get_by_role('status')).to_contain_text('Notion synced')
     assert request.get(media).ok and request.get(media + '?size=640').ok
     assert 'Test essay' in request.get(base + '/perspectives').text()
+    # Repeated preview, failed attempts and successful publication stored one
+    # optimized WebP per photo, including the cover and inline photo.
+    photos = uploaded_images()
+    assert len(photos) == 2
+    assert all(p['size'] < 1_000_000 and p['format'] == 'WEBP' and '-640' not in p['key'] for p in photos)
+    previous_writes = writes()
+    edit('Broken draft', corrupt=True)
+    response = press('Update', 'Cannot read this photo')
+    assert response.json()['stage'] == 'draft.review'
+    assert 'First revision' in request.get(article).text() and request.get(media).ok
+    assert writes() == previous_writes and uploaded_images() == photos
+    edit(oversized=True)
+    response = press('Update', 'Snapshot photo missing or oversized')
+    assert response.json()['stage'] == 'snapshot.verify'
+    assert writes() == previous_writes and uploaded_images() == photos
+    assert 'First revision' in request.get(article).text() and request.get(media).ok
+    edit()
     # A Perspectives publication alone supplies both images to either Gallery layout.
     viewer = public.new_page()
     for width, height, layout in [(390, 844, 'Stack'), (1440, 900, 'Grid')]:
@@ -157,6 +177,9 @@ def run(browser, path):
     edit()
     check_sync('b', True, first=True)
     assert 'Test gallery' in request.get(base + '/gallery').text()
+    assert len(uploaded_images()) == 3
+    assert uploaded_images()[-1]['format'] == 'WEBP'
+    assert uploaded_images()[-1]['size'] < 1_000_000
     press('Unpublish', 'Removed')
     check_sync('b', False)
     assert 'Test gallery' not in request.get(base + '/gallery').text()

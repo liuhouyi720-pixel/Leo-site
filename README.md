@@ -22,6 +22,7 @@ Open [localhost:3000](http://localhost:3000). Run all npm commands from [Web/](W
 | --- | --- |
 | `npm run lint` | Check the source with ESLint. |
 | `npm test` | Run the CMS unit tests. |
+| `npm run assess:cms-images` | [Estimate storage savings](docs/notion-cms.md#read-only-assessment-of-existing-images) for oversized private CMS images. Requires Blob read access. |
 | `npm run build` | Create a production build. |
 | `npm start` | Serve the production build locally after building. |
 
