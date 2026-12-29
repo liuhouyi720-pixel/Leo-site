@@ -4,10 +4,6 @@ const imageRuntime = ['./node_modules/@img/sharp-libvips-linux-*/lib/*.so*'];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  outputFileTracingIncludes: {
-    '/preview/*': imageRuntime,
-    '/api/cms/publish': imageRuntime,
-  },
   images: {
     unoptimized: true,
   },
