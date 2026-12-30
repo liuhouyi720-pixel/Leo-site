@@ -77,7 +77,6 @@
 .copy > a { display: inline-block; margin-top: 20px; }
 .copy > a, .aside a, .access a { color: var(--accent); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 .split { align-items: start; }
-.tour, .sample { position: sticky; top: 88px; }
 .tour { background: #ebeae6; padding: 0 4.5% 22px; }
 .options { display: flex; align-items: center; gap: clamp(16px, 2vw, 30px); }
 .options button, .options a {
@@ -121,7 +120,7 @@
 .flow span { margin-right: 10px; color: var(--accent); }
 .flow li h3 { font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -.055em; margin: 32px 0 12px; }
 .flow li p { font-size: .91em; line-height: 1.55; }
-.sample { color: #f6f3ec; background: #1f201e; }
+.sample { position: sticky; top: 88px; color: #f6f3ec; background: #1f201e; }
 .sample .options { padding-inline: 5%; border-bottom: 1px solid #444; }
 .sample .options a { color: #ffab7a; margin-left: auto; opacity: 1; }
 .sample pre {
@@ -164,7 +163,7 @@
   .hero, .split, .columns { grid-template-columns: 1fr; gap: 30px; }
   .hero h1 { font-size: clamp(54px, 14vw, 92px); margin: 14px 0 18px; }
   .lead { max-width: 48ch; }
-  .tour, .sample { position: static; }
+  .sample { position: static; }
   .index { grid-template-columns: 1fr; margin-top: 24px; }
   .index a { padding: 10px 0; gap: 18px; }
   .index a + a { border-left: none; border-top: var(--rule); }
