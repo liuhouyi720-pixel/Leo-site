@@ -17,17 +17,17 @@
       {
         "title": "Enterprise AI Delivery",
         "description": "Building practical AI workflows that can be adopted by real teams.",
-        "image": { "src": "/image/focus-enterprise-ai-delivery.png", "alt": "Experience" }
+        "image": { "src": "/image/focus-enterprise-ai-delivery.webp", "alt": "Experience" }
       },
       {
         "title": "Business Analytics",
         "description": "Turning noisy data into clear decisions and measurable impact.",
-        "image": { "src": "/image/focus-business-analytics.png", "alt": "Analytics" }
+        "image": { "src": "/image/focus-business-analytics.webp", "alt": "Analytics" }
       },
       {
         "title": "Research to Action",
         "description": "Connecting academic thinking with execution in consulting contexts.",
-        "image": { "src": "/image/focus-research-to-action.png", "alt": "Research" }
+        "image": { "src": "/image/focus-research-to-action.webp", "alt": "Research" }
       }
     ]
   },
@@ -52,7 +52,7 @@
       { "label": "Who Am I", "href": "/who-am-i", "variant": "light" }
     ],
     "image": {
-      "src": "/image/focus-research-to-action.png",
+      "src": "/image/focus-research-to-action.webp",
       "alt": "A workspace with research notes, planning diagrams, and an analytics dashboard",
       "width": 1448,
       "height": 1086

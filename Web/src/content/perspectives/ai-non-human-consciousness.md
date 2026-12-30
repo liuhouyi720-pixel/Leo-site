@@ -6,7 +6,7 @@ date: 2026-05-04
 
 *Houyi Liu*
 
-![AI and Non-Human Consciousness cover](perspectives/images/ai-non-human-consciousness-body.jpg)
+![AI and Non-Human Consciousness cover](perspectives/images/ai-non-human-consciousness-body.webp)
 
 > The core question is not whether AI can imitate human behavior, but whether it can have consciousness in the sense of subjective experience.
 
