@@ -95,17 +95,29 @@ export default async function PortfolioCaseStudy() {
             </li>
           ))}
         </ol>
-        <div className={styles.columns}>
+        <div className={styles.draft}>
           <div>
             <h3>Keeping a draft private</h3>
-            <p>Website Studio in Notion is my starting point. The server checks my GitHub identity, prepares the preview and checks that the draft still matches what I reviewed before publishing. Public pages read approved snapshots from a private store, so my next draft stays private.</p>
-          </div>
-          <div>
+            <p>I open a private preview from Website Studio in Notion and sign in with GitHub. On my iPhone, I can see exactly how a new photo will look in the Gallery. If I change a caption in Notion, I tap Refresh to check it before I tap Publish.</p>
+            <p>The server checks that the draft still matches the version I reviewed. Readers see the last approved snapshot while I work on the next one.</p>
             <h3>Giving photos a stable home</h3>
             <p>Notion image links expire. I use Sharp on the server to correct orientation, strip metadata and create two WebP sizes. Matching images share a storage key. If two posts use the same photo, the Gallery shows it once and links to both. Unpublishing one story keeps the other link intact.</p>
+            <p className={styles.aside}>Routine publishing takes no code changes or deployments. I also built an export for published entries and photos, and added storage limits to help keep the project within the free plans.</p>
           </div>
+          <figure id="iphone-preview">
+            <a href="/projects/portfolio-2/iphone-preview.webp">
+              <img
+                src="/projects/portfolio-2/iphone-preview.webp"
+                alt="Private Gallery draft on my iPhone with Refresh and Publish controls above a single photo in Grid view."
+                width="1170"
+                height="2532"
+                loading="lazy"
+              />
+              <span>View full size</span>
+            </a>
+            <figcaption>Reviewing a Gallery draft on my iPhone.</figcaption>
+          </figure>
         </div>
-        <p className={styles.aside}>Routine publishing takes no code changes or deployments. I also built an export for published entries and photos, and added storage limits to help keep the project within the free plans.</p>
       </section>
 
       <section id="agents" className={styles.section}>

@@ -120,6 +120,28 @@
 .flow span { margin-right: 10px; color: var(--accent); }
 .flow li h3 { font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -.055em; margin: 32px 0 12px; }
 .flow li p { font-size: .91em; line-height: 1.55; }
+.draft {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 6vw, 90px);
+}
+.draft p + h3 { margin-top: 1.6em; }
+.draft figure {
+  padding: 28px 18px 18px;
+  text-align: center;
+  background: #ebeae6;
+}
+.draft img {
+  width: min(100%, 250px);
+  height: auto;
+  margin: auto;
+  border-radius: 24px;
+  box-shadow: 0 6px 20px #3022141a;
+}
+.draft figure a { display: inline-block; color: var(--accent); font-size: 14px; }
+.draft figure span { display: block; margin-top: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.draft figcaption { font-size: 14px; }
 .sample { position: sticky; top: 88px; color: #f6f3ec; background: #1f201e; }
 .sample .options { padding-inline: 5%; border-bottom: 1px solid #444; }
 .sample .options a { color: #ffab7a; margin-left: auto; opacity: 1; }
@@ -160,7 +182,7 @@
 }
 @media (max-width: 880px) {
   .page { padding: 80px var(--page-pad) 12px; }
-  .hero, .split, .columns { grid-template-columns: 1fr; gap: 30px; }
+  .hero, .split, .columns, .draft { grid-template-columns: 1fr; gap: 30px; }
   .hero h1 { font-size: clamp(54px, 14vw, 92px); margin: 14px 0 18px; }
   .lead { max-width: 48ch; }
   .sample { position: static; }
