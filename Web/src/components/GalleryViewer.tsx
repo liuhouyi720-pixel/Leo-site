@@ -1,6 +1,6 @@
 'use client';
 
-import { responsive } from '@/lib/media';
+import variants from '@/content/gallery-variants.json';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Showcase } from './Showcase';
@@ -8,6 +8,12 @@ import introductions from '@/content/gallery-intros.json';
 import type { GalleryPhoto, GallerySource } from '@/lib/types';
 
 const summaries: Record<string, string> = introductions;
+const assets: Record<string, { preview: string; full?: string }> = variants;
+
+function previewSrc(src: string) {
+  if (src.startsWith('/media/')) return src + '?size=640';
+  return assets[src]?.preview ?? src;
+}
 
 function PhotoSource({
   source,
@@ -24,7 +30,7 @@ function PhotoSource({
   const isArticle = path.startsWith('/article/');
   if (!isArticle && !isProject)
     return (
-      <Link className="source-link" href={source.href} onClick={onNavigate}>
+      <Link className="source-link" href={source.href} prefetch={false} onClick={onNavigate}>
         {source.label} →
       </Link>
     );
@@ -35,6 +41,7 @@ function PhotoSource({
       <Link
         className="source-link"
         href={source.href}
+        prefetch={false}
         aria-label={`${isProject ? 'View project' : 'Read article'} — ${source.label}`}
         onClick={onNavigate}
       >
@@ -53,7 +60,8 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
   const nextBtnRef = useRef<HTMLButtonElement>(null);
   const [grid, setGrid] = useState(photos.length < 3);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  // A hidden dialog still downloads its images. Mount only the selected photo.
+  const [currentIndex, setCurrentIndex] = useState(-1);
 
   const showPhoto = useCallback(
     (index: number) => {
@@ -117,7 +125,7 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
             <img
               className={photo.clockwise ? 'clockwise' : undefined}
               draggable={false}
-              {...responsive(photo.src)} src={photo.src}
+              src={previewSrc(photo.src)}
               alt={photo.alt || photo.title}
               loading="lazy"
               decoding="async"
@@ -129,6 +137,7 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
       <dialog
         ref={dialogRef}
         id="photo-viewer"
+        onClose={() => setCurrentIndex(-1)}
         aria-labelledby="viewer-title"
         aria-describedby="viewer-caption"
       >
@@ -153,7 +162,7 @@ export function GalleryViewer({ photos }: GalleryViewerProps) {
             <img
               id="viewer-image"
               className={currentPhoto.clockwise ? 'clockwise' : undefined}
-              src={currentPhoto.src}
+              src={assets[currentPhoto.src]?.full ?? currentPhoto.src}
               alt={currentPhoto.alt || currentPhoto.title}
               onTouchStart={(event) => {
                 touchStartRef.current =
