@@ -29,6 +29,7 @@ export interface HomeContent {
   currentFocus: {
     heading: string;
     cards: Array<{
+      href: string;
       title: string;
       description: string;
       image: { src: string; alt: string };
@@ -36,6 +37,7 @@ export interface HomeContent {
   };
   howIWork: {
     heading: string;
+    caption: string;
     items: Array<{ title: string; description: string }>;
     actions: HomeAction[];
     image: { src: string; alt: string; width: number; height: number };

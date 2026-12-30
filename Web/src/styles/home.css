@@ -112,7 +112,32 @@ body:has(.home) .masthead a {
   gap: 32px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.home-focus img,
+.home-focus img {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 18px;
+  object-fit: contain;
+  background: white;
+}
+.home-focus img[src$="pitwall-preview.png"] {
+  background: #0b1018;
+}
+.home-focus h3 {
+  display: flex;
+  gap: 0.35em;
+  align-items: center;
+}
+.home-focus h3 svg {
+  flex-shrink: 0;
+}
+.home-focus p,
+.home-work p {
+  text-wrap: pretty;
+}
+.home-work figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--color-ink-70);
+}
 .home-latest img {
   aspect-ratio: 1;
   margin-bottom: 22px;
@@ -132,9 +157,12 @@ body:has(.home) .masthead a {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
+.home-focus a:hover,
 .home-latest a:hover {
   text-decoration: none;
 }
+.home-focus a:hover h3,
+.home-focus a:focus-visible h3,
 .home-latest a:hover h3 {
   text-decoration: underline;
   text-underline-offset: 4px;

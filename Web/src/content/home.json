@@ -15,47 +15,51 @@
     "heading": "Current Focus",
     "cards": [
       {
-        "title": "Enterprise AI Delivery",
-        "description": "Building practical AI workflows that can be adopted by real teams.",
-        "image": { "src": "/image/focus-enterprise-ai-delivery.webp", "alt": "Experience" }
+        "title": "Decision Analytics",
+        "description": "In our data center study, raising the weight of electricity prices from 25% to 40% puts Texas ahead of New York.",
+        "href": "/projects/data-center-site-selection#rankings",
+        "image": { "src": "/image/focus-site-rankings.png", "alt": "Our site selection map with New York ranked first under equal weights." }
       },
       {
-        "title": "Business Analytics",
-        "description": "Turning noisy data into clear decisions and measurable impact.",
-        "image": { "src": "/image/focus-business-analytics.webp", "alt": "Analytics" }
+        "title": "Financial Modeling",
+        "description": "I built a three-year cash flow model to see how much funding a pediatric care provider would need to expand.",
+        "href": "/projects/healthcare-case-competition",
+        "image": { "src": "/gallery/preview/team.webp", "alt": "Our Gies team at the healthcare case competition in Nashville." }
       },
       {
-        "title": "Research to Action",
-        "description": "Connecting academic thinking with execution in consulting contexts.",
-        "image": { "src": "/image/focus-research-to-action.webp", "alt": "Research" }
+        "title": "Voice AI",
+        "description": "“If I pit now, who will I come out behind?” I built an AI race engineer that answers questions like this using real F1 race data.",
+        "href": "/projects?id=f1-pitwall-voice-agent",
+        "image": { "src": "/image/projects/f1-pitwall-voice-agent/pitwall-preview.png", "alt": "My F1 Pitwall app showing the projected traffic after a pit stop at Silverstone." }
       }
     ]
   },
   "howIWork": {
     "heading": "How I Work",
+    "caption": "Cornell–Vanderbilt Healthcare Case Competition · Nashville, November 2026",
     "items": [
       {
-        "title": "Structured Discovery",
-        "description": "Clarify goals, constraints, and hidden assumptions before building."
+        "title": "Who would enroll?",
+        "description": "For our pediatric care case, I started with the children who qualified and estimated how many families would sign up."
       },
       {
-        "title": "Fast Iteration",
-        "description": "Prototype quickly, validate with feedback, and improve in short loops."
+        "title": "Where did that number come from?",
+        "description": "I used AI to find studies, then checked whether they covered the same patient groups and regions we were modeling."
       },
       {
-        "title": "Durable Outcomes",
-        "description": "Deliver artifacts and systems that teams can keep using after handoff."
+        "title": "What if we’re wrong?",
+        "description": "I tested how changes in our assumptions affected cash flow so I could explain when the provider might need more funding."
       }
     ],
     "actions": [
-      { "label": "See Experience", "href": "/my-experience", "variant": "primary" },
-      { "label": "Who Am I", "href": "/who-am-i", "variant": "light" }
+      { "label": "Read the Case Study", "href": "/projects/healthcare-case-competition#model", "variant": "primary" },
+      { "label": "All Projects", "href": "/projects", "variant": "light" }
     ],
     "image": {
-      "src": "/image/focus-research-to-action.webp",
-      "alt": "A workspace with research notes, planning diagrams, and an analytics dashboard",
-      "width": 1448,
-      "height": 1086
+      "src": "/gallery/full/presentation.webp",
+      "alt": "My teammates and I presenting our recommendations at the national finals at Vanderbilt University.",
+      "width": 1800,
+      "height": 1200
     }
   },
   "latestPerspectives": {

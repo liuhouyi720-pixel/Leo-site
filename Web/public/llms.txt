@@ -1,6 +1,6 @@
 # Houyi (Leo) Liu
 
-> Personal portfolio of Houyi (Leo) Liu — M.S. in Business Analytics (MSBA) student at the Gies College of Business, University of Illinois Urbana-Champaign, focusing on Business Analytics, Enterprise AI Delivery, and AI Governance/Consulting.
+> Personal portfolio of Houyi (Leo) Liu — M.S. in Business Analytics (MSBA) student at the Gies College of Business, University of Illinois Urbana-Champaign, focusing on decision analytics, financial modeling, and voice AI.
 
 > **Full Context Dossier:** For deep project outcomes, metrics, experience, and essay abstracts in one document, read [`/llms-full.txt`](https://leo-site-web.vercel.app/llms-full.txt).
 
@@ -14,10 +14,15 @@ Location: Urbana, IL
 
 ## Focus Areas
 
-- **Enterprise AI Delivery**: Building practical AI workflows that can be adopted by real teams.
-- **Business Analytics**: Turning noisy data into clear decisions and measurable impact.
-- **AI Governance & Consulting**: Connecting academic research, risk discipline, and execution in consulting contexts.
-- **Research to Action**: Translating structured discovery and fast iteration into durable artifacts and decision tools.
+- **[Decision Analytics](https://leo-site-web.vercel.app/projects/data-center-site-selection#rankings)** — In our data center study, raising the weight of electricity prices from 25% to 40% puts Texas ahead of New York.
+- **[Financial Modeling](https://leo-site-web.vercel.app/projects/healthcare-case-competition)** — I built a three-year cash flow model to see how much funding a pediatric care provider would need to expand.
+- **[Voice AI](https://leo-site-web.vercel.app/projects?id=f1-pitwall-voice-agent)** — “If I pit now, who will I come out behind?” I built an AI race engineer that answers questions like this using real F1 race data.
+
+## How I Work
+
+- **Who would enroll?** For our pediatric care case, I started with the children who qualified and estimated how many families would sign up.
+- **Where did that number come from?** I used AI to find studies, then checked whether they covered the same patient groups and regions we were modeling.
+- **What if we’re wrong?** I tested how changes in our assumptions affected cash flow so I could explain when the provider might need more funding.
 
 ## Education
 
