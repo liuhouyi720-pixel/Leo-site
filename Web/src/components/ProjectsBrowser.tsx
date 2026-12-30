@@ -17,6 +17,11 @@ function dateLabel(project: ProjectItem) {
   );
 }
 
+function projectHref(project: ProjectItem) {
+  if (project.id === 'portfolio-2' && project.detailUrl) return project.detailUrl;
+  return '/projects?id=' + project.id;
+}
+
 function ProjectCover({ project }: { project: ProjectItem }) {
   const src = project.listingImage || projectImage(project)?.src;
   if (!src) return null;
@@ -81,7 +86,7 @@ export function ProjectsBrowser({ projects, id }: { projects: ProjectItem[]; id?
         {filtered.map((project) => (
           <MediaCard
             key={project.id}
-            href={'/projects?id=' + project.id}
+            href={projectHref(project)}
             title={project.title}
             meta={dateLabel(project) + ' · ' + project.status}
           >
@@ -181,7 +186,7 @@ function ProjectDetail({ project, next }: { project: ProjectItem; next: ProjectI
             ))}
           </section>
         )}
-        <Link className="next-project" href={'/projects?id=' + next.id}>
+        <Link className="next-project" href={projectHref(next)}>
           Next project → <span>{next.title}</span>
         </Link>
       </div>

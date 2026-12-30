@@ -33,6 +33,7 @@ Location: Urbana, IL
 
 ## Key Projects
 
+- [Personal Portfolio 2.0](https://leo-site-web.vercel.app/projects/portfolio-2) ([Markdown](https://leo-site-web.vercel.app/projects/portfolio-2.md)): Rebuilding a static portfolio with Next.js, mobile publishing through Notion, and structured access for AI agents (Dec 2026).
 - [U.S. Data Center Site Selection](https://leo-site-web.vercel.app/projects/data-center-site-selection) ([Markdown](https://leo-site-web.vercel.app/projects/data-center-site-selection.md)): Interactive state-by-state DuckDB warehouse study comparing electricity prices, outages, hazards, and network access (Fall 2026 · BADM 554).
 - [F1 Pitwall Voice Agent](https://f1-pitwall-voice-agent.vercel.app/) ([Markdown](https://leo-site-web.vercel.app/projects/f1-pitwall-voice-agent.md)): Live MVP combining OpenF1 race data, a 20-car circuit radar, and an ElevenLabs AI race engineer (Dec 2026).
 - [Beyond the Financial Model](https://leo-site-web.vercel.app/projects/healthcare-case-competition) ([Markdown](https://leo-site-web.vercel.app/projects/healthcare-case-competition.md)): Three-year pediatric care growth model, sensitivity analysis, and Monte Carlo simulation for the Cornell–Vanderbilt Healthcare Case Competition (National finalist, Nov 2026).

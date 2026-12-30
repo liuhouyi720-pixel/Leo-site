@@ -1,5 +1,30 @@
 [
   {
+    "id": "portfolio-2",
+    "title": "Personal Portfolio 2.0",
+    "subtitle": "Building an interactive, self-managed, agent-native website with AI coding agents",
+    "date": "2026-12-30",
+    "dateLabel": "December 2026",
+    "status": "Course final project",
+    "tags": ["Web Development", "AI", "Case Study"],
+    "detailUrl": "/projects/portfolio-2",
+    "detailLabel": "Read the case study",
+    "cover": {
+      "src": "/projects/portfolio-2/cover.webp",
+      "alt": "The redesigned Gallery on a desktop and the fireworks homepage on a phone.",
+      "caption": "Two views of the December 2026 redesign."
+    },
+    "oneLiner": "I rebuilt my spring portfolio so I could publish from my phone and give AI agents a direct way to read my work.",
+    "problem": "Publishing a photo essay meant preparing files, editing metadata and deploying the site. Readers had no way to browse the photographs across stories.",
+    "approach": "I migrated the site to Next.js, React and TypeScript, connected a Notion editor to private Vercel Blob storage, and built a two-mode Gallery. A Markdown index, page mirrors and JSON APIs give agents structured access to my portfolio.",
+    "results": "I can review, publish and roll back a story from my phone. The Gallery loads small previews and requests full images when a reader opens a photograph.",
+    "metrics": [
+      { "label": "Homepage image bytes", "value": "74.3% smaller", "note": "7.19 MB to 1.85 MB across distinct homepage files" },
+      { "label": "Gallery card image bytes", "value": "83.7% smaller", "note": "24.59 MB to 4.00 MB across 44 photos" }
+    ],
+    "meaning": "Working with coding agents taught me to describe the reader’s experience, define what must stay intact and ask for evidence that the change worked."
+  },
+  {
     "id": "data-center-site-selection",
     "title": "U.S. Data Center Site Selection",
     "subtitle": "A state-by-state shortlist for the next data center",
