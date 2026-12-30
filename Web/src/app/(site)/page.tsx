@@ -42,13 +42,14 @@ export default async function HomePage() {
           {currentFocus.cards.map((card) => (
             <Link key={card.href} href={card.href}>
               <img src={card.image.src} alt={card.image.alt} loading="lazy" />
-              <h3>
-                {card.title}
+              <h3>{card.title}</h3>
+              <p>{card.description}</p>
+              <span className="focus-link">
+                {card.label}
                 <svg aria-hidden="true" width="0.85em" height="0.85em" viewBox="0 0 20 20">
                   <path d="M4 16 16 4M4 4h12v12" stroke="currentColor" strokeWidth="1.7" fill="none" />
                 </svg>
-              </h3>
-              <p>{card.description}</p>
+              </span>
             </Link>
           ))}
         </div>

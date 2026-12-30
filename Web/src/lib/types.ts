@@ -29,6 +29,7 @@ export interface HomeContent {
   currentFocus: {
     heading: string;
     cards: Array<{
+      label: string;
       href: string;
       title: string;
       description: string;

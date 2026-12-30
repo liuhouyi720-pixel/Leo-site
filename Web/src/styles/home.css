@@ -118,15 +118,20 @@ body:has(.home) .masthead a {
   object-fit: contain;
   background: white;
 }
-.home-focus img[src$="pitwall-preview.png"] {
-  background: #0b1018;
-}
-.home-focus h3 {
+.home-focus a {
   display: flex;
-  gap: 0.35em;
-  align-items: center;
+  flex-direction: column;
 }
-.home-focus h3 svg {
+.focus-link {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.focus-link svg {
   flex-shrink: 0;
 }
 .home-focus p,
@@ -161,8 +166,8 @@ body:has(.home) .masthead a {
 .home-latest a:hover {
   text-decoration: none;
 }
-.home-focus a:hover h3,
-.home-focus a:focus-visible h3,
+.home-focus a:hover .focus-link,
+.home-focus a:focus-visible .focus-link,
 .home-latest a:hover h3 {
   text-decoration: underline;
   text-underline-offset: 4px;
