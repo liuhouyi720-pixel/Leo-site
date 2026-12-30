@@ -14,7 +14,7 @@ const nextConfig = {
     '/*': ['./public/llms.txt'],
   },
   async headers() {
-    return ['/preview/:path*', '/api/cms/:path*'].map(source => ({
+    const privateRoutes = ['/preview/:path*', '/api/cms/:path*'].map(source => ({
       source,
       headers: [
         { key: 'Cache-Control', value: 'private, no-store' },
@@ -23,6 +23,18 @@ const nextConfig = {
         { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
       ],
     }));
+
+    // Rename these assets and update references whenever their contents change.
+    const optimizedWebp = [
+      '/gallery/:variant(preview|full)/:name([a-z0-9-]+).webp',
+      '/image/focus-:topic(enterprise-ai-delivery|business-analytics|research-to-action).webp',
+      '/perspectives/images/ai-non-human-consciousness-:part(cover|body).webp',
+    ].map(source => ({
+      source,
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+    }));
+
+    return [...privateRoutes, ...optimizedWebp];
   },
   async redirects() {
     return [
