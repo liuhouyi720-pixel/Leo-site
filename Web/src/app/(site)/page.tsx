@@ -40,11 +40,17 @@ export default async function HomePage() {
         <h2>{currentFocus.heading}</h2>
         <div className="home-focus">
           {currentFocus.cards.map((card) => (
-            <article key={card.title}>
+            <Link key={card.href} href={card.href}>
               <img src={card.image.src} alt={card.image.alt} loading="lazy" />
               <h3>{card.title}</h3>
               <p>{card.description}</p>
-            </article>
+              <span className="focus-link">
+                {card.label}
+                <svg aria-hidden="true" width="0.85em" height="0.85em" viewBox="0 0 20 20">
+                  <path d="M4 16 16 4M4 4h12v12" stroke="currentColor" strokeWidth="1.7" fill="none" />
+                </svg>
+              </span>
+            </Link>
           ))}
         </div>
       </section>
@@ -60,7 +66,10 @@ export default async function HomePage() {
           ))}
           <HomeActions actions={howIWork.actions} />
         </div>
-        <img {...howIWork.image} alt={howIWork.image.alt} loading="lazy" />
+        <figure>
+          <img {...howIWork.image} alt={howIWork.image.alt} loading="lazy" />
+          <figcaption>{howIWork.caption}</figcaption>
+        </figure>
       </section>
 
       <section className="home-section">

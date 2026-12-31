@@ -15,47 +15,54 @@
     "heading": "Current Focus",
     "cards": [
       {
-        "title": "Enterprise AI Delivery",
-        "description": "Building practical AI workflows that can be adopted by real teams.",
-        "image": { "src": "/image/focus-enterprise-ai-delivery.webp", "alt": "Experience" }
+        "title": "AI in Investing",
+        "description": "I want to test whether AI agents can track earnings targets in company filings and machine learning can flag deals likely to fall short.",
+        "label": "My research on green M&A",
+        "href": "/projects/green-ma-thesis",
+        "image": { "src": "/gallery/preview/new-york-orange-skyline.webp", "alt": "The Manhattan skyline at sunset." }
       },
       {
-        "title": "Business Analytics",
-        "description": "Turning noisy data into clear decisions and measurable impact.",
-        "image": { "src": "/image/focus-business-analytics.webp", "alt": "Analytics" }
+        "title": "Business Decisions",
+        "description": "I use data to weigh trade-offs like cheaper electricity versus fewer outages. How could AI help managers test a decision before they commit?",
+        "label": "Explore our site rankings",
+        "href": "/projects/data-center-site-selection#rankings",
+        "image": { "src": "/image/focus-site-rankings.png", "alt": "Our data center site selection map with New York ranked first under equal weights." }
       },
       {
-        "title": "Research to Action",
-        "description": "Connecting academic thinking with execution in consulting contexts.",
-        "image": { "src": "/image/focus-research-to-action.webp", "alt": "Research" }
+        "title": "Everyday Philosophy",
+        "description": "Football led me to Argentina, then to Cortázar and Camus. I write about how we find meaning in things as ordinary as watching a match together.",
+        "label": "Read my essay on Argentina",
+        "href": "/article/before-argentina-england-2026",
+        "image": { "src": "/gallery/preview/leo-messi-jersey-campus.webp", "alt": "Me in a Messi jersey looking across the quad at Illinois." }
       }
     ]
   },
   "howIWork": {
     "heading": "How I Work",
+    "caption": "Cornell–Vanderbilt Healthcare Case Competition · Nashville, November 2026",
     "items": [
       {
-        "title": "Structured Discovery",
-        "description": "Clarify goals, constraints, and hidden assumptions before building."
+        "title": "Start with the decision",
+        "description": "How much cash would a pediatric care provider need to expand? My first step was to estimate how many families would enroll."
       },
       {
-        "title": "Fast Iteration",
-        "description": "Prototype quickly, validate with feedback, and improve in short loops."
+        "title": "Check the evidence",
+        "description": "I used AI to find studies, then checked the original papers to see which children and regions each estimate covered."
       },
       {
-        "title": "Durable Outcomes",
-        "description": "Deliver artifacts and systems that teams can keep using after handoff."
+        "title": "Test the assumptions",
+        "description": "I ran different scenarios through my three-year model to see when the provider might run short of cash and how much it would need."
       }
     ],
     "actions": [
-      { "label": "See Experience", "href": "/my-experience", "variant": "primary" },
-      { "label": "Who Am I", "href": "/who-am-i", "variant": "light" }
+      { "label": "Read the Case Study", "href": "/projects/healthcare-case-competition#model", "variant": "primary" },
+      { "label": "All Projects", "href": "/projects", "variant": "light" }
     ],
     "image": {
-      "src": "/image/focus-research-to-action.webp",
-      "alt": "A workspace with research notes, planning diagrams, and an analytics dashboard",
-      "width": 1448,
-      "height": 1086
+      "src": "/gallery/full/presentation.webp",
+      "alt": "My teammates and I presenting our recommendations at the national finals at Vanderbilt University.",
+      "width": 1800,
+      "height": 1200
     }
   },
   "latestPerspectives": {
