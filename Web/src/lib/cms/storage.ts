@@ -2,7 +2,7 @@ import 'server-only';
 import { get, head, list, put } from '@vercel/blob';
 import { CatalogConflict } from './diagnostics';
 import { cache } from 'react';
-import { type Catalog, CmsError, digest, hasBlobStore, type Snapshot } from './model';
+import { type Catalog, CmsError, digest, hasBlobStore, maxImageBytes, type Snapshot } from './model';
 
 const index = 'cms/catalog.json';
 const privateBlob = { access: 'private', addRandomSuffix: false } as const;
@@ -71,25 +71,54 @@ export function mediaPath(hash: string, small = false) {
 
 // Count all objects (including unreferenced revisions) in a dedicated store.
 export async function inventory() {
-  const paths = new Set<string>();
+  const paths = new Map<string, number>();
+  const known = new Map<string, string>();
   let bytes = 0;
   let cursor: string | undefined;
   do {
     const page = await list({ cursor, limit: 1000 });
     for (const blob of page.blobs) {
-      paths.add(blob.pathname);
+      paths.set(blob.pathname, blob.size);
       bytes += blob.size;
     }
     cursor = page.cursor;
   } while (cursor);
 
-  return async (path: string, value: Buffer | string, contentType: string) => {
+  async function write(path: string, value: Buffer | string, contentType: string) {
     if (paths.has(path)) return;
     bytes += Buffer.byteLength(value);
     if (bytes > 750_000_000)
       throw new CmsError('Storage safety limit reached. Export and review Blob usage.');
     await put(path, value, { ...privateBlob, allowOverwrite: false, contentType });
-    paths.add(path);
-  };
+    paths.set(path, Buffer.byteLength(value));
+  }
+
+  async function cachedImage(key: string) {
+    if (known.has(key)) return known.get(key);
+    if (!paths.has(key)) return;
+    const entry = await get(key, { access: 'private' });
+    if (!entry?.stream) return;
+    const { hash } = await new Response(entry.stream).json();
+    if (typeof hash !== 'string' || !/^[a-f0-9]{64}$/.test(hash)) return;
+    const size = paths.get(mediaPath(hash));
+    if (!size || size >= maxImageBytes) return;
+    known.set(key, hash);
+    return hash;
+  }
+
+  async function saveImage(key: string, output: Buffer) {
+    if (!output.length || output.length >= maxImageBytes)
+      throw new CmsError('Compressed photo must be below 1 MB.');
+    const hash = digest(output);
+    const path = mediaPath(hash);
+    if (paths.has(path) && paths.get(path) !== output.length)
+      throw new CmsError('Stored photo size mismatch. Check Blob storage.');
+    // A failed upload must never leave a cache record pointing at a missing photo.
+    await write(path, output, 'image/webp');
+    await write(key, JSON.stringify({ hash }), 'application/json');
+    known.set(key, hash);
+    return hash;
+  }
+  return { write, cachedImage, saveImage };
 }
 export type Store = Awaited<ReturnType<typeof inventory>>;

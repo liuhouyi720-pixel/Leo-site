@@ -8,6 +8,7 @@ const pages = new Map();
 const json = Response.json.bind(Response);
 const text = (plain_text) => [{ plain_text, annotations: { bold: true } }];
 const file = { type: 'file', file: { url: 'https://s3.amazonaws.com/test.jpg' } };
+const phonePhoto = { type: 'file', file: { url: 'https://s3.amazonaws.com/phone.heic' } };
 const original = globalThis.fetch;
 let serial = 0;
 let conflictInjected = false;
@@ -66,7 +67,7 @@ globalThis.fetch = async (input, init = {}) => {
     const second = searchParams.has('start_cursor');
     const more = !gallery && !nested && !second;
     const results = gallery
-      ? [block('image', { ...file, caption: text('Photo caption') })]
+      ? [block('image', { ...phonePhoto, caption: text('Photo caption') })]
       : nested
         ? [block('paragraph', { rich_text: text('Nested child') })]
         : second
@@ -84,6 +85,8 @@ globalThis.fetch = async (input, init = {}) => {
     return json({ object: 'list', results, has_more: more, next_cursor: more ? 'second' : null });
   }
   if (hostname === 's3.amazonaws.com') {
+    if (state.corrupt && pathname === '/beach.jpg') return new Response('not a photo');
+    if (pathname === '/phone.heic') return new Response(readFileSync('tests/fixtures/two-colors.heic'));
     const data = await sharp({
       create: { width: 800, height: 600, channels: 3, background: pathname === '/beach.jpg' ? 'orange' : 'teal' },
     })
@@ -91,6 +94,11 @@ globalThis.fetch = async (input, init = {}) => {
       .toBuffer();
     return new Response(data);
   }
+  // Blob SDK v3 uses global fetch. Route only the test store and control
+  // endpoint through the mock dispatcher, with external connections disabled.
+  if (hostname === 'test.private.blob.vercel-storage.com' ||
+      (hostname === 'vercel.com' && pathname.startsWith('/api/blob')))
+    return original(input, { ...init, dispatcher: agent });
   if (hostname === 'localhost' || hostname === '127.0.0.1') return original(input, init);
   throw Error('Unexpected network call: ' + hostname);
 };
@@ -127,7 +135,8 @@ api
       const item = objects.get(key);
       if (!item) return { statusCode: 404, data: { error: { code: 'not_found' } } };
       const etag = testState().mismatch ? 'other-version' : item.etag;
-      return { statusCode: 200, data: { etag, pathname: key, size: item.size } };
+      const size = testState().oversized && key.startsWith('cms/images/') ? 1_000_000 : item.size;
+      return { statusCode: 200, data: { etag, pathname: key, size } };
     }
     return {
       statusCode: 200,
@@ -139,6 +148,12 @@ api
   .intercept({ path: /.*/, method: 'PUT' })
   .reply(({ path, headers, body }) => {
     const key = new URL(path, 'https://vercel.com').searchParams.get('pathname');
+    if (key.startsWith('cms/images/')) {
+      const image = Buffer.from(body);
+      appendFileSync(process.env.CMS_TEST_FILE + '.images', JSON.stringify({
+        key, size: image.length, format: image.toString('ascii', 8, 12),
+      }) + '\n');
+    }
     const prior = objects.get(key);
     if (new Headers(headers).get('x-if-match') !== (prior?.etag || null))
       return { statusCode: 412, data: { error: { code: 'precondition_failed' } } };

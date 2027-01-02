@@ -4,6 +4,7 @@ const imageRuntime = ['./node_modules/@img/sharp-libvips-linux-*/lib/*.so*'];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  serverExternalPackages: ['heic-decode'],
   images: {
     unoptimized: true,
   },

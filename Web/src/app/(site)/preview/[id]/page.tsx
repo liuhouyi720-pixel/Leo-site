@@ -9,6 +9,7 @@ import { readCatalog } from '@/lib/cms/storage';
 import '@/styles/gallery.css';
 
 export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 export const maxDuration = 300;
 export const metadata = {
   title: 'Private preview',

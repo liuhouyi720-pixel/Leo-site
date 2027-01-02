@@ -9,11 +9,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ hash
   const missing = () =>
     new Response(null, { status: 404, headers: { 'Cache-Control': 'private, no-store' } });
   if (!/^[0-9a-f]{64}$/.test(hash)) return missing();
-  const live = Object.values(await publicCatalog()).some(
-    (e) => e.live && e.current.photos.some((photo) => photo.hash === hash),
-  );
+  const live = Object.values(await publicCatalog())
+    .filter((entry) => entry.live)
+    .flatMap((entry) => entry.current.photos)
+    .find((photo) => photo.hash === hash);
   if (!live && !(await owner())) return missing();
-  const small = new URL(request.url).searchParams.get('size') === '640';
+  // The existing responsive URLs also work for single-file photos and drafts.
+  const small = !!live && !live.singleFile && new URL(request.url).searchParams.get('size') === '640';
   const file = await get(mediaPath(hash, small), { access: 'private' });
   if (!file?.stream) return missing();
   return new Response(file.stream, {

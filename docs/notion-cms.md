@@ -63,7 +63,7 @@ In each database use **New → New template**. Set the two properties below and 
 3. Add a **Published** list tab filtered by **Status = Published** and sorted by Date descending, then Edited descending. Show Title, Date and Preview. A published entry stays here while edits are private.
 4. Repeat steps 2–3 under **Photography** with Photography and Gallery. Add Studio to Favorites and complete the connection steps above.
 
-Use direct JPEG, PNG, WebP or AVIF uploads. On iPhone use Most Compatible or export JPEG if the original is HEIC. Avoid external embeds. Essays support paragraphs, three heading levels, nested lists, quotes, inline formatting, web and email links, code, tables, dividers and images. Unsupported blocks stop review. Use no more than 500 blocks, eight nested levels, ten images, 16 MB and 52 megapixels per input, and 300 KB of normalized text and metadata per post. A gallery uses the existing gallery route, without separate detail URLs.
+Upload still JPEG, PNG, WebP, AVIF or HEIC/HEIF photos directly in Notion. If a photo cannot be decoded, use **Most Compatible** on iPhone or export a JPEG copy. Avoid external embeds. Essays support paragraphs, three heading levels, nested lists, quotes, inline formatting, web and email links, code, tables, dividers and images. Unsupported blocks stop review. Use no more than 500 blocks, eight nested levels, ten images, 16 MB and 52 megapixels per input, and 300 KB of normalized text and metadata per post. A gallery uses the existing gallery route, without separate detail URLs.
 
 ### 2. Configure Vercel and GitHub
 
@@ -95,9 +95,25 @@ Scope test settings to the trusted CMS branch and apply them with a fresh **prev
 
 Use the phone and a signed-out browser. Check all three templates with disposable content. Confirm each Preview link has its own 32-character page ID, the preview requires GitHub, a different account is denied, signed-out requests for the draft photo return 404 and the entry is absent on the public side of the test site. Publish and check the actual public URL, home list, essay reader or gallery and Status, Date and Slug in Notion. Change the text, confirm the live copy stays unchanged, and try publishing from a stale preview. Refresh, update, roll back and unpublish. Check the route and photo disappear in a fresh browser. Check older translated articles, photo sources and projects. Never test with confidential material.
 
+## Automatic image compression
+
+Continue creating and editing entries in the Notion app. Tap **Preview**, review the photos, then **Publish** or **Update** as usual. There are no new settings, databases, Notion fields or manual upload steps. Compression runs on the Node.js server when it reads a Notion draft. It cannot change Notion’s own upload limit. The original stays in Notion.
+
+The server processes photos sequentially, including the Cover property and image blocks. Sharp starts at WebP quality 85 and limits the long edge to 1920px for writing and 2400px for gallery entries. Photos from published articles also appear in Gallery and retain the writing limit. The server measures each output and lowers quality and then resolution as needed. Every newly stored photo must be **strictly below 1,000,000 bytes**. Conversion preserves aspect ratio, orientation and transparency, skips enlargement and removes EXIF, GPS and other source metadata. HEIC images with HEVC compression use a local WebAssembly decoder for the primary still image. No external image service is involved.
+
+Each new photo uses one private WebP at `cms/images/<sha256>.webp`. Existing media URLs still work. Requests for the 640px size use the same file for new photos, so a phone may download more bytes than it would with a separate thumbnail. Older live snapshots continue to use their original responsive variants. The first review of an older entry can stage new optimized files. Its public version stays unchanged until you approve the update. No earlier files are overwritten or removed.
+
+Each review downloads the current source to detect edits even if a URL stays the same. A small private JSON record under `cms/image-cache/v1/` associates its content digest and target edge with the final WebP digest. An unchanged photo with a matching target skips encoding and uploading when the cached result exists within the limit. The record contains no Notion URL or credentials. The server checks stored sizes before activating an update. If download, decoding, compression or staging fails, correct the problem in Notion and refresh the preview. The live snapshot remains available. No original is uploaded as a fallback.
+
+### Read-only assessment of existing images
+
+From `Web` with dependencies installed and credentials for the intended private store, run `npm run assess:cms-images`. Use the same Blob access as for export. The command lists CMS WebPs at or above 1,000,000 bytes, including any exactly at the excluded boundary. It downloads only eligible files, recompresses them locally in memory, and prints the path, old and estimated sizes and a total savings estimate in bytes. It has no write or delete mode. Reads count toward Blob operations and transfer usage.
+
+The estimate uses the stored WebPs, including unpublished or superseded files. It does not fetch Notion originals or determine which files may be removed. It caps full files at 2400px because an object may be shared across sections, and legacy thumbnails at 640px. It never enlarges them. Unreadable or oversized inputs are reported as skipped and excluded from totals. A partial assessment returns a nonzero exit code. Savings are hypothetical and require separate review before changing any existing files.
+
 ## Data integrity, cost and recovery
 
-The owner preview reads only entries under the two configured data sources. The SDK paginates block children and retries throttled requests. The server escapes rich text, compresses and strips image metadata with Sharp, and stages private WebP variants at up to 640 and 1920 pixels. A preview can consume storage. SHA-256 paths deduplicate images. Public media requests check the current publication catalog. The same file shared by two entries remains visible if either is live.
+The owner preview reads only entries under the two configured data sources. The SDK paginates block children and retries throttled requests. The server escapes rich text and stages compressed images privately. A preview can consume storage. SHA-256 paths deduplicate images. Public media requests check the current publication catalog. The same file shared by two entries remains visible if either is live.
 
 Publishing reads the entry again and verifies its normalized content hash against the preview. Immutable snapshots, required images and source access are checked before activation. A conditional Blob write activates the approved version and locks out other writers. Only then does the server sync Notion, release the lock and revalidate site paths. A rejected activation leaves Notion untouched. Public routes read the catalog without fetching Notion. Competing submissions must refresh.
 
@@ -105,7 +121,7 @@ Blob and Notion cannot share an atomic transaction. The approved version can be 
 
 The app stops new asset writes above a projected 750 MB of store contents and caps the publication catalog at 512 KB. These are application safeguards, not a guarantee of free capacity. Concurrent previews, other stores, operations, transfer and function usage also count. Check current [Vercel Blob usage and pricing](https://vercel.com/docs/vercel-blob/usage-and-pricing) and the account Usage screen. Private reads and uncached media trade bandwidth for access control. High traffic may exhaust Hobby limits. No paid service or automatic upgrade is configured.
 
-Old snapshots and abandoned preview photos remain private. Before cleanup, export and back up the store. Pause publishing. Preserve `cms/catalog.json`, every current and previous snapshot, including unpublished entries, and both WebP variants of every image they reference. Only remove verified unreferenced objects after review. Reopen previews afterward.
+Old snapshots and abandoned preview photos remain private. Before cleanup, export and back up the store. Pause publishing. Preserve `cms/catalog.json`, every current and previous snapshot, including unpublished entries, and every referenced WebP, including separate 640px files for older snapshots. Only remove verified unreferenced objects after review. Reopen previews afterward.
 
 ### Diagnosing a failed publish
 

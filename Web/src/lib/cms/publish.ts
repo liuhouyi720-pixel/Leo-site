@@ -1,8 +1,8 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
-import { BlobPreconditionFailedError, get } from '@vercel/blob';
+import { BlobPreconditionFailedError, head } from '@vercel/blob';
 import { legacyArticles } from '../content';
-import { CmsError, type Entry, type Version } from './model';
+import { CmsError, maxImageBytes, type Entry, type Version } from './model';
 import { CatalogConflict, NotionSyncError, PublicationTrace } from './diagnostics';
 import { readCatalog, readCatalogForWrite, saveCatalog, mediaPath, readSnapshot } from './storage';
 import { preparePublicationSync, review } from './notion';
@@ -27,10 +27,11 @@ export function transition(action: Operation, old?: Entry, version?: Version): E
 async function checkFiles(version: Version) {
   await readSnapshot(version.revision);
   for (const photo of version.photos) {
-    for (const small of [true, false]) {
-      const file = await get(mediaPath(photo.hash, small), { access: 'private' });
-      if (!file?.stream) throw new CmsError('Snapshot media missing. Check storage.');
-      await file.stream.cancel();
+    for (const small of photo.singleFile ? [false] : [true, false]) {
+      // Verify presence without opening and cancelling a full private download.
+      const file = await head(mediaPath(photo.hash, small));
+      if (!file.size || (photo.singleFile && file.size >= maxImageBytes))
+        throw new CmsError('Snapshot photo missing or oversized. Check storage.');
     }
   }
 }

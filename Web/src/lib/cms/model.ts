@@ -4,6 +4,8 @@ import type { ArticleItem, GalleryPhoto } from '../types';
 
 export class CmsError extends Error {}
 
+export const maxImageBytes = 1_000_000; // Exclusive, in decimal bytes.
+
 // The Blob SDK obtains short-lived Vercel credentials at request time.
 export function hasBlobStore() {
   return Boolean(process.env.BLOB_STORE_ID?.trim() || process.env.BLOB_READ_WRITE_TOKEN?.trim());
@@ -32,7 +34,8 @@ export interface Snapshot {
   category: string;
   date: string;
   summary: string;
-  photos: { hash: string; caption: string }[];
+  // Older snapshots require a separate 640px WebP. New ones use one optimized file.
+  photos: { hash: string; caption: string; singleFile?: true }[];
   html: string;
 }
 

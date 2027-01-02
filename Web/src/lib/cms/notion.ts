@@ -111,13 +111,19 @@ export async function review(id: string, existing?: Version) {
   if (snapshot.summary.length > 600) throw new CmsError('Keep Summary below 600 characters.');
   const store = await inventory();
   let imageCount = 0;
+  const downloaded = new Map<string, string>();
   async function photo(file: { type?: string; file?: { url: string } }, caption: string) {
     if (file.type !== 'file' || !file.file)
       throw new CmsError('Upload photos to Notion instead of embedding external links.');
     if (++imageCount > 10) throw new CmsError('Use up to ten photos per entry.');
-    const hash = await uploadImage(file.file.url, store);
+    const url = file.file.url;
+    let hash = downloaded.get(url);
+    if (!hash) {
+      hash = await uploadImage(url, store, kind);
+      downloaded.set(url, hash);
+    }
     if (!snapshot.photos.some((item) => item.hash === hash))
-      snapshot.photos.push({ hash, caption });
+      snapshot.photos.push({ hash, caption, singleFile: true });
     const src = '/media/' + hash;
     return (
       '<figure><img src="' +
@@ -234,7 +240,7 @@ export async function review(id: string, existing?: Version) {
     version: { ...metadata, revision },
     editedAt: latest.last_edited_time,
     html,
-    persist: () => store('cms/posts/' + revision + '.json', json, 'application/json'),
+    persist: () => store.write('cms/posts/' + revision + '.json', json, 'application/json'),
   };
 }
 

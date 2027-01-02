@@ -63,7 +63,7 @@ test('Reject non-Notion media before any network access', async () => {
     'https://notion.so.example.org/',
   ])
     await assert.rejects(
-      uploadImage(url, async () => {}),
+      uploadImage(url, { cachedImage: async () => undefined, saveImage: async () => '' }, 'article'),
       /Unsupported image host/,
     );
 });
