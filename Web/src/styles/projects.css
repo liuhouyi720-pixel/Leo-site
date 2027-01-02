@@ -79,6 +79,9 @@
   .split.project-detail {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
+  .project-copy .jump-to-demo {
+    display: none;
+  }
 }
 .project-copy,
 .plates {
@@ -95,6 +98,7 @@
 }
 .project-copy .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin: 24px 0;
 }
@@ -131,6 +135,17 @@
 .plates {
   display: grid;
   gap: 16px;
+}
+.plates:has(video) {
+  position: static;
+}
+.plates video {
+  display: block;
+  width: 100%;
+  background: var(--color-ink-5);
+}
+.plates figure > a {
+  display: block;
 }
 .plates img {
   width: 100%;

@@ -103,11 +103,17 @@ export async function getProjects(): Promise<ProjectItem[]> {
     demoUrl: raw.demoUrl || '',
     detailUrl: raw.detailUrl ? normalizeInternalHref(raw.detailUrl) : '',
     detailLabel: raw.detailLabel || 'Read case study',
+    video: raw.video && {
+      src: normalizeAssetUrl(raw.video.src),
+      poster: normalizeAssetUrl(raw.video.poster),
+      caption: raw.video.caption,
+    },
     cover: raw.cover
       ? {
           src: normalizeAssetUrl(raw.cover.src),
           alt: raw.cover.alt || '',
           caption: raw.cover.caption || '',
+          href: raw.cover.href && normalizeAssetUrl(raw.cover.href),
         }
       : null,
     oneLiner: raw.oneLiner || '',

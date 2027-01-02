@@ -121,10 +121,16 @@ export interface ProjectItem {
   demoUrl?: string;
   detailUrl?: string;
   detailLabel: string;
+  video?: {
+    src: string;
+    poster: string;
+    caption: string;
+  };
   cover?: {
     src: string;
     alt: string;
     caption: string;
+    href?: string;
   } | null;
   oneLiner: string;
   problem: string;

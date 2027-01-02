@@ -124,6 +124,16 @@ function ProjectDetail({ project, next }: { project: ProjectItem; next: ProjectI
         <h1>{project.title}</h1>
         <p className="lead">{project.subtitle}</p>
         <div className="actions">
+          {project.video && (
+            <a className="button jump-to-demo" href="#demo">
+              Watch demo ↓
+            </a>
+          )}
+          {project.cover?.href && (
+            <a className="button" href={project.cover.href} target="_blank" rel="noreferrer">
+              View poster ↗
+            </a>
+          )}
           {project.detailUrl && (
             <Link className="button" href={project.detailUrl}>
               {project.detailLabel} →
@@ -186,9 +196,28 @@ function ProjectDetail({ project, next }: { project: ProjectItem; next: ProjectI
         </Link>
       </div>
       <div className="plates">
+        {project.video && (
+          <figure id="demo">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={project.video.poster}
+              src={project.video.src}
+              aria-label={project.video.caption}
+            />
+            <figcaption>{project.video.caption}</figcaption>
+          </figure>
+        )}
         {cover && project.figures.every((fig) => fig.src !== cover.src) && (
           <figure>
-            <img src={cover.src} alt={cover.alt} />
+            {project.cover?.href ? (
+              <a href={project.cover.href} target="_blank" rel="noreferrer">
+                <img src={cover.src} alt={cover.alt} />
+              </a>
+            ) : (
+              <img src={cover.src} alt={cover.alt} />
+            )}
             <figcaption>{cover.caption}</figcaption>
           </figure>
         )}

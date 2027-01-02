@@ -1,5 +1,46 @@
 [
   {
+    "id": "chicago-lead",
+    "listingImage": "/perspectives/images/Chicago-1.jpg",
+    "title": "Chicago LEAD at Advantage Futures",
+    "subtitle": "Treasury & Accounting Project Consultant",
+    "date": "2026-12",
+    "dateLabel": "October–December 2026 · Chicago, IL",
+    "tags": ["Accounting", "Data Analytics", "Case Study"],
+    "status": "Completed",
+    "featured": true,
+    "featuredCluster": "Northwestern University Chicago LEAD, The FORGE",
+    "oneLiner": "Every morning, treasury staff at Advantage Futures LLC copied settlement amounts from PDFs into Excel. Through Northwestern University’s Chicago LEAD program, I helped build a Windows app that fills in the workbook and flags amounts for review.",
+    "video": {
+      "src": "/projects/chicago-lead/advantage-futures-demo.mp4",
+      "poster": "/projects/chicago-lead/demo-preview.webp",
+      "caption": "Demo · From a synthetic CME statement to separate Excel rows for CNH, JPY and USD."
+    },
+    "cover": {
+      "src": "/projects/chicago-lead/treasury-poster.webp",
+      "alt": "Treasury team poster showing the six steps from PDF extraction to Excel export and an example of a discrepancy flagged for review.",
+      "caption": "The FORGE · Treasury team poster",
+      "href": "/projects/chicago-lead/treasury-poster.pdf"
+    },
+    "problem": "As a futures commission merchant, Advantage Futures reconciles cash daily to support CFTC reporting for customer segregated funds (SEG) and secured amounts under Rule 30.7. With statement layouts varying by exchange, even a trailing minus sign could be easy to miss.",
+    "approach": "I worked with accounting, treasury and IT staff to trace how general ledger activity, currency balances and manual adjustments fed into daily reporting. We chose to automate the transfer of settlement and variation margin amounts from CME CST620 statements into the firm’s Excel template.",
+    "results": "We tested the prototype on synthetic statements to protect client data. It produced one Excel row per currency and flagged discrepancies for review. We presented the prototype and a pilot plan to stakeholders. We also proposed flagging individual missing values and carrying closing balances into the next day’s workbook.",
+    "meaning": "The app can copy a total correctly even when the underlying amounts don’t add up. If the yen total differs from the sum of the yen product lines, the accountant can see both figures and check the original statement.",
+    "metrics": [
+      {"label": "Scope of the workflow review", "value": "208 reporting captions", "note": "The prototype focused on CME CST620 SPAN Recap statements."},
+      {"label": "Pilot target", "value": "50% less time spent entering statements", "note": "We proposed comparing entry times with the manual process over the first three months of use."}
+    ],
+    "methods": [
+      {"name": "Reading statements locally", "explain": "I co-developed the Python app using PyMuPDF to read selectable text and Windows OCR for scanned pages. Statement data stays on the user’s computer."},
+      {"name": "Preparing the Excel workbook", "explain": "We used Python and pandas to standardize currency codes and amounts. For example, the app reads 1,234.56- as a negative amount before writing it to Excel."},
+      {"name": "Reconciliation controls", "explain": "I helped build checks that compare each currency total with the sum of its product lines. The run summary tells staff which reports the app read, flagged or skipped."}
+    ],
+    "downloads": [
+      {"label": "Application demo (MP4)", "path": "/projects/chicago-lead/advantage-futures-demo.mp4"},
+      {"label": "Treasury team poster (PDF)", "path": "/projects/chicago-lead/treasury-poster.pdf"}
+    ]
+  },
+  {
     "id": "data-center-site-selection",
     "title": "U.S. Data Center Site Selection",
     "subtitle": "A state-by-state shortlist for the next data center",
